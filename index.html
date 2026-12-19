@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vlyne by LORDSGARDEN | How well do your friends know you?</title>
+<link rel="icon" href="../images/favicon.ico">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#25104a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vlyne: how well do your friends know you?">
+<meta property="og:description" content="Take the quiz, get a score and a funny verdict, then make your own. A game by LORDSGARDEN.">
+<meta property="og:image" content="https://lordsgard.github.io/lordsgarden.com/vlyne/share.png">
+<meta property="og:url" content="https://lordsgard.github.io/lordsgarden.com/vlyne/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Make a quiz about yourself, share the link and see which friend knows you best. A fun game by LORDSGARDEN.">
+<style>
+:root{--p:#5b2a9e;--d:#25104a;--s:#f4effb;--l:#e0d5f0;--g:#e5b73b;--i:#1a1230}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 "Segoe UI",system-ui,sans-serif;color:var(--i);background:var(--s);min-height:100vh;display:flex;flex-direction:column}
+header{background:var(--d);color:#fff;padding:.8rem 1.1rem;display:flex;align-items:center;gap:.7rem}
+header img{width:34px;height:34px;border-radius:9px;background:#000}
+header b{font-size:1.3rem;letter-spacing:.02em}
+header span{font-size:.85rem;color:#cfc3e6}
+header a{margin-left:auto;color:var(--g);font-size:.85rem;text-decoration:none;font-weight:700}
+main{flex:1;width:100%;max-width:620px;margin:0 auto;padding:1.3rem 1.1rem 2rem}
+h1{font-size:2rem;line-height:1.15;margin:.4rem 0 .6rem}
+h2{font-size:1.25rem;margin:0 0 .6rem;line-height:1.3}
+.card{background:#fff;border:1px solid var(--l);border-top:4px solid var(--p);border-radius:12px;padding:1.2rem;margin:1rem 0}
+input[type=text]{width:100%;font:inherit;padding:.7rem;border:2px solid var(--l);border-radius:10px;margin-top:.35rem}
+input[type=text]:focus{outline:none;border-color:var(--p)}
+label{display:block;font-weight:600;margin-top:.8rem}
+.btn{display:inline-block;margin-top:.8rem;background:var(--p);color:#fff;border:0;border-radius:10px;padding:.8rem 1.4rem;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.gold{background:var(--g);color:var(--d)}
+.btn.ghost{background:#fff;color:var(--p);border:2px solid var(--p)}
+.opt{display:block;width:100%;text-align:left;margin-top:.6rem;padding:.8rem 1rem;border:2px solid var(--l);background:#fff;border-radius:10px;font:inherit;font-weight:600;cursor:pointer}
+.opt:hover{border-color:var(--p);background:var(--s)}
+.row{display:flex;gap:.5rem;align-items:center;margin-top:.5rem}
+.row input[type=text]{margin:0}
+.row input[type=radio]{width:20px;height:20px;accent-color:var(--p);flex-shrink:0}
+.q-block{border-top:1px solid var(--l);margin-top:1rem;padding-top:.2rem}
+.bar{height:8px;background:var(--l);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--g);transition:width .3s}
+.score{font-size:3.4rem;font-weight:800;color:var(--p);line-height:1}
+.msg{color:#b3261e;font-weight:700;margin-top:.7rem}
+.note{font-size:.88rem;color:#5d5473;margin:.7rem 0 0}
+.rev{padding:.5rem 0;border-top:1px solid var(--l);font-size:.95rem;margin:0}
+.ok{color:#1d7a46;font-weight:800}.no{color:#b3261e;font-weight:800}
+footer{text-align:center;font-size:.85rem;color:#5d5473;padding:1rem}
+footer a{color:var(--p);font-weight:700}
+</style></head>
+<body>
+<header><img src="../images/logo-symbol-128.png" alt=""><b>Vlyne</b><span>by LORDSGARDEN</span><a href="../index.html">LORDSGARDEN</a></header>
+<main id="app"></main>
+<footer>Vlyne is a game by LORDSGARDEN. Need an app or a website? <a href="../contact.html">Talk to us</a></footer>
+<script>
+(function () {
+  var app = document.getElementById("app"), quiz = null;
+  var starters = ["What is my favourite food?", "What would I do with a free Saturday?", "What annoys me the most?", "What is my dream holiday?", "What is my biggest fear?"];
+
+  function h(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }
+  function B(t, fn, c) { var b = h("button", "btn " + (c || ""), t); b.onclick = fn; return b; }
+  function enc(o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+  function dec(s) { s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; return JSON.parse(decodeURIComponent(escape(atob(s)))); }
+  function base() { return location.href.split("#")[0]; }
+  function fresh() { history.replaceState(null, "", base()); }
+  function wipe() { app.innerHTML = ""; window.scrollTo(0, 0); }
+  function valid(d) {
+    return d && typeof d.n === "string" && d.n.length <= 40 && Array.isArray(d.q) && d.q.length >= 3 && d.q.length <= 10 &&
+      d.q.every(function (q) {
+        return q && typeof q.t === "string" && q.t.length <= 140 && Array.isArray(q.o) && q.o.length >= 2 && q.o.length <= 4 &&
+          q.o.every(function (o) { return typeof o === "string" && o.length <= 80; }) && Number.isInteger(q.c) && q.c >= 0 && q.c < q.o.length;
+      });
+  }
+  function verdict(p) {
+    if (p === 100) return "Best friend of the year. Na you sabi me pass!";
+    if (p >= 80) return "Real one. You dey my corner.";
+    if (p >= 60) return "Almost there, but you no fully sabi me yet.";
+    if (p >= 40) return "Acquaintance energy. We need to talk.";
+    if (p >= 20) return "Who sent you? Do we even know each other?";
+    return "Stranger danger. Block and delete.";
+  }
+
+  function home() {
+    wipe(); fresh();
+    app.append(h("h1", "", "How well do your friends really know you?"),
+      h("p", "", "Make a quiz about yourself, send the link and see who scores highest. It takes two minutes."),
+      B("Create your Vlyne", create, "gold"));
+    var c = h("div", "card"); c.append(h("h2", "", "How it works"));
+    ["Write questions about yourself and tick the true answers.", "Share your link on WhatsApp or Instagram.", "Friends answer and get a score and a funny verdict.", "They make their own Vlyne and challenge you back."]
+      .forEach(function (t, i) { c.append(h("p", "rev", (i + 1) + ". " + t)); });
+    app.append(c, h("p", "note", "Just for fun. For ages 13 and up. Please keep private details out of your questions."));
+  }
+
+  function create() {
+    wipe(); fresh();
+    app.append(h("h1", "", "Make your Vlyne"), h("p", "", "Write questions about yourself. Tick the circle beside the true answer."));
+    var nm = h("input"); nm.type = "text"; nm.maxLength = 30; nm.placeholder = "Your first name";
+    var top = h("div", "card"); top.append(h("label", "", "Your name"), nm);
+    var list = h("div", "card"); list.append(h("h2", "", "Your questions"));
+    function add(t) {
+      var n = list.querySelectorAll(".q-block").length, b = h("div", "q-block"), q = h("input");
+      q.type = "text"; q.maxLength = 120; q.placeholder = "Question about you"; q.value = t || "";
+      b.append(h("label", "", "Question " + (n + 1)), q);
+      for (var k = 0; k < 4; k++) {
+        var r = h("div", "row"), a = h("input"), o = h("input");
+        a.type = "radio"; a.name = "c" + n; a.title = "True answer";
+        o.type = "text"; o.maxLength = 60; o.placeholder = "Answer option " + (k + 1);
+        r.append(a, o); b.append(r);
+      }
+      list.append(b);
+    }
+    starters.forEach(add);
+    var msg = h("p", "msg");
+    var go = B("Create my link", function () {
+      var name = nm.value.trim();
+      if (!name) { msg.textContent = "Add your name first."; return; }
+      var qs = [], bad = 0;
+      list.querySelectorAll(".q-block").forEach(function (b, i) {
+        var t = b.querySelector("input[type=text]").value.trim(), o = [], c = -1, any = false;
+        b.querySelectorAll(".row").forEach(function (r) {
+          var v = r.children[1].value.trim();
+          if (v) { o.push(v); any = true; if (r.children[0].checked) c = o.length - 1; }
+        });
+        if (!t && !any) return;
+        if (!t || o.length < 2 || c < 0) { bad = bad || i + 1; return; }
+        qs.push({ t: t, o: o, c: c });
+      });
+      if (bad) { msg.textContent = "Check question " + bad + ": add the question, at least two answers, and tick the true one."; return; }
+      if (qs.length < 3) { msg.textContent = "Add at least 3 complete questions."; return; }
+      share({ n: name, q: qs });
+    }, "gold");
+    app.append(top, list, B("+ Add a question", function () { if (list.querySelectorAll(".q-block").length < 8) add(""); }, "ghost"), h("br"), go, msg);
+  }
+
+  function share(d) {
+    wipe();
+    var link = base() + "#q=" + enc(d);
+    app.append(h("h1", "", "Your Vlyne is ready"), h("p", "", "Send this link to your friends. Whoever scores highest knows you best."));
+    var c = h("div", "card"), i = h("input"); i.type = "text"; i.readOnly = true; i.value = link; c.append(i);
+    var cp = B("Copy link", function () {
+      i.select();
+      if (navigator.clipboard) { navigator.clipboard.writeText(link); } else { document.execCommand("copy"); }
+      cp.textContent = "Copied!";
+    });
+    var wa = h("a", "btn gold", "Share on WhatsApp");
+    wa.href = "https://wa.me/?text=" + encodeURIComponent("I made a quiz about myself. Let\u2019s see how well you know me! " + link);
+    wa.target = "_blank"; wa.rel = "noopener";
+    c.append(cp, document.createTextNode(" "), wa);
+    app.append(c, B("Preview your quiz", function () { location.hash = "q=" + enc(d); }, "ghost"), document.createTextNode(" "), B("Make another", create, "ghost"),
+      h("p", "note", "Your questions and answers are inside the link, so a very technical friend could peek. It is a game, so keep it light."));
+  }
+
+  function intro() {
+    wipe();
+    var n = h("input"); n.type = "text"; n.maxLength = 30; n.placeholder = "Your name";
+    app.append(h("h1", "", "How well do you know " + quiz.n + "?"), h("p", "", quiz.q.length + " questions. No pressure. Well, a little."));
+    var c = h("div", "card"); c.append(h("label", "", "Your name"), n);
+    app.append(c, B("Start", function () { play(n.value.trim() || "A friend"); }, "gold"), h("p", "note", "Just for fun. For ages 13 and up."));
+  }
+
+  function play(you) {
+    var i = 0, s = 0, ans = [];
+    function show() {
+      wipe();
+      var q = quiz.q[i], bar = h("div", "bar"), f = h("i");
+      f.style.width = (i / quiz.q.length * 100) + "%"; bar.append(f);
+      app.append(bar, h("p", "note", "Question " + (i + 1) + " of " + quiz.q.length), h("h2", "", q.t));
+      q.o.forEach(function (o, k) {
+        var b = h("button", "opt", o);
+        b.onclick = function () { ans.push(k); if (k === q.c) s++; i++; if (i < quiz.q.length) show(); else end(); };
+        app.append(b);
+      });
+    }
+    function end() {
+      wipe();
+      var n = quiz.q.length, v = verdict(Math.round(s / n * 100));
+      app.append(h("p", "note", you + ", you scored"), h("div", "score", s + " / " + n), h("h2", "", v));
+      var c = h("div", "card"); c.append(h("h2", "", "How it went"));
+      quiz.q.forEach(function (q, k) {
+        var good = ans[k] === q.c, r = h("p", "rev");
+        r.append(h("span", good ? "ok" : "no", good ? "\u2713 " : "\u2717 "),
+          document.createTextNode(q.t + (good ? "" : " You said " + q.o[ans[k]] + ". Answer: " + q.o[q.c] + ".")));
+        c.append(r);
+      });
+      var wa = h("a", "btn gold", "Send my result");
+      wa.href = "https://wa.me/?text=" + encodeURIComponent(you + " scored " + s + "/" + n + " on " + quiz.n + "\u2019s Vlyne. " + v + " Think you know me better? " + location.href);
+      wa.target = "_blank"; wa.rel = "noopener";
+      app.append(c, wa, document.createTextNode(" "), B("Make my own Vlyne", create), h("p", "note", "Vlyne is a game by LORDSGARDEN."));
+    }
+    show();
+  }
+
+  function route() {
+    var m = /^#q=([\w-]{1,6000})$/.exec(location.hash);
+    if (m) {
+      try { var d = dec(m[1]); if (valid(d)) { quiz = d; return intro(); } } catch (e) {}
+      wipe(); app.append(h("h1", "", "This link looks broken"), h("p", "", "Ask your friend to send it again, or make your own quiz."), B("Create your Vlyne", create, "gold"));
+      return;
+    }
+    home();
+  }
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
+</body></html>
