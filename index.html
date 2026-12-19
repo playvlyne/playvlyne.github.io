@@ -13,22 +13,21 @@
 <meta property="og:url" content="https://lordsgard.github.io/vlyne.com/">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-:root{--p:#5b2a9e;--d:#25104a;--g:#ffc933;--pk:#ff4fa3;--cy:#27d9c8;--i:#1a1230}
+:root{--p:#5b2a9e;--d:#25104a;--g:#ffc933;--pk:#ff4fa3;--i:#1a1230}
 *{box-sizing:border-box}
 body{margin:0;font:17px/1.55 "Segoe UI",system-ui,sans-serif;color:var(--i);min-height:100vh;display:flex;flex-direction:column;background:linear-gradient(160deg,#3a1778 0%,#6a30c2 50%,#ff6fb5 130%) fixed;overflow-x:hidden}
-header{background:rgba(37,16,74,.85);backdrop-filter:blur(6px);color:#fff;padding:.7rem 1.1rem;display:flex;align-items:center;gap:.6rem;position:relative;z-index:3}
-header img{width:36px;height:36px;border-radius:10px}
-header b{font-size:1.45rem;letter-spacing:.02em}
+header{background:rgba(37,16,74,.85);color:#fff;padding:.7rem 1.1rem;display:flex;align-items:center;gap:.6rem;position:relative;z-index:3}
+header img{width:36px;height:36px;border-radius:10px}header b{font-size:1.45rem}
 header a{color:var(--g);font-size:.9rem;font-weight:700;text-decoration:none}
 .fl{position:fixed;inset:0;pointer-events:none;z-index:0}
 .fl i{position:absolute;font-style:normal;font-size:2rem;opacity:.35;animation:fy 9s ease-in-out infinite}
 @keyframes fy{50%{transform:translateY(-26px) rotate(12deg)}}
 main{flex:1;width:100%;max-width:620px;margin:0 auto;padding:1.2rem 1.1rem 2rem;position:relative;z-index:1}
-h1{font-size:2.3rem;line-height:1.1;margin:.3rem 0 .6rem;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.18)}
+h1{font-size:2.2rem;line-height:1.1;margin:.3rem 0 .6rem;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.18)}
 h1 em{font-style:normal;color:var(--g)}
-h2{font-size:1.3rem;margin:0 0 .6rem;line-height:1.3}
+h2{font-size:1.25rem;margin:0 0 .6rem;line-height:1.3}
 main>p{color:#f3eaff}
-.hero{font-size:4.2rem;line-height:1;animation:bob 2.4s ease-in-out infinite}
+.big{font-size:4rem;line-height:1;text-align:center;animation:bob 2.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-8px) rotate(-4deg)}}
 .card{background:#fff;border-radius:22px;padding:1.2rem;margin:1rem 0;box-shadow:0 8px 0 rgba(0,0,0,.14);animation:pop .35s ease-out}
 @keyframes pop{from{transform:scale(.94);opacity:0}}
@@ -37,12 +36,11 @@ input[type=text]:focus{outline:none;border-color:var(--pk)}
 label{display:block;font-weight:700;margin-top:.8rem}
 .btn{display:inline-block;margin-top:.9rem;background:var(--p);color:#fff;border:0;border-radius:16px;padding:.85rem 1.5rem;font:inherit;font-weight:800;cursor:pointer;text-decoration:none;box-shadow:0 5px 0 #371670;transition:transform .12s}
 .btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #371670}
-.btn.gold{background:var(--g);color:var(--d);box-shadow:0 5px 0 #c99500}
-.btn.pink{background:var(--pk);box-shadow:0 5px 0 #b8246c}
-.btn.wa{background:#25d366;color:#053b1b;box-shadow:0 5px 0 #14803d}
-.btn.ghost{background:#fff;color:var(--p);box-shadow:0 5px 0 #cdb6f2}
+.gold{background:var(--g);color:var(--d);box-shadow:0 5px 0 #c99500}
+.wa{background:#25d366;color:#053b1b;box-shadow:0 5px 0 #14803d}
+.ghost{background:#fff;color:var(--p);box-shadow:0 5px 0 #cdb6f2}
 .opt{display:flex;align-items:center;gap:.8rem;width:100%;text-align:left;margin-top:.7rem;padding:.85rem 1rem;border:0;border-radius:16px;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.15);transition:transform .12s;color:var(--i)}
-.opt:hover{transform:translateX(5px) scale(1.01)}
+.opt:hover{transform:translateX(5px)}
 .opt b{background:rgba(255,255,255,.7);border-radius:50%;width:32px;height:32px;display:grid;place-items:center;flex-shrink:0}
 .row{display:flex;gap:.5rem;align-items:center;margin-top:.5rem}
 .row input[type=text]{margin:0}
@@ -50,16 +48,23 @@ label{display:block;font-weight:700;margin-top:.8rem}
 .qb{border-top:2px dashed #eadcff;margin-top:1rem;padding-top:.2rem}
 .bar{height:14px;background:rgba(255,255,255,.3);border-radius:9px;overflow:hidden}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--g),var(--pk));border-radius:9px;transition:width .35s}
-.big{font-size:4.5rem;line-height:1;text-align:center;animation:bob 2s ease-in-out infinite}
 .score{font-size:3.6rem;font-weight:800;color:var(--g);line-height:1;text-align:center;text-shadow:0 3px 0 rgba(0,0,0,.2)}
-.v{text-align:center;color:#fff;font-size:1.4rem}
+.v{text-align:center;color:#fff;font-size:1.35rem}
 .msg{color:#ffe08a;font-weight:800;margin-top:.7rem;background:rgba(0,0,0,.25);border-radius:12px;padding:.1rem .7rem;display:none}
 .msg:not(:empty){display:block}
 .note{font-size:.88rem;color:#e6d8ff;margin:.7rem 0 0}
 .rev{padding:.5rem 0;border-top:2px dashed #eadcff;font-size:.95rem;margin:0}
 .ok{color:#14803d;font-weight:800}.no{color:#c4234f;font-weight:800}
-.stp{display:flex;gap:.7rem;align-items:center;padding:.4rem 0}
-.stp span{font-size:1.8rem}
+.stp{display:flex;gap:.7rem;align-items:center;padding:.4rem 0}.stp span{font-size:1.8rem}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1rem 0}
+.st{border-radius:20px;padding:1rem .6rem;text-align:center;box-shadow:0 5px 0 rgba(0,0,0,.14)}
+.st b{display:block;font-size:1.7rem;line-height:1.2;overflow-wrap:anywhere}.st span{font-size:.85rem;font-weight:700}
+.lb{display:grid;grid-template-columns:2.2rem 1fr auto;gap:.15rem .6rem;align-items:center;padding:.6rem 0;border-top:2px dashed #eadcff}
+.lb:first-of-type{border-top:0}
+.lb .m{font-size:1.4rem;text-align:center}.lb .nm{font-weight:800;overflow-wrap:anywhere}.lb small{font-weight:400;color:#7a6a99}
+.lb .sc{font-weight:800;color:var(--p)}
+.lb .bd{grid-column:2/4;height:10px;background:#f0e6ff;border-radius:9px;overflow:hidden}
+.lb .bd i{display:block;height:100%;background:linear-gradient(90deg,var(--g),var(--pk))}
 footer{text-align:center;font-size:.85rem;color:#e6d8ff;padding:1rem;position:relative;z-index:1}
 footer a{color:var(--g);font-weight:700}
 canvas{position:fixed;inset:0;pointer-events:none;z-index:9}
@@ -72,13 +77,14 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:9}
 <footer>Need an app or a website? <a href="https://lordsgard.github.io/lordsgarden.com/contact.html">Talk to LORDSGARDEN</a></footer>
 <script>
 (function () {
-  // Paste your Firebase project ID and web API key here (see the steps in the chat).
-  var FB = { project: "YOUR_PROJECT_ID", key: "YOUR_API_KEY" };
-  var live = FB.project.indexOf("YOUR_") !== 0;
-  var DOC = "https://firestore.googleapis.com/v1/projects/" + FB.project + "/databases/(default)/documents/quizzes";
-  var app = document.getElementById("app"), quiz = null;
+  // Only the API key needs pasting here (see the steps in the chat).
+  var FB = { project: "vlyne-3e07c", key: "AIzaSyDGD4UanW5QBKr4-38QqdVhxpkGAmbKI8g" };
+  var live = FB.key.indexOf("YOUR_") !== 0;
+  var API = "https://firestore.googleapis.com/v1/projects/" + FB.project + "/databases/(default)/documents/quizzes";
+  var app = document.getElementById("app"), quiz = null, qid = null;
   var starters = ["What is my favourite food?", "What would I do with a free Saturday?", "What annoys me the most?", "What is my dream holiday?", "What is my biggest fear?"];
   var COL = ["#ffe08a", "#bde7ff", "#ffc2e0", "#c9f7d4"];
+  var V = [[100, "🏆", "Best friend of the year. Na you sabi me pass!"], [80, "😎", "Real one. You dey my corner."], [60, "🙂", "Almost there, but you no fully sabi me yet."], [40, "😬", "Acquaintance energy. We need to talk."], [20, "🤨", "Who sent you? Do we even know each other?"], [0, "💀", "Stranger danger. Block and delete."]];
 
   function h(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }
   function B(t, fn, c) { var b = h("button", "btn " + (c || ""), t); b.onclick = fn; return b; }
@@ -88,6 +94,8 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:9}
   function fresh() { try { history.replaceState(null, "", base()); } catch (e) {} }
   function wipe() { app.innerHTML = ""; window.scrollTo(0, 0); }
   function rid() { var a = "abcdefghjkmnpqrstuvwxyz23456789", r = "", x = new Uint8Array(8); crypto.getRandomValues(x); for (var i = 0; i < 8; i++) r += a[x[i] % a.length]; return r; }
+  function verdict(p) { for (var i = 0; i < V.length; i++) if (p >= V[i][0]) return V[i]; }
+  function ago(t) { var m = Math.round((Date.now() - new Date(t)) / 60000); return m < 1 ? "just now" : m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " d ago"; }
   function valid(d) {
     return d && typeof d.n === "string" && d.n.length <= 40 && Array.isArray(d.q) && d.q.length >= 3 && d.q.length <= 10 &&
       d.q.every(function (q) {
@@ -95,8 +103,32 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:9}
           q.o.every(function (o) { return typeof o === "string" && o.length <= 80; }) && Number.isInteger(q.c) && q.c >= 0 && q.c < q.o.length;
       });
   }
-  var V = [[100, "🏆", "Best friend of the year. Na you sabi me pass!"], [80, "😎", "Real one. You dey my corner."], [60, "🙂", "Almost there, but you no fully sabi me yet."], [40, "😬", "Acquaintance energy. We need to talk."], [20, "🤨", "Who sent you? Do we even know each other?"], [0, "💀", "Stranger danger. Block and delete."]];
-  function verdict(p) { for (var i = 0; i < V.length; i++) if (p >= V[i][0]) return V[i]; }
+  function mine() { try { return JSON.parse(localStorage.getItem("vlyne") || "[]"); } catch (e) { return []; } }
+  function remember(id, n) { try { var l = mine().filter(function (x) { return x.id !== id; }); l.unshift({ id: id, n: n }); localStorage.setItem("vlyne", JSON.stringify(l.slice(0, 15))); } catch (e) {} }
+
+  // ---- database (Firestore REST) ----
+  function post(path, obj, cb) {
+    fetch(API + path + (path.indexOf("?") > -1 ? "&" : "?") + "key=" + FB.key, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ fields: { d: { stringValue: JSON.stringify(obj) } } }) })
+      .then(function (r) { if (!r.ok) throw 0; cb(true); }).catch(function () { cb(false); });
+  }
+  function save(d, cb) { var id = rid(); post("?documentId=" + id, d, function (ok) { cb(ok ? id : null); }); }
+  function load(id, cb) {
+    fetch(API + "/" + id + "?key=" + FB.key).then(function (r) { return r.json(); })
+      .then(function (j) { var d = JSON.parse(j.fields.d.stringValue); cb(valid(d) ? d : null); }).catch(function () { cb(null); });
+  }
+  function results(id, cb) {
+    fetch(API + "/" + id + "/results?pageSize=100&key=" + FB.key).then(function (r) { return r.json(); }).then(function (j) {
+      var L = [];
+      (j.documents || []).forEach(function (x) {
+        try {
+          var r = JSON.parse(x.fields.d.stringValue);
+          if (typeof r.n === "string" && Number.isInteger(r.s) && Number.isInteger(r.t) && r.t > 0 && r.s >= 0 && r.s <= r.t) { r.n = r.n.slice(0, 20); r.at = x.createTime; L.push(r); }
+        } catch (e) {}
+      });
+      L.sort(function (a, b) { return b.s / b.t - a.s / a.t || new Date(a.at) - new Date(b.at); });
+      cb(L);
+    }).catch(function () { cb(null); });
+  }
 
   function confetti() {
     var c = document.createElement("canvas"), x = c.getContext("2d"), P = [], k = ["#ffc933", "#ff4fa3", "#27d9c8", "#fff", "#9b6bff"];
@@ -105,13 +137,26 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:9}
     var t = 0;
     (function f() { x.clearRect(0, 0, c.width, c.height); P.forEach(function (p) { p.y += p.s; p.x += Math.sin(p.d += .05) * 2; x.fillStyle = p.c; x.fillRect(p.x, p.y, p.r, p.r * 1.6); }); if (++t < 170) requestAnimationFrame(f); else c.remove(); })();
   }
+  function row(r, i) {
+    var d = h("div", "lb"), nm = h("div", "nm", r.n), bd = h("div", "bd"), b = h("i");
+    nm.append(" ", h("small", "", ago(r.at))); b.style.width = Math.round(r.s / r.t * 100) + "%"; bd.append(b);
+    d.append(h("div", "m", ["🥇", "🥈", "🥉"][i] || String(i + 1)), nm, h("div", "sc", r.s + "/" + r.t), bd);
+    return d;
+  }
 
+  // ---- screens ----
   function home() {
-    wipe(); fresh();
-    app.append(h("div", "hero", "🤔💜"), h("h1", "", ""), h("p", "", "Make a quiz about yourself, send the link and see who scores highest. It takes two minutes."), B("Create your Vlyne ✨", create, "gold"));
-    var t = app.querySelector("h1"); t.append("How well do your friends ", Object.assign(h("em", "", "really"), {}), " know you?");
+    wipe(); fresh(); quiz = null; qid = null;
+    app.append(h("div", "big", "🤔💜"), h("h1", ""), h("p", "", "Make a quiz about yourself, send the link and see who scores highest. It takes two minutes."), B("Create your Vlyne ✨", create, "gold"));
+    app.querySelector("h1").append("How well do your friends ", h("em", "", "really"), " know you?");
+    var m = live ? mine() : [];
+    if (m.length) {
+      var y = h("div", "card"); y.append(h("h2", "", "📊 Your quizzes"));
+      m.forEach(function (x) { var r = h("div", "stp"), t = h("div", "", x.n + "\u2019s Vlyne"); t.style.flex = "1"; r.append(t, B("Dashboard", function () { location.hash = "d=" + x.id; }, "ghost")); y.append(r); });
+      app.append(y);
+    }
     var c = h("div", "card"); c.append(h("h2", "", "How it works"));
-    [["✍️", "Write questions about yourself and tick the true answers."], ["📲", "Share your link on WhatsApp or Instagram."], ["🎯", "Friends answer and get a score and a funny verdict."], ["🔁", "They make their own Vlyne and challenge you back."]].forEach(function (s) {
+    [["✍️", "Write questions about yourself and tick the true answers."], ["📲", "Share your link on WhatsApp or Instagram."], ["🎯", "Friends answer and get a score and a funny verdict."], ["📊", "See who answered and who knows you best on your dashboard."]].forEach(function (s) {
       var r = h("div", "stp"); r.append(h("span", "", s[0]), h("div", "", s[1])); c.append(r);
     });
     app.append(c, h("p", "note", "Just for fun. For ages 13 and up. Please keep private details out of your questions."));
@@ -155,20 +200,10 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:9}
       if (qs.length < 3) { msg.textContent = "Add at least 3 complete questions."; return; }
       var d = { n: name, q: qs };
       go.textContent = "Making your link..."; go.disabled = true;
-      save(d, function (id) { share(d, id); });
+      if (!live) return share(d, null);
+      save(d, function (id) { if (id) remember(id, name); share(d, id); });
     }, "gold");
     app.append(top, list, B("+ Add a question", function () { if (list.querySelectorAll(".qb").length < 8) add(""); }, "ghost"), h("br"), go, msg);
-  }
-
-  function save(d, cb) {
-    if (!live) return cb(null);
-    var id = rid();
-    fetch(DOC + "?documentId=" + id + "&key=" + FB.key, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ fields: { d: { stringValue: JSON.stringify(d) } } }) })
-      .then(function (r) { if (!r.ok) throw 0; cb(id); }).catch(function () { cb(null); });
-  }
-  function load(id, cb) {
-    fetch(DOC + "/" + id + "?key=" + FB.key).then(function (r) { return r.json(); })
-      .then(function (j) { var d = JSON.parse(j.fields.d.stringValue); cb(valid(d) ? d : null); }).catch(function () { cb(null); });
   }
 
   function share(d, id) {
@@ -184,16 +219,19 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:9}
     wa.href = "https://wa.me/?text=" + encodeURIComponent("I made a quiz about myself. Let\u2019s see how well you know me! " + link);
     wa.target = "_blank"; wa.rel = "noopener";
     c.append(cp, document.createTextNode(" "), wa);
-    app.append(c, B("Preview your quiz", function () { location.hash = id ? id : "q=" + enc(d); }, "ghost"), document.createTextNode(" "), B("Make another", create, "ghost"));
-    if (!id) app.append(h("p", "note", "Short links are switched off for now, so this link is long. It still works fine."));
+    app.append(c);
+    if (id) app.append(B("📊 Open my dashboard", function () { location.hash = "d=" + id; }, "gold"), document.createTextNode(" "));
+    app.append(B("Preview", function () { location.hash = id ? id : "q=" + enc(d); }, "ghost"), document.createTextNode(" "), B("Make another", create, "ghost"));
+    if (!id) app.append(h("p", "note", "Short links and the dashboard are switched off for now, so this link is long. It still works fine."));
   }
 
   function intro() {
     wipe();
-    var n = h("input"); n.type = "text"; n.maxLength = 30; n.placeholder = "Your name";
+    var n = h("input"); n.type = "text"; n.maxLength = 20; n.placeholder = "Your first name";
     app.append(h("div", "big", "🤔"), h("h1", "", "How well do you know " + quiz.n + "?"), h("p", "", quiz.q.length + " questions. No pressure. Well, a little."));
     var c = h("div", "card"); c.append(h("label", "", "Your name"), n);
-    app.append(c, B("Start 🚀", function () { play(n.value.trim() || "A friend"); }, "gold"), h("p", "note", "Just for fun. For ages 13 and up."));
+    app.append(c, B("Start 🚀", function () { play(n.value.trim() || "A friend"); }, "gold"),
+      h("p", "note", (qid ? "Your name and score will show on the leaderboard. " : "") + "Just for fun. For ages 13 and up."));
   }
 
   function play(you) {
@@ -212,11 +250,23 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:9}
     }
     function end() {
       wipe();
-      var n = quiz.q.length, v = verdict(Math.round(s / n * 100));
+      var n = quiz.q.length, v = verdict(Math.round(s / n * 100)), id = qid;
       var sc = h("div", "score", "0 / " + n), k = 0;
       app.append(h("p", "note", you + ", you scored"), sc, h("div", "big", v[1]), h("p", "v", v[2]));
       var t = setInterval(function () { sc.textContent = (k++) + " / " + n; if (k > s) { clearInterval(t); sc.textContent = s + " / " + n; } }, 120);
       if (s / n >= .6) confetti();
+      var lb = h("div", "card");
+      if (id && live) {
+        lb.append(h("h2", "", "🏆 Leaderboard"), h("p", "note", "Saving your score..."));
+        app.append(lb);
+        post("/" + id + "/results", { n: you.slice(0, 20), s: s, t: n, a: ans }, function () {
+          results(id, function (L) {
+            lb.innerHTML = ""; lb.append(h("h2", "", "🏆 Leaderboard"));
+            if (!L) { lb.append(h("p", "note", "Could not load the leaderboard.")); return; }
+            L.slice(0, 5).forEach(function (r, j) { lb.append(row(r, j)); });
+          });
+        });
+      }
       var c = h("div", "card"); c.append(h("h2", "", "How it went"));
       quiz.q.forEach(function (q, j) {
         var good = ans[j] === q.c, r = h("p", "rev");
@@ -231,11 +281,48 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:9}
     show();
   }
 
+  function dash(id) {
+    wipe(); app.append(h("div", "big", "📊"), h("h1", "", "Loading your dashboard..."));
+    load(id, function (q) {
+      if (!q) return broken();
+      results(id, function (L) {
+        wipe();
+        var link = base() + "#" + id;
+        app.append(h("div", "big", "📊"), h("h1", "", "Your dashboard"), h("p", "", q.n + "\u2019s Vlyne, " + q.q.length + " questions"));
+        function actions() {
+          var wa = h("a", "btn wa", "Share quiz again");
+          wa.href = "https://wa.me/?text=" + encodeURIComponent("Think you know me? Try my Vlyne quiz and see if you can top the leaderboard! " + link);
+          wa.target = "_blank"; wa.rel = "noopener";
+          app.append(wa, document.createTextNode(" "), B("🔄 Refresh", function () { dash(id); }, "ghost"), document.createTextNode(" "), B("Home", home, "ghost"));
+        }
+        if (!L) { app.append(h("div", "card", "Could not load the results. Check your connection and refresh.")); return actions(); }
+        if (!L.length) { app.append(h("div", "card", "No one has answered yet. Share your link and check back soon.")); return actions(); }
+        var avg = Math.round(L.reduce(function (a, r) { return a + r.s / r.t; }, 0) / L.length * 100), top = L[0], worst = 2, wi = 0;
+        q.q.forEach(function (x, i) {
+          var r = L.filter(function (y) { return Array.isArray(y.a) && y.a[i] === x.c; }).length / L.length;
+          if (r < worst) { worst = r; wi = i; }
+        });
+        var st = h("div", "stats");
+        [["👥", String(L.length), L.length === 1 ? "friend answered" : "friends answered", "#ffc2e0"], ["📈", avg + "%", "average score", "#bde7ff"],
+         ["🏆", top.n, "top scorer: " + top.s + "/" + top.t, "#ffe08a"], ["😅", "Q" + (wi + 1), "most missed question", "#c9f7d4"]].forEach(function (x) {
+          var d = h("div", "st"); d.style.background = x[3]; d.append(h("div", "", x[0]), h("b", "", x[1]), h("span", "", x[2])); st.append(d);
+        });
+        var lb = h("div", "card"); lb.append(h("h2", "", "🏅 Who knows you best"));
+        L.forEach(function (r, i) { lb.append(row(r, i)); });
+        var hq = h("div", "card"); hq.append(h("h2", "", "😅 Most missed: Q" + (wi + 1)), h("p", "", q.q[wi].t));
+        app.append(st, lb, hq); actions();
+        app.append(h("p", "note", "Names and scores are visible to people who have your quiz link, so friends should use first names or nicknames."));
+      });
+    });
+  }
+
   function broken() { wipe(); app.append(h("div", "big", "😵"), h("h1", "", "This link looks broken"), h("p", "", "Ask your friend to send it again, or make your own quiz."), B("Create your Vlyne ✨", create, "gold")); }
+
   function route() {
-    var long = /^#q=([\w-]{1,6000})$/.exec(location.hash), short = /^#([a-z0-9]{8})$/.exec(location.hash);
-    if (long) { try { var d = dec(long[1]); if (valid(d)) { quiz = d; return intro(); } } catch (e) {} return broken(); }
-    if (short && live) { wipe(); app.append(h("div", "big", "⏳"), h("h1", "", "Loading the quiz...")); return load(short[1], function (d) { if (d) { quiz = d; intro(); } else broken(); }); }
+    var lg = /^#q=([\w-]{1,6000})$/.exec(location.hash), sh = /^#([a-z0-9]{8})$/.exec(location.hash), da = /^#d=([a-z0-9]{8})$/.exec(location.hash);
+    if (lg) { try { var d = dec(lg[1]); if (valid(d)) { quiz = d; qid = null; return intro(); } } catch (e) {} return broken(); }
+    if (sh && live) { wipe(); app.append(h("div", "big", "⏳"), h("h1", "", "Loading the quiz...")); return load(sh[1], function (d) { if (d) { quiz = d; qid = sh[1]; intro(); } else broken(); }); }
+    if (da && live) return dash(da[1]);
     home();
   }
   window.addEventListener("hashchange", route);
