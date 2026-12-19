@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vlyne by LORDSGARDEN | How well do your friends know you?</title>
-<link rel="icon" href="icon-512.png">
+<link rel="icon" type="image/png" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#25104a">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Vlyne: how well do your friends know you?">
 <meta property="og:description" content="Take the quiz, get a score and a funny verdict, then make your own. A game by LORDSGARDEN.">
-<meta property="og:image" content="https://lordsgard.github.io/lordsgarden.com/vlyne/share.png">
-<meta property="og:url" content="https://lordsgard.github.io/lordsgarden.com/vlyne/">
+<meta property="og:image" content="https://lordsgard.github.io/vlyne.com/share.png">
+<meta property="og:url" content="https://lordsgard.github.io/vlyne.com/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Make a quiz about yourself, share the link and see which friend knows you best. A fun game by LORDSGARDEN.">
 <style>
@@ -48,9 +48,9 @@ footer{text-align:center;font-size:.85rem;color:#5d5473;padding:1rem}
 footer a{color:var(--p);font-weight:700}
 </style></head>
 <body>
-<header><img src="../images/logo-symbol-128.png" alt=""><b>Vlyne</b><span>by LORDSGARDEN</span><a href="../index.html">LORDSGARDEN</a></header>
+<header><img src="icon-192.png" alt=""><b>Vlyne</b><span>by LORDSGARDEN</span><a href="https://lordsgard.github.io/lordsgarden.com/">LORDSGARDEN</a></header>
 <main id="app"></main>
-<footer>Vlyne is a game by LORDSGARDEN. Need an app or a website? <a href="../contact.html">Talk to us</a></footer>
+<footer>Vlyne is a game by LORDSGARDEN. Need an app or a website? <a href="https://lordsgard.github.io/lordsgarden.com/contact.html">Talk to us</a></footer>
 <script>
 (function () {
   var app = document.getElementById("app"), quiz = null;
@@ -61,7 +61,7 @@ footer a{color:var(--p);font-weight:700}
   function enc(o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
   function dec(s) { s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; return JSON.parse(decodeURIComponent(escape(atob(s)))); }
   function base() { return location.href.split("#")[0]; }
-  function fresh() { history.replaceState(null, "", base()); }
+  function fresh() { try { history.replaceState(null, "", base()); } catch (e) {} }
   function wipe() { app.innerHTML = ""; window.scrollTo(0, 0); }
   function valid(d) {
     return d && typeof d.n === "string" && d.n.length <= 40 && Array.isArray(d.q) && d.q.length >= 3 && d.q.length <= 10 &&
