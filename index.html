@@ -19,19 +19,23 @@
 *{box-sizing:border-box}
 body{margin:0;font:500 17px/1.6 var(--f);color:var(--i);min-height:100vh;display:flex;flex-direction:column;background:linear-gradient(160deg,#3a1778 0%,#6a30c2 50%,#ff6fb5 130%) fixed;overflow-x:hidden}
 header{background:rgba(37,16,74,.88);color:#fff;padding:.7rem 1.1rem;display:flex;align-items:center;gap:.6rem;position:relative;z-index:3}
-header img{width:36px;height:36px;border-radius:10px}header b{font-size:1.5rem;font-weight:900;letter-spacing:.01em}
+header img{width:36px;height:36px;border-radius:10px}header b{font-size:1.5rem;font-weight:900}
 header a{color:var(--g);font-size:.9rem;font-weight:800;text-decoration:none}
+header .hm{cursor:pointer;display:flex;align-items:center;gap:.6rem}
 .fl{position:fixed;inset:0;pointer-events:none;z-index:0}
 .fl i{position:absolute;font-style:normal;font-size:2rem;opacity:.3;animation:fy 9s ease-in-out infinite}
 @keyframes fy{50%{transform:translateY(-26px) rotate(12deg)}}
-main{flex:1;width:100%;max-width:640px;margin:0 auto;padding:1.4rem 1.1rem 2.2rem;position:relative;z-index:1}
+main{flex:1;width:100%;max-width:640px;margin:0 auto;padding:1rem 1.1rem 2.2rem;position:relative;z-index:1}
 main>*{animation:up .5s cubic-bezier(.2,.8,.2,1) both}
 main>:nth-child(2){animation-delay:.05s}main>:nth-child(3){animation-delay:.1s}main>:nth-child(4){animation-delay:.15s}main>:nth-child(5){animation-delay:.2s}main>:nth-child(n+6){animation-delay:.25s}
 @keyframes up{from{opacity:0;transform:translateY(18px)}}
 h1{font-size:clamp(1.9rem,7vw,2.5rem);line-height:1.1;margin:.4rem 0 .7rem;color:#fff;font-weight:900;letter-spacing:-.01em;text-shadow:0 3px 0 rgba(0,0,0,.18)}
 h1 em{font-style:normal;color:var(--g)}
 h2{font-size:1.25rem;margin:0 0 .7rem;line-height:1.3;font-weight:800}
+h3.s{color:#fff;font-size:1.2rem;margin:1.6rem 0 .2rem;font-weight:900}
 main>p{color:#f3eaff;margin:.3rem 0 1rem}
+.bk{background:rgba(255,255,255,.15);border:0;color:#fff;font:800 .9rem var(--f);cursor:pointer;padding:.45rem .9rem;border-radius:99px;margin-bottom:.4rem;transition:background .2s}
+.bk:hover{background:rgba(255,255,255,.3)}
 .big{font-size:4rem;line-height:1;text-align:center;animation:bob 2.4s ease-in-out infinite!important}
 @keyframes bob{50%{transform:translateY(-8px) rotate(-4deg)}}
 .card{background:#fff;border-radius:24px;padding:1.3rem;margin:1.1rem 0;box-shadow:0 8px 0 rgba(0,0,0,.13)}
@@ -44,20 +48,21 @@ label{display:block;font-weight:800;margin-top:.9rem}
 .pink{background:var(--pk);box-shadow:0 5px 0 #b8246c}
 .wa{background:#25d366;color:#053b1b;box-shadow:0 5px 0 #14803d}
 .ghost{background:#fff;color:var(--p);box-shadow:0 5px 0 #cdb6f2}
-.cats{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:1rem}
-.cat{border:0;border-radius:22px;padding:1.1rem .6rem;text-align:center;font:inherit;font-weight:900;font-size:1rem;cursor:pointer;color:var(--i);box-shadow:0 6px 0 rgba(0,0,0,.15);transition:transform .15s}
-.cat:hover{transform:translateY(-4px) rotate(-1deg)}.cat span{display:block;font-size:2.4rem}
-.cat small{display:block;font-weight:600;opacity:.7}
-.chip{display:inline-block;margin:.3rem .3rem 0 0;padding:.45rem .85rem;border-radius:99px;background:#f0e6ff;border:0;font:inherit;font-weight:800;font-size:.9rem;cursor:pointer;color:var(--p);transition:transform .12s}
-.chip:hover{transform:scale(1.05)}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:.8rem}
+.cat{border:0;border-radius:22px;padding:1rem .5rem;text-align:center;font:inherit;font-weight:900;font-size:1rem;cursor:pointer;color:var(--i);box-shadow:0 6px 0 rgba(0,0,0,.15);transition:transform .15s}
+.cat:hover{transform:translateY(-4px) rotate(-1deg)}.cat span{display:block;font-size:2.3rem}
+.cat small{display:block;font-weight:700;opacity:.65;font-size:.8rem}
+.chip{display:inline-block;margin:.3rem .3rem 0 0;padding:.45rem .85rem;border-radius:99px;background:#f0e6ff;border:2px solid transparent;font:inherit;font-weight:800;font-size:.9rem;cursor:pointer;color:var(--p);transition:transform .12s}
+.chip:hover{transform:scale(1.05)}.chip.on{border-color:var(--pk);background:#ffe6f2}
 .qb{border-top:2px dashed #eadcff;margin-top:1.1rem;padding-top:.1rem;animation:up .35s both}
-.qh{display:flex;align-items:center}.qh label{margin:.9rem 0 0}
-.x{margin-left:auto;background:none;border:0;font-size:1.2rem;cursor:pointer;color:#c4234f;padding:.3rem}
+.qh{display:flex;align-items:center;gap:.2rem}.qh label{margin:.9rem 0 0}
+.x{background:none;border:0;font-size:1.15rem;cursor:pointer;color:#c4234f;padding:.3rem}.x.sw{margin-left:auto;color:var(--p)}
 .row{display:flex;gap:.5rem;align-items:center;margin-top:.5rem}.row input[type=text]{margin:0}
 .row input[type=radio]{width:22px;height:22px;accent-color:var(--pk);flex-shrink:0}
 .av{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font-size:2.6rem;font-weight:900;margin:0 auto .6rem;box-shadow:0 7px 0 rgba(0,0,0,.2);color:var(--i)}
 .inv{text-align:center;color:var(--g)!important;font-weight:900;font-size:1.1rem;margin:0!important}
 .tag{display:inline-block;background:rgba(255,255,255,.2);color:#fff;border-radius:99px;padding:.2rem .8rem;font-weight:800;font-size:.9rem}
+.ex{background:var(--pk);color:#fff;border-radius:99px;padding:.1rem .6rem;font-size:.75rem;font-weight:900;vertical-align:middle;margin-left:.3rem}
 .ctr{text-align:center}
 .bar{height:14px;background:rgba(255,255,255,.28);border-radius:9px;overflow:hidden}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--g),var(--pk));border-radius:9px;transition:width .5s}
@@ -71,7 +76,7 @@ label{display:block;font-weight:800;margin-top:.9rem}
 .v{text-align:center;color:#fff;font-size:1.3rem;font-weight:800;line-height:1.35}
 .msg{color:#ffe08a;font-weight:800;margin-top:.8rem;background:rgba(0,0,0,.25);border-radius:12px;padding:.1rem .8rem;display:none}
 .msg:not(:empty){display:block}
-.note{font-size:.88rem;color:#e6d8ff;margin:.8rem 0 0}
+.note{font-size:.88rem;color:#e6d8ff;margin:.8rem 0 0}.card .note{color:#7a6a99}
 .rev{padding:.55rem 0;border-top:2px dashed #eadcff;font-size:.95rem;margin:0}
 .ok{color:#14803d;font-weight:900}.no{color:#c4234f;font-weight:900}
 .stp{display:flex;gap:.7rem;align-items:center;padding:.45rem 0}.stp span{font-size:1.8rem}
@@ -92,7 +97,7 @@ canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:9}
 </style></head>
 <body>
 <div class="fl"><i style="left:6%;top:18%">💜</i><i style="left:84%;top:12%;animation-delay:1s">🎉</i><i style="left:12%;top:70%;animation-delay:2s">🤔</i><i style="left:88%;top:62%;animation-delay:3s">✨</i><i style="left:48%;top:88%;animation-delay:4s">😂</i></div>
-<header><img src="icon-192.png" alt=""><b>Vlyne</b><a href="https://lordsgard.github.io/lordsgarden.com/">by LORDSGARDEN</a></header>
+<header><span class="hm" id="hm"><img src="icon-192.png" alt=""><b>Vlyne</b></span><a href="https://lordsgard.github.io/lordsgarden.com/">by LORDSGARDEN</a></header>
 <main id="app"></main>
 <footer>Need an app or a website? <a href="https://lordsgard.github.io/lordsgarden.com/contact.html">Talk to LORDSGARDEN</a></footer>
 <script>
@@ -106,30 +111,72 @@ canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:9}
 
   var CATS = [
     { id: "bf", e: "👯", n: "Best Friends", c: "#ffc2e0", q: [
-      ["What is my go-to comfort food?", ["Jollof rice", "Noodles and egg", "Suya", "Chocolate"]], ["What would I do with a free Saturday?", ["Sleep all day", "Hang out with friends", "Watch movies", "Go out"]],
-      ["What annoys me the most?", ["Late replies", "Loud chewing", "Being ignored", "Bad network"]], ["What is my dream holiday?", ["Dubai", "London", "Cape Town", "Stay home"]],
-      ["What is my biggest fear?", ["Snakes", "Failing", "Heights", "Being alone"]], ["What is my most used app?", ["WhatsApp", "Instagram", "TikTok", "YouTube"]],
-      ["What kind of friend am I?", ["The planner", "The funny one", "The listener", "The late one"]]] },
+      ["What do I do first when I wake up?", ["Check WhatsApp", "Scroll TikTok", "Check my bank alert", "Go back to sleep"]],
+      ["What is my favourite excuse for being late?", ["Traffic", "Network", "I was already on my way", "I overslept"]],
+      ["What would I do with ₦10 million today?", ["Pay my debts", "Start a business", "Travel abroad", "Disappear for a week"]],
+      ["What is my biggest pet peeve in a group chat?", ["Seen but no reply", "5-minute voice notes", "Too many stickers", "Forwarded good morning messages"]],
+      ["Which one am I most likely to do?", ["Cry at a movie", "Fall asleep at a party", "Get lost in my own area", "Spend my last money on food"]],
+      ["What is my toxic trait?", ["Leaving people on read", "Overthinking", "Always late", "Forgetting to reply"]],
+      ["What is my secret talent?", ["Dancing", "Mimicking people", "Cooking", "Winning arguments"]],
+      ["Where would I go for my dream holiday?", ["Dubai", "London", "Cape Town", "Zanzibar"]],
+      ["What kind of friend am I?", ["The planner", "The funny one", "The listener", "The one who is always late"]]] },
     { id: "fd", e: "🍛", n: "Food & Naija Life", c: "#ffe08a", q: [
-      ["Which soup do I love most?", ["Egusi", "Ogbono", "Oha", "Afang"]], ["Jollof: party or home?", ["Party jollof", "Home jollof", "Any jollof", "I prefer fried rice"]],
-      ["What is my street food pick?", ["Suya", "Roasted plantain", "Akara", "Shawarma"]], ["How do I take my garri?", ["With sugar and groundnut", "With fish", "With milk", "I do not eat garri"]],
-      ["What would I cook for a date?", ["Pasta", "Rice and stew", "Pepper soup", "Nothing, we order"]], ["What drink do I choose?", ["Chapman", "Zobo", "Malt", "Water only"]],
-      ["Which meal can I eat every day?", ["Rice", "Beans", "Noodles", "Yam"]]] },
-    { id: "lv", e: "💘", n: "Love & Crush", c: "#ffc2e0", q: [
-      ["What is my love language?", ["Words", "Gifts", "Time together", "Touch"]], ["What is my biggest green flag?", ["Honesty", "Loyalty", "Humour", "Kindness"]],
-      ["What is a deal breaker for me?", ["Lying", "Cheating", "Being rude", "Bad hygiene"]], ["My perfect date is...", ["Cinema", "Dinner", "Beach", "Stay in and gist"]],
-      ["How long do I take to reply?", ["Instantly", "An hour", "A day", "I leave on read"]], ["What would I never forgive?", ["Betrayal", "Forgetting my birthday", "Ghosting", "Lying"]],
-      ["Am I a romantic?", ["Very", "A bit", "Not really", "Depends on you"]]] },
+      ["Which soup would I eat on my last day on earth?", ["Egusi", "Ogbono", "Oha", "Efo riro"]],
+      ["Jollof: party or home?", ["Party jollof, no contest", "Home jollof, always", "Any jollof is good jollof", "I prefer fried rice"]],
+      ["What is my street food weakness?", ["Suya", "Roasted plantain and fish", "Akara and pap", "Shawarma"]],
+      ["How do I react when NEPA takes the light?", ["Shout \u201cUp NEPA!\u201d", "Sit quietly and scroll", "Check the generator", "Go outside to chill"]],
+      ["How do I take my garri?", ["Soaked with sugar and groundnut", "As eba with soup", "With milk and sugar", "I do not eat garri"]],
+      ["What do I order when I am treating myself?", ["Pizza", "Rice and chicken", "Pepper soup", "Ice cream"]],
+      ["How much pepper can I take?", ["None, I am a baby", "A little", "Normal", "Bring more, I am a champion"]],
+      ["What is my favourite drink?", ["Chapman", "Zobo", "Malt", "Just cold water"]],
+      ["What is my usual Sunday plan?", ["Church then rice", "Sleep all day", "Visit family", "Hang out with friends"]]] },
+    { id: "lv", e: "💘", n: "Love & Crush", c: "#ffb3c7", q: [
+      ["What is my love language?", ["Words", "Gifts", "Time together", "Touch"]],
+      ["How fast do I reply to a crush?", ["Instantly", "After 10 minutes to look cool", "The next day", "I leave on read"]],
+      ["What is an instant deal breaker for me?", ["Lying", "Cheating", "Disrespecting my family", "Poor hygiene"]],
+      ["My perfect date is...", ["Cinema and popcorn", "Dinner by candlelight", "A beach day", "Staying in with snacks"]],
+      ["What is my biggest green flag in a partner?", ["Honesty", "Loyalty", "A good sense of humour", "Kindness to everyone"]],
+      ["What would I never forgive?", ["Betrayal", "Forgetting my birthday", "Ghosting", "Lying to my face"]],
+      ["What is my relationship red flag?", ["Jealousy", "Overthinking", "Always busy", "Hot and cold"]],
+      ["Which one describes me in love?", ["Very romantic", "Quietly loyal", "Playful and teasing", "Scared of commitment"]],
+      ["What is the most romantic thing someone can do for me?", ["Surprise me with food", "Write me a message", "Plan a trip", "Remember the small things"]]] },
     { id: "fm", e: "🏠", n: "Family & Home", c: "#c9f7d4", q: [
-      ["Who am I closest to at home?", ["Mum", "Dad", "My sibling", "A grandparent"]], ["What chore do I hate most?", ["Washing plates", "Sweeping", "Cooking", "Laundry"]],
-      ["What do I do first when I get home?", ["Eat", "Sleep", "Charge my phone", "Greet everyone"]], ["Which festive season do I love most?", ["Christmas", "Eid", "Easter", "New Year"]],
-      ["What is my dream house?", ["Big mansion", "Cozy flat", "Beach house", "Wherever my family is"]], ["What is my family nickname for me?", ["Baby", "Chief", "Oga", "I have none"]]] },
+      ["Who am I closest to at home?", ["Mum", "Dad", "My sibling", "A grandparent"]],
+      ["What do I do first when I get home?", ["Eat", "Sleep", "Charge my phone", "Greet everyone and escape"]],
+      ["What chore do I hate the most?", ["Washing plates", "Sweeping", "Cooking", "Laundry"]],
+      ["How do I react when my parents call my full name?", ["Run", "Answer calmly while panicking", "Pretend not to hear", "Ask what I did"]],
+      ["What would my mum say I do too much?", ["Sleep", "Use my phone", "Eat", "Stay out late"]],
+      ["Which festive season do I love most?", ["Christmas", "Eid", "Easter", "New Year"]],
+      ["What family tradition do I enjoy most?", ["Sunday lunch", "Holiday gatherings", "The family WhatsApp group", "Visiting the village"]],
+      ["What is my family nickname?", ["Baby", "Chief", "Oga", "I have none"]],
+      ["What is my dream house?", ["A big mansion", "A cozy flat", "A beach house", "Wherever my family is"]]] },
     { id: "hs", e: "🎓", n: "Campus & Hustle", c: "#bde7ff", q: [
-      ["What is my dream career?", ["Doctor", "Engineer", "Business owner", "Content creator"]], ["How do I study?", ["Last-minute", "Daily", "In a group", "The night before"]],
-      ["What would I buy with my first big money?", ["A car", "A phone", "Land", "Invest it"]], ["What is my biggest campus struggle?", ["Lectures", "Money", "Sleep", "Network"]],
-      ["Where do I read best?", ["Library", "Hostel", "Class", "Under a tree"]], ["What is my hidden talent?", ["Singing", "Drawing", "Cooking", "Coding"]],
-      ["What time do I sleep?", ["Before 10pm", "Around midnight", "After 2am", "Whenever"]]] }
+      ["How do I really study?", ["The night before", "A little every day", "In a group", "Only after a test is announced"]],
+      ["What do I do when the lecturer says \u201cclass dismissed\u201d?", ["Run out", "Walk out calmly", "Stay and ask questions", "Check my phone first"]],
+      ["What is my biggest campus struggle?", ["Boring lectures", "Money", "Sleep", "Bad network"]],
+      ["What would I buy with my first big salary?", ["A car", "The latest phone", "Land", "Invest it"]],
+      ["Which side hustle would I start?", ["Selling snacks", "Freelance design", "Tutoring", "Reselling phones"]],
+      ["Where do I read best?", ["The library", "My hostel", "An empty classroom", "Under a tree"]],
+      ["What time do I sleep?", ["Before 10pm", "Around midnight", "After 2am", "Whenever the night allows"]],
+      ["What is my dream career?", ["Doctor", "Engineer", "Business owner", "Content creator"]],
+      ["What is my hidden talent?", ["Singing", "Drawing", "Cooking", "Coding"]]] },
+    { id: "fn", e: "🎲", n: "Random Fun", c: "#e3d4ff", q: [
+      ["If I were an animal, I would be...", ["A lion", "A cat", "A monkey", "A sloth"]],
+      ["Which superpower would I choose?", ["Flying", "Invisibility", "Reading minds", "Free data forever"]],
+      ["What would I do in a zombie apocalypse?", ["Lead the group", "Hide first", "Find food", "Pretend to be a zombie"]],
+      ["What is my phone battery usually at?", ["Above 80%", "Around 40%", "Below 10%", "Dead"]],
+      ["What would I do if I met my celebrity crush?", ["Scream", "Freeze", "Act normal and fail", "Ask for a photo"]],
+      ["What is my most embarrassing moment type?", ["Waving at a stranger", "Falling in public", "Texting the wrong person", "Forgetting someone's name"]],
+      ["How do I handle a bad day?", ["Eat", "Sleep", "Vent to a friend", "Pretend I am fine"]],
+      ["What is my biggest guilty pleasure?", ["Reality TV", "Late-night snacks", "Online shopping", "Scrolling for hours"]],
+      ["What is my dream car?", ["A Range Rover", "A Toyota Camry", "A Lexus", "Any car at all"]]] }
   ];
+  var DEMO = { n: "Ada", k: "bf", demo: 1, q: [
+    { t: "What does Ada do first when she wakes up?", o: ["Check WhatsApp", "Scroll TikTok", "Check her bank alert", "Go back to sleep"], c: 3 },
+    { t: "What is Ada's favourite excuse for being late?", o: ["Traffic", "Network", "I was already on my way", "I overslept"], c: 2 },
+    { t: "What would Ada do with ₦10 million?", o: ["Pay her debts", "Start a business", "Travel abroad", "Disappear for a week"], c: 1 },
+    { t: "What is Ada's biggest pet peeve in a group chat?", o: ["Seen but no reply", "5-minute voice notes", "Too many stickers", "Forwarded good morning messages"], c: 1 },
+    { t: "What is Ada's secret talent?", o: ["Dancing", "Mimicking people", "Cooking", "Winning arguments"], c: 3 }] };
   var VT = [
     [100, "🏆", ["{f}, you know {c} better than {c} knows themselves! 👑", "A perfect score! {c} should give you a medal. 🏅", "Na you sabi {c} pass. Best friend of the year!"]],
     [80, "😎", ["Real one! You clearly pay attention to {c}.", "{c} can trust you with secrets. Almost. 😏", "You dey {c}'s corner for real."]],
@@ -140,11 +187,12 @@ canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:9}
 
   function h(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }
   function B(t, fn, c) { var b = h("button", "btn " + (c || ""), t); b.onclick = fn; return b; }
+  function bk(t, fn) { var b = h("button", "bk", t); b.onclick = fn; return b; }
   function enc(o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
   function dec(s) { s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; return JSON.parse(decodeURIComponent(escape(atob(s)))); }
   function base() { return location.href.split("#")[0]; }
-  function fresh() { try { history.replaceState(null, "", base()); } catch (e) {} }
   function wipe() { app.innerHTML = ""; window.scrollTo(0, 0); }
+  function toHome() { history.pushState(null, "", base()); route(); }
   function rid() { var a = "abcdefghjkmnpqrstuvwxyz23456789", r = "", x = new Uint8Array(8); crypto.getRandomValues(x); for (var i = 0; i < 8; i++) r += a[x[i] % a.length]; return r; }
   function cat(id) { return CATS.filter(function (k) { return k.id === id; })[0]; }
   function ago(t) { var m = Math.round((Date.now() - new Date(t)) / 60000); return m < 1 ? "just now" : m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " d ago"; }
@@ -167,7 +215,7 @@ canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:9}
   // ---- database (Firestore REST) ----
   function post(path, obj, cb) {
     fetch(API + path + (path.indexOf("?") > -1 ? "&" : "?") + "key=" + FB.key, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ fields: { d: { stringValue: JSON.stringify(obj) } } }) })
-      .then(function (r) { if (!r.ok) throw 0; cb(true); }).catch(function () { cb(false); });
+      .then(function (r) { cb(r.ok, r.status); }).catch(function () { cb(false, "network"); });
   }
   function save(d, cb) { var id = rid(); post("?documentId=" + id, d, function (ok) { cb(ok ? id : null); }); }
   function load(id, cb) {
@@ -175,7 +223,10 @@ canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:9}
       .then(function (j) { var d = JSON.parse(j.fields.d.stringValue); cb(valid(d) ? d : null); }).catch(function () { cb(null); });
   }
   function results(id, cb) {
-    fetch(API + "/" + id + "/results?pageSize=100&key=" + FB.key).then(function (r) { return r.json(); }).then(function (j) {
+    fetch(API + "/" + id + "/results?pageSize=100&key=" + FB.key).then(function (r) {
+      if (!r.ok) { cb(null, r.status); return null; } return r.json();
+    }).then(function (j) {
+      if (!j) return;
       var L = [];
       (j.documents || []).forEach(function (x) {
         try {
@@ -185,7 +236,7 @@ canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:9}
       });
       L.sort(function (a, b) { return b.s / b.t - a.s / a.t || new Date(a.at) - new Date(b.at); });
       cb(L);
-    }).catch(function () { cb(null); });
+    }).catch(function () { cb(null, "network"); });
   }
 
   // ---- visuals ----
@@ -238,12 +289,20 @@ canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:9}
     }
     return d;
   }
+  function catGrid() {
+    var g = h("div", "cats");
+    CATS.forEach(function (k) { var b = h("button", "cat"); b.style.background = k.c; b.append(h("span", "", k.e), document.createTextNode(k.n), h("small", "", k.q.length + " questions")); b.onclick = function () { location.hash = "new/" + k.id; }; g.append(b); });
+    var cu = h("button", "cat"); cu.style.background = "#fff"; cu.append(h("span", "", "✏️"), document.createTextNode("Write my own"), h("small", "", "Start blank")); cu.onclick = function () { location.hash = "new/cu"; };
+    g.append(cu); return g;
+  }
 
   // ---- screens ----
   function home() {
-    wipe(); fresh(); quiz = null; qid = null; chal = null;
-    app.append(h("div", "big", "🤔💜"), h("h1", ""), h("p", "", "Make a quiz about yourself, send the link and see who scores highest. It takes two minutes."), B("Create your Vlyne ✨", function () { pick(); }, "gold"));
-    app.querySelector("h1").append("How well do your friends ", h("em", "", "really"), " know you?");
+    wipe(); quiz = null; qid = null; chal = null;
+    app.append(h("h1", ""), h("p", "", "Pick a vibe, edit the questions, share your link and see which friend knows you best."));
+    app.querySelector("h1").append("How well do your friends ", h("em", "", "really"), " know you? 🤔");
+    app.append(h("h3", "s", "✨ Pick a vibe to start"), catGrid());
+    app.append(B("▶ Try a 30-second demo", function () { quiz = DEMO; qid = null; intro(); }, "pink"));
     var m = live ? mine().slice(0, 6) : [];
     if (m.length) {
       var y = h("div", "card"); y.append(h("h2", "", "📊 Your quizzes"));
@@ -255,46 +314,65 @@ canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:9}
       });
       app.append(y);
     }
+    var t = function (m) { return new Date(Date.now() - m * 60000).toISOString(); };
+    var ex = h("div", "card"); ex.append(h("h2", "", "🏅 See who knows you best"));
+    ex.firstChild.append(h("span", "ex", "EXAMPLE"));
+    [{ n: "Tola", s: 6, t: 6, at: t(8) }, { n: "Emeka", s: 5, t: 6, at: t(25) }, { n: "Zainab", s: 4, t: 6, at: t(60) }, { n: "Chidi", s: 2, t: 6, at: t(180) }].forEach(function (r, i) { ex.append(row(r, i)); });
+    ex.append(h("p", "note", "Your dashboard shows every friend\u2019s score, the average, and the question that fooled them most."));
+    app.append(ex);
     var c = h("div", "card"); c.append(h("h2", "", "How it works"));
-    [["🎨", "Pick a category and edit the ready-made questions."], ["📲", "Share your link on WhatsApp or Instagram."], ["🎯", "Friends answer and get a score and a funny verdict."], ["📊", "See who answered and who knows you best."]].forEach(function (s) {
+    [["🎨", "Pick a category and edit the ready-made questions."], ["📲", "Share your link on WhatsApp or Instagram."], ["🎯", "Friends answer and get a score and a funny verdict."], ["🔥", "They challenge you back with their own quiz."]].forEach(function (s) {
       var r = h("div", "stp"); r.append(h("span", "", s[0]), h("div", "", s[1])); c.append(r);
     });
     app.append(c, h("p", "note", "Just for fun. For ages 13 and up. Please keep private details out of your questions."));
   }
 
   function pick() {
-    wipe(); fresh();
-    app.append(h("h1", "", chal ? "Challenge " + chal.to + " back 🔥" : "Pick your vibe 🎨"), h("p", "", "Choose a category for ready-made questions. You can edit every one."));
-    var g = h("div", "cats");
-    CATS.forEach(function (k) { var b = h("button", "cat"); b.style.background = k.c; b.append(h("span", "", k.e), document.createTextNode(k.n), h("small", "", k.q.length + " questions")); b.onclick = function () { edit(k); }; g.append(b); });
-    var cu = h("button", "cat"); cu.style.background = "#fff"; cu.append(h("span", "", "✏️"), document.createTextNode("Write my own"), h("small", "", "Start blank")); cu.onclick = function () { edit(null); };
-    g.append(cu); app.append(g);
+    wipe();
+    app.append(bk("\u2190 Home", toHome), h("h1", "", chal ? "Challenge " + chal.to + " back 🔥" : "Pick your vibe 🎨"), h("p", "", "Choose a category for ready-made questions. You can edit every one."), catGrid());
   }
 
   function edit(k) {
-    wipe(); fresh();
-    app.append(h("h1", "", (k ? k.e + " " + k.n : "Your questions ✏️")), h("p", "", "Edit anything. Tick the circle beside the true answer."));
+    wipe();
+    app.append(bk("\u2190 Change category", function () { location.hash = "new"; }), h("h1", "", k ? k.e + " " + k.n : "Your questions ✏️"), h("p", "", "Edit anything. Tick the circle beside the true answer."));
     var nm = h("input"); nm.type = "text"; nm.maxLength = 30; nm.placeholder = "Your first name";
     try { nm.value = localStorage.getItem("vlyne_name") || ""; } catch (e) {}
     var top = h("div", "card"); top.append(h("label", "", "Your name"), nm);
+    var sw = h("div", "card"); sw.append(h("h2", "", "🔀 Switch category"));
+    CATS.concat([{ id: "cu", e: "✏️", n: "Blank" }]).forEach(function (c) {
+      var b = h("button", "chip" + ((k ? k.id : "cu") === c.id ? " on" : ""), c.e + " " + c.n);
+      b.onclick = function () {
+        if ((k ? k.id : "cu") === c.id) return;
+        if (confirm("Switch to " + c.n + "? Your current questions will be replaced.")) { try { localStorage.setItem("vlyne_name", nm.value.trim()); } catch (e) {} location.hash = "new/" + c.id; }
+      };
+      sw.append(b);
+    });
     var list = h("div", "card"); list.append(h("h2", "", "Your questions"));
-    var more = h("div", "card"), msg = h("p", "msg");
+    var more = h("div", "card"), msg = h("p", "msg"), qs = k ? k.q : [];
     function num() { list.querySelectorAll(".qb").forEach(function (b, i) { b.querySelector("label").textContent = "Question " + (i + 1); }); }
+    function fill(b, t, o) {
+      b.querySelector("input[type=text]").value = t || "";
+      b.querySelectorAll(".row").forEach(function (r, j) { r.children[0].checked = false; r.children[1].value = (o && o[j]) || ""; });
+    }
     function add(t, o) {
       if (list.querySelectorAll(".qb").length >= 10) return;
-      var n = ++uid, b = h("div", "qb"), q = h("input"), hd = h("div", "qh"), x = h("button", "x", "\u2715");
+      var n = ++uid, b = h("div", "qb"), q = h("input"), hd = h("div", "qh"), x = h("button", "x", "\u2715"), s = h("button", "x sw", "\u21bb");
       x.title = "Remove"; x.onclick = function () { b.remove(); num(); };
-      q.type = "text"; q.maxLength = 120; q.placeholder = "Question about you"; q.value = t || "";
-      hd.append(h("label", "", ""), x); b.append(hd, q);
+      s.title = "Swap for another question"; s.onclick = function () {
+        var cur = []; list.querySelectorAll(".qb").forEach(function (z) { cur.push(z.querySelector("input[type=text]").value.trim()); });
+        var u = qs.filter(function (z) { return cur.indexOf(z[0]) < 0; });
+        if (u.length) { var p = u[Math.floor(Math.random() * u.length)]; fill(b, p[0], p[1]); }
+      };
+      q.type = "text"; q.maxLength = 120; q.placeholder = "Question about you";
+      hd.append(h("label", "", ""), k ? s : document.createTextNode(""), x); b.append(hd, q);
       for (var j = 0; j < 4; j++) {
         var r = h("div", "row"), a = h("input"), p = h("input");
         a.type = "radio"; a.name = "c" + n; a.title = "True answer";
-        p.type = "text"; p.maxLength = 60; p.placeholder = "Answer option " + (j + 1); p.value = (o && o[j]) || "";
+        p.type = "text"; p.maxLength = 60; p.placeholder = "Answer option " + (j + 1);
         r.append(a, p); b.append(r);
       }
-      list.append(b); num();
+      fill(b, t, o); list.append(b); num();
     }
-    var qs = k ? k.q : [];
     qs.slice(0, 6).forEach(function (x) { add(x[0], x[1]); });
     if (!k) { add(""); add(""); add(""); }
     app.append(top, list);
@@ -303,6 +381,7 @@ canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:9}
       qs.slice(6).forEach(function (x) { var c = h("button", "chip", x[0]); c.onclick = function () { add(x[0], x[1]); c.remove(); }; more.append(c); });
       app.append(more);
     }
+    app.append(sw);
     var go = B("Create my link 🚀", function () {
       var name = nm.value.trim();
       if (!name) { msg.textContent = "Add your name first."; return; }
@@ -343,8 +422,8 @@ canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:9}
     wa.href = "https://wa.me/?text=" + encodeURIComponent(text); wa.target = "_blank"; wa.rel = "noopener";
     c.append(cp, wa); app.append(c);
     if (id) app.append(B("📊 Open my dashboard", function () { location.hash = "d=" + id; }, "gold"));
-    app.append(B("Preview", function () { location.hash = id ? id : "q=" + enc(d); }, "ghost"), B("Home", home, "ghost"));
-    if (!id) app.append(h("p", "note", "Short links and the dashboard are switched off, so this link is long. It still works fine."));
+    app.append(B("Preview", function () { location.hash = id ? id : "q=" + enc(d); }, "ghost"), B("Home", toHome, "ghost"));
+    if (!id) app.append(h("p", "note", "Short links, the leaderboard and the dashboard are switched off, so this link is long. It still works fine."));
     chal = null;
   }
 
@@ -352,8 +431,9 @@ canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:9}
     wipe();
     var k = cat(quiz.k), n = h("input"), av = h("div", "av", quiz.n.charAt(0).toUpperCase()), cnt = h("p", "note ctr");
     av.style.background = k ? k.c : "#ffe08a"; n.type = "text"; n.maxLength = 20; n.placeholder = "Your first name";
-    app.append(av, h("p", "inv", "💌 " + quiz.n + " invited you"), h("h1", "ctr", "How well do you know " + quiz.n + "?"));
+    app.append(bk("\u2190 Home", toHome), av, h("p", "inv", "💌 " + quiz.n + " invited you"), h("h1", "ctr", "How well do you know " + quiz.n + "?"));
     var t = h("div", "ctr"); if (k) t.append(h("span", "tag", k.e + " " + k.n + " \u00b7 " + quiz.q.length + " questions")); app.append(t, cnt);
+    if (quiz.demo) cnt.textContent = "This is a demo quiz so you can see how it feels.";
     if (qid && live) results(qid, function (L) { if (L && L.length) cnt.textContent = "👥 " + L.length + (L.length > 1 ? " friends have" : " friend has") + " tried this \u00b7 top score " + L[0].s + "/" + L[0].t; });
     var c = h("div", "card"); c.append(h("label", "", "Your name"), n);
     app.append(c, B("Start 🚀", function () { play(n.value.trim() || "A friend"); }, "gold"),
@@ -376,11 +456,11 @@ canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:9}
         };
         box.append(b);
       });
-      c.append(box); app.append(bar, h("p", "note", "Question " + (i + 1) + " of " + quiz.q.length), c);
+      c.append(box); app.append(bk("\u2715 Quit", toHome), bar, h("p", "note", "Question " + (i + 1) + " of " + quiz.q.length), c);
     }
     function end() {
       wipe();
-      var n = quiz.q.length, p = Math.round(s / n * 100), v = verdict(p, you, quiz.n), id = qid, cn = quiz.n;
+      var n = quiz.q.length, p = Math.round(s / n * 100), v = verdict(p, you, quiz.n), id = qid, cn = quiz.n, demo = quiz.demo;
       var sc = h("div", "score", "0 / " + n), k = 0;
       app.append(h("p", "note ctr", you + ", you scored"), sc, h("div", "big", v.e), h("p", "v", v.t));
       var t = setInterval(function () { sc.textContent = (k++) + " / " + n; if (k > s) { clearInterval(t); sc.textContent = s + " / " + n; } }, 120);
@@ -391,27 +471,29 @@ canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:9}
       wa.target = "_blank"; wa.rel = "noopener";
       var act = h("div", "ctr");
       act.append(B("📸 Result card", function () { shareCard(info, you + " scored " + s + "/" + n + " on " + cn + "\u2019s Vlyne! " + location.href); }, "gold"), wa,
-        B("🔥 Challenge " + cn + " back", function () { chal = { to: cn, s: s, n: n }; pick(); }, "pink"));
+        B("🔥 Challenge " + cn + " back", function () { chal = { to: cn, s: s, n: n }; location.hash = "new"; }, "pink"));
       app.append(act);
-      if (id && live) {
-        var lb = h("div", "card"); lb.append(h("h2", "", "🏆 Leaderboard"), h("p", "note", "Saving your score..."));
-        app.append(lb);
-        post("/" + id + "/results", { n: you.slice(0, 20), s: s, t: n, a: ans }, function () {
-          results(id, function (L) {
+      var lb = h("div", "card"); lb.append(h("h2", "", "🏆 Leaderboard")); app.append(lb);
+      if (demo) lb.append(h("p", "note", "This was a demo. Make your own Vlyne to get a real leaderboard of your friends."));
+      else if (id && live) {
+        lb.append(h("p", "note", "Saving your score..."));
+        post("/" + id + "/results", { n: you.slice(0, 20), s: s, t: n, a: ans }, function (ok, st) {
+          results(id, function (L, err) {
             lb.innerHTML = ""; lb.append(h("h2", "", "🏆 Leaderboard"));
-            if (!L) { lb.append(h("p", "note", "Could not load the leaderboard.")); return; }
-            lb.append(h("p", "note", L.length + (L.length > 1 ? " friends have" : " friend has") + " answered"));
+            if (!ok) lb.append(h("p", "note", "Could not save your score (error " + st + ")."));
+            if (!L) { lb.append(h("p", "note", "Could not load the leaderboard (error " + err + ")." )); return; }
+            lb.append(h("p", "note", L.length + (L.length === 1 ? " friend has" : " friends have") + " answered"));
             L.slice(0, 5).forEach(function (r, j) { lb.append(row(r, j)); });
           });
         });
-      }
+      } else lb.append(h("p", "note", "The leaderboard needs a short quiz link. Ask " + cn + " to share a new one."));
       var c = h("div", "card"); c.append(h("h2", "", "How it went"));
       quiz.q.forEach(function (q, j) {
         var good = ans[j] === q.c, r = h("p", "rev");
         r.append(h("span", good ? "ok" : "no", good ? "\u2713 " : "\u2717 "), document.createTextNode(q.t + (good ? "" : " You said " + q.o[ans[j]] + ". Answer: " + q.o[q.c] + ".")));
         c.append(r);
       });
-      app.append(c, B("Make my own Vlyne ✨", function () { chal = null; pick(); }, "ghost"));
+      app.append(c, B("Make my own Vlyne ✨", function () { chal = null; location.hash = "new"; }, "ghost"), B("Home", toHome, "ghost"));
     }
     show();
   }
@@ -420,17 +502,17 @@ canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:9}
     wipe(); app.append(h("div", "big", "📊"), h("h1", "", "Loading your dashboard..."));
     load(id, function (q) {
       if (!q) return broken();
-      results(id, function (L) {
+      results(id, function (L, err) {
         wipe();
         var link = base() + "#" + id, k = cat(q.k);
-        app.append(h("div", "big", "📊"), h("h1", "", "Your dashboard"), h("p", "", (k ? k.e + " " : "") + q.n + "\u2019s Vlyne \u00b7 " + q.q.length + " questions"));
+        app.append(bk("\u2190 Home", toHome), h("div", "big", "📊"), h("h1", "", "Your dashboard"), h("p", "", (k ? k.e + " " : "") + q.n + "\u2019s Vlyne \u00b7 " + q.q.length + " questions"));
         function actions() {
           var wa = h("a", "btn wa", "Share quiz again");
           wa.href = "https://wa.me/?text=" + encodeURIComponent("Think you know me? Try my Vlyne quiz and see if you can top the leaderboard! " + link);
           wa.target = "_blank"; wa.rel = "noopener";
-          app.append(wa, B("🔄 Refresh", function () { dash(id); }, "ghost"), B("Home", home, "ghost"));
+          app.append(wa, B("🔄 Refresh", function () { dash(id); }, "ghost"), B("Home", toHome, "ghost"));
         }
-        if (!L) { app.append(h("div", "card", "Could not load the results. Check your connection and refresh.")); return actions(); }
+        if (!L) { app.append(h("div", "card", "Could not load the results (error " + err + "). Check your connection and refresh.")); return actions(); }
         if (!L.length) { app.append(h("div", "card", "No one has answered yet. Share your link and check back soon.")); return actions(); }
         var avg = Math.round(L.reduce(function (a, r) { return a + r.s / r.t; }, 0) / L.length * 100), top = L[0], worst = 2, wi = 0;
         q.q.forEach(function (x, i) {
@@ -451,15 +533,17 @@ canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:9}
     });
   }
 
-  function broken() { wipe(); app.append(h("div", "big", "😵"), h("h1", "", "This link looks broken"), h("p", "", "Ask your friend to send it again, or make your own quiz."), B("Create your Vlyne ✨", function () { pick(); }, "gold")); }
+  function broken() { wipe(); app.append(h("div", "big", "😵"), h("h1", "", "This link looks broken"), h("p", "", "Ask your friend to send it again, or make your own quiz."), B("Create your Vlyne ✨", function () { location.hash = "new"; }, "gold"), B("Home", toHome, "ghost")); }
 
   function route() {
-    var lg = /^#q=([\w-]{1,6000})$/.exec(location.hash), sh = /^#([a-z0-9]{8})$/.exec(location.hash), da = /^#d=([a-z0-9]{8})$/.exec(location.hash);
+    var hs = location.hash, lg = /^#q=([\w-]{1,6000})$/.exec(hs), sh = /^#([a-z0-9]{8})$/.exec(hs), da = /^#d=([a-z0-9]{8})$/.exec(hs), nw = /^#new(?:\/([a-z]{2}))?$/.exec(hs);
+    if (nw) { if (!nw[1]) return pick(); if (nw[1] === "cu") return edit(null); var k = cat(nw[1]); return k ? edit(k) : pick(); }
     if (lg) { try { var d = dec(lg[1]); if (valid(d)) { quiz = d; qid = null; return intro(); } } catch (e) {} return broken(); }
     if (sh && live) { wipe(); app.append(h("div", "big", "⏳"), h("h1", "", "Loading the quiz...")); return load(sh[1], function (d) { if (d) { quiz = d; qid = sh[1]; intro(); } else broken(); }); }
     if (da && live) return dash(da[1]);
     home();
   }
+  document.getElementById("hm").onclick = toHome;
   window.addEventListener("hashchange", route);
   route();
 })();
