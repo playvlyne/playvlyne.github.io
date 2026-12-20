@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | LORDSGARDEN</title>
+  <link rel="icon" href="images/favicon.ico">
+  <meta name="description" content="Tell LORDSGARDEN about your project. We reply within two working days.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="progress"></div>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="index.html" aria-label="LORDSGARDEN home">
+        <img src="images/logo-symbol-512.png" alt="">
+        LORDSGARDEN
+      </a>
+      <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="work.html">Work</a>
+        <a href="about.html">About</a>
+        <a class="btn btn-purple" href="contact.html">Contact us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="blob b1"></div>
+      <div class="wrap">
+        <span class="badge">Contact</span>
+        <h1>Tell us what you want to build.</h1>
+        <p>Share a few details and we’ll reply within two working days with honest advice and a clear next step.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap contact-grid">
+
+        <div>
+          <form id="contact-form" class="form" novalidate>
+            <!-- Paste your Web3Forms access key between the quotes -->
+            <input type="hidden" name="access_key" value="0fced305-a11f-4d05-9baf-dfeaef17c6bf">
+            <input type="hidden" name="subject" value="LORDSGARDEN website">
+            <input type="checkbox" name="botcheck" class="hide" tabindex="-1" autocomplete="off">
+
+            <label>Your name
+              <input type="text" name="name" autocomplete="name" required>
+            </label>
+            <label>Email
+              <input type="email" name="email" autocomplete="email" required>
+            </label>
+            <label>Phone or WhatsApp (optional)
+              <input type="tel" name="phone" autocomplete="tel">
+            </label>
+            <label>What do you need?
+              <select name="service">
+                <option>Software development</option>
+                <option>SaaS development</option>
+                <option>Web development</option>
+                <option>App development</option>
+                <option>Full-stack development</option>
+                <option>Not sure yet</option>
+              </select>
+            </label>
+            <label>Tell us about your project
+              <textarea name="message" required></textarea>
+            </label>
+
+            <button class="btn btn-purple" type="submit" id="send">Send message</button>
+      <p>Your details are used only to reply to your enquiry and are never sold. See our <a href="privacy.html" style="text-decoration:underline">privacy notice</a></p>
+            <p id="result" role="status"></p>
+          </form>
+        </div>
+
+        <aside class="side">
+          <h3>Other ways to reach us</h3>
+          <ul>
+            <!-- Replace with your real details -->
+            <li><strong>Email</strong><br>lordsgarden34@gmail.com</li>
+            <li><strong>Phone or WhatsApp</strong><br>+234 0701 9072 963</li>
+            <li><strong>Based in</strong><br>Nigeria</li>
+            <li><strong>Reply time</strong><br>Within 2 working days</li>
+          </ul>
+        </aside>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <h3>LORDSGARDEN</h3>
+          <p>A software development company founded in 2026 in Nigeria. We build software that helps businesses grow.</p>
+        </div>
+        <div>
+          <h3>Pages</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="work.html">Work</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="terms.html">Terms</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <ul>
+            <li>lorsgarden34@gmail.com</li>
+            <li>+234 0701 9072 963</li>
+            <li>Nigeria</li>
+          </ul>
+        </div>
+      </div>
+      <p class="copy">© <span id="year">2027</span> LORDSGARDEN. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script>
+    var form = document.getElementById("contact-form");
+    var result = document.getElementById("result");
+    var send = document.getElementById("send");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      result.className = "";
+
+      if (!form.name.value.trim() || !form.email.value.trim() || !form.message.value.trim()) {
+        result.textContent = "Please fill in your name, email and message.";
+        result.className = "bad";
+        return;
+      }
+      if (!/^\S+@\S+\.\S+$/.test(form.email.value.trim())) {
+        result.textContent = "That email address doesn’t look right. Please check it.";
+        result.className = "bad";
+        return;
+      }
+
+      send.disabled = true;
+      send.textContent = "Sending...";
+
+      fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Accept": "application/json" },
+        body: new FormData(form)
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          if (data.success) {
+            form.reset();
+            result.textContent = "Thank you. Your message has been sent and we’ll reply within 2 working days.";
+            result.className = "good";
+          } else {
+            throw new Error("failed");
+          }
+        })
+        .catch(function () {
+          result.textContent = "Message not sent. Please try again, or email us directly.";
+          result.className = "bad";
+        })
+        .then(function () {
+          send.disabled = false;
+          send.textContent = "Send message";
+        });
+    });
+  </script>
+   <a class="wa2" href="https://wa.me/2347019072963?text=Hello%20LORDSGARDEN%2C%20I%20would%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener" aria-label="Chat with LORDSGARDEN on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C7 3 3 6.8 3 11.5c0 1.9.7 3.7 1.9 5.1L4 21l4.6-1.3c1 .5 2.2.8 3.4.8 5 0 9-3.8 9-8.5S17 3 12 3z"/></svg><span>WhatsApp</span></a>
+  <style>.wa2{position:fixed;right:18px;bottom:18px;z-index:9999;display:flex;align-items:center;gap:.5rem;background:#1faa59;color:#fff;font:700 .95rem "Plus Jakarta Sans","Segoe UI",sans-serif;text-decoration:none;padding:.7rem 1.1rem;border-radius:99px;box-shadow:0 4px 14px rgba(0,0,0,.25)}.wa2 svg{width:22px;height:22px;fill:#fff}@media(max-width:520px){.wa2 span{display:none}.wa2{padding:.85rem}}</style>
+</body>
+</html>
