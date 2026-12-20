@@ -103,7 +103,7 @@ canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:9}
 <script>
 (function () {
   // Only the API key needs pasting here (keep the key you already used).
-  var FB = { project: "vlyne-3e07c", key: "AIzaSyDGD4UanW5QBKr4-38QqdVhxpkGAmbKI8g" };
+  var FB = { project: "vlyne-3e07c", key: "YOUR_API_KEY" };
   var live = FB.key.indexOf("YOUR_") !== 0;
   var API = "https://firestore.googleapis.com/v1/projects/" + FB.project + "/databases/(default)/documents/quizzes";
   var app = document.getElementById("app"), quiz = null, qid = null, chal = null, uid = 0;
@@ -203,7 +203,7 @@ canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:9}
     }
   }
   function valid(d) {
-    return d && typeof d.n === "string" && d.n.length <= 40 && Array.isArray(d.q) && d.q.length >= 3 && d.q.length <= 10 &&
+    return d && typeof d.n === "string" && d.n.length <= 40 && Array.isArray(d.q) && d.q.length >= 3 && d.q.length <= 100 &&
       d.q.every(function (q) {
         return q && typeof q.t === "string" && q.t.length <= 140 && Array.isArray(q.o) && q.o.length >= 2 && q.o.length <= 4 &&
           q.o.every(function (o) { return typeof o === "string" && o.length <= 80; }) && Number.isInteger(q.c) && q.c >= 0 && q.c < q.o.length;
@@ -355,7 +355,7 @@ canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:9}
       b.querySelectorAll(".row").forEach(function (r, j) { r.children[0].checked = false; r.children[1].value = (o && o[j]) || ""; });
     }
     function add(t, o) {
-      if (list.querySelectorAll(".qb").length >= 10) return;
+      if (list.querySelectorAll(".qb").length >= 100) return;
       var n = ++uid, b = h("div", "qb"), q = h("input"), hd = h("div", "qh"), x = h("button", "x", "\u2715"), s = h("button", "x sw", "\u21bb");
       x.title = "Remove"; x.onclick = function () { b.remove(); num(); };
       s.title = "Swap for another question"; s.onclick = function () {
@@ -404,7 +404,7 @@ canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:9}
       if (!live) return share(d, null);
       save(d, function (id) { if (id) remember(id, name); share(d, id); });
     }, "gold");
-    app.append(B("+ Custom question", function () { add(""); }, "ghost"), h("br"), go, msg);
+    app.append(B("+ Custom question", function () { add(""); var l = list.querySelectorAll(".qb"); if (l.length) l[l.length - 1].querySelector("input[type=text]").focus(); }, "ghost"), h("br"), go, msg);
   }
 
   function share(d, id) {
