@@ -324,7 +324,7 @@ canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:9}
     [["🎨", "Pick a category and edit the ready-made questions."], ["📲", "Share your link on WhatsApp or Instagram."], ["🎯", "Friends answer and get a score and a funny verdict."], ["🔥", "They challenge you back with their own quiz."]].forEach(function (s) {
       var r = h("div", "stp"); r.append(h("span", "", s[0]), h("div", "", s[1])); c.append(r);
     });
-    app.append(c, h("p", "note", "Just for fun. For ages 18 and up. Please keep private details out of your questions."));
+    app.append(c, h("p", "note", "Just for fun. For ages 18 and up, or with a parent or guardian\u2019s permission. Please keep private details out of your questions."));
   }
 
   function pick() {
@@ -400,7 +400,7 @@ canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:9}
       if (out.length < 3) { msg.textContent = "Add at least 3 complete questions."; return; }
       try { localStorage.setItem("vlyne_name", name); } catch (e) {}
       var d = { n: name, q: out }; if (k) d.k = k.id;
-      go.textContent = "Making your link..."; go.disabled = true;
+      if (!confirm("Are you 18 or older, or do you have a parent or guardian\u2019s permission to make a quiz?")) return; go.textContent = "Making your link..."; go.disabled = true;
       if (!live) return share(d, null);
       save(d, function (id) { if (id) remember(id, name); share(d, id); });
     }, "gold");
@@ -436,8 +436,8 @@ canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:9}
     if (quiz.demo) cnt.textContent = "This is a demo quiz so you can see how it feels.";
     if (qid && live) results(qid, function (L) { if (L && L.length) cnt.textContent = "👥 " + L.length + (L.length > 1 ? " friends have" : " friend has") + " tried this \u00b7 top score " + L[0].s + "/" + L[0].t; });
     var c = h("div", "card"); c.append(h("label", "", "Your name"), n);
-    app.append(c, B("Start 🚀", function () { play(n.value.trim() || "A friend"); }, "gold"),
-      h("p", "note", (qid ? "Your name and score will show on the leaderboard. " : "") + "Just for fun. For ages 13 and up."));
+    app.append(c, B("Start 🚀", function () { if (!confirm("Are you 18 or older, or do you have a parent or guardian\u2019s permission to play?")) return; play(n.value.trim() || "A friend"); }, "gold"),
+      h("p", "note", (qid ? "Your name and score will show on the leaderboard. " : "") + "Just for fun. For ages 18 and up, or with a parent or guardian\u2019s permission."));
   }
 
   function play(you) {
