@@ -709,4 +709,26 @@ p {
     height: 32px;
   }
 
+}/* DESKTOP LAYOUT FIX */
+@media (min-width: 769px) {
+    .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 220px;
+        min-width: 220px;
+        transform: none;
+        z-index: 100;
+    }
+
+    .main-area {
+        width: calc(100% - 220px);
+        margin-left: 220px;
+        min-height: 100vh;
+    }
+
+    .mobile-menu {
+        display: none;
+    }
 }
