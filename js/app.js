@@ -644,28 +644,6 @@ function updateUserDisplay() {
     if (miniAvatar) miniAvatar.textContent = getInitials(name);
     if (topAvatar) topAvatar.textContent = getInitials(name);
 }
-    event.preventDefault();
-
-    const name = displayNameInput?.value.trim();
-
-    if (!name) {
-        showToast("Please enter your name.");
-        return;
-    }
-
-    if (name.length < 2) {
-        showToast("Your name must contain at least 2 characters.");
-        return;
-    }
-
-    localStorage.setItem("vlyne_name", name);
-
-    authModal?.close();
-
-    showToast(`Welcome to Vlyne, ${name}.`);
-
-    renderPage(currentRoute);
-});
 
 
 /* =========================================
