@@ -1,308 +1,248 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="theme-color" content="#0b0714">
+    <title>Vlyne — Your Social Quiz Network</title>
+    <meta name="description" content="Create quizzes, challenge friends and discover Vlyne.">
 
-    <meta name="description"
-        content="Vlyne — Discover quizzes, challenge friends and connect through games.">
-
-    <title>Vlyne — Your World. Your Quizzes.</title>
-
+    <link rel="icon" href="assets/favicon.png">
     <link rel="manifest" href="manifest.json">
 
-    <link rel="stylesheet" href="css/main.css">
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
-
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+    <link rel="stylesheet" href="css/main.css">
 </head>
 
 <body>
 
-    <div class="app-shell">
+<div class="app-shell">
 
-        <!-- SIDEBAR -->
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
 
-        <aside class="sidebar">
+        <a href="#home" class="brand">
+            <span class="brand-mark">V</span>
+            <span>vlyne</span>
+        </a>
 
-            <div class="sidebar-header">
+        <div class="profile-mini">
+            <div class="avatar avatar-purple" id="mini-avatar">V</div>
 
-                <a href="#home" class="brand">
-                    <span class="brand-symbol">V</span>
-                    <span>vlyne<span class="accent">.</span></span>
-                </a>
-
-                <button id="menu-toggle" class="menu-toggle">
-                    ✕
-                </button>
-
+            <div>
+                <strong id="mini-name">Guest User</strong>
+                <small>Your Vlyne account</small>
             </div>
 
+            <span class="online-dot"></span>
+        </div>
 
-            <!-- MINI PROFILE -->
+        <nav class="side-nav">
 
-            <div class="mini-profile">
+            <div class="nav-label">MENU</div>
 
-                <div class="mini-avatar" id="mini-avatar">
-                    G
-                </div>
+            <a href="#home" class="nav-item active" data-route="home">
+                <span>⌂</span>
+                <span>Home</span>
+            </a>
 
-                <div class="mini-profile-info">
-                    <strong id="mini-profile-name">Guest</strong>
-                    <span>Vlyne member</span>
-                </div>
+            <a href="#explore" class="nav-item" data-route="explore">
+                <span>⌕</span>
+                <span>Explore</span>
+            </a>
 
-                <span class="profile-arrow">⌄</span>
+            <a href="#friends" class="nav-item" data-route="friends">
+                <span>♧</span>
+                <span>Friends</span>
+            </a>
 
-            </div>
+            <a href="#notifications" class="nav-item" data-route="notifications">
+                <span>♢</span>
+                <span>Notifications</span>
+                <span class="nav-count">0</span>
+            </a>
 
+            <div class="nav-label nav-label-spaced">YOUR SPACE</div>
 
-            <!-- NAVIGATION -->
+            <a href="#profile" class="nav-item" data-route="profile">
+                <span>◉</span>
+                <span>My Profile</span>
+            </a>
 
-            <nav class="sidebar-nav">
+            <a href="classic.html#new" class="nav-item">
+                <span>＋</span>
+                <span>Create Quiz</span>
+            </a>
 
-                <span class="nav-label">MENU</span>
+            <a href="classic.html" class="nav-item">
+                <span>▤</span>
+                <span>Classic Vlyne</span>
+            </a>
 
-                <a href="#home" class="nav-item active" data-route="home">
-                    <span class="nav-icon">⌂</span>
-                    <span>Home</span>
-                </a>
+        </nav>
 
-                <a href="#explore" class="nav-item" data-route="explore">
-                    <span class="nav-icon">⌕</span>
-                    <span>Explore</span>
-                </a>
+        <div class="sidebar-bottom">
 
-                <a href="#friends" class="nav-item" data-route="friends">
-                    <span class="nav-icon">♧</span>
-                    <span>Friends</span>
-                </a>
-
-                <a href="#notifications" class="nav-item"
-                    data-route="notifications">
-
-                    <span class="nav-icon">♧</span>
-                    <span>Notifications</span>
-
-                    <span class="nav-badge">0</span>
-
-                </a>
-
-
-                <span class="nav-label nav-label-spaced">
-                    YOUR SPACE
-                </span>
-
-                <a href="classic.html#new" class="nav-item">
-                    <span class="nav-icon">＋</span>
-                    <span>Create quiz</span>
-                </a>
-
-                <a href="classic.html" class="nav-item">
-                    <span class="nav-icon">▣</span>
-                    <span>Classic Vlyne</span>
-                </a>
-
-                <a href="#profile" class="nav-item" data-route="profile">
-                    <span class="nav-icon">◎</span>
-                    <span>My profile</span>
-                </a>
-
-            </nav>
-
-
-            <!-- SIDEBAR FOOTER -->
-
-            <div class="sidebar-footer">
-
-                <div class="sidebar-footer-decoration">
-                    <span>✦</span>
-                </div>
-
+            <div class="upgrade-card">
+                <span class="sparkle">✦</span>
                 <strong>Your world. Your quizzes.</strong>
-
-                <p>
-                    Connect, play and discover something new.
-                </p>
-
-                <button id="sign-in-nav" class="btn btn-primary sidebar-signin">
-                    Get started
+                <p>Challenge your friends and discover something new.</p>
+                <button class="text-button" data-route="explore">
+                    Explore Vlyne →
                 </button>
-
             </div>
 
-        </aside>
-
-
-
-        <!-- MAIN AREA -->
-
-        <div class="main-wrapper">
-
-
-            <!-- TOPBAR -->
-
-            <header class="topbar">
-
-                <button id="mobile-menu-button"
-                    class="mobile-menu-button"
-                    onclick="document.querySelector('.sidebar').classList.toggle('open')">
-
-                    ☰
-
-                </button>
-
-
-                <div class="topbar-search">
-
-                    <span class="search-icon">⌕</span>
-
-                    <input
-                        type="search"
-                        id="global-search"
-                        placeholder="Search quizzes, people and more..."
-                        autocomplete="off"
-                    >
-
-                    <span class="search-shortcut">ENTER</span>
-
-                </div>
-
-
-                <div class="topbar-actions">
-
-                    <button
-                        id="top-notifications"
-                        class="topbar-icon"
-                        aria-label="Notifications">
-
-                        ♧
-
-                    </button>
-
-
-                    <button
-                        id="top-profile"
-                        class="topbar-avatar"
-                        aria-label="My profile">
-
-                        G
-
-                    </button>
-
-                </div>
-
-            </header>
-
-
-
-            <!-- PAGE CONTENT -->
-
-            <main id="view" class="page-content">
-
-                <!-- JavaScript renders pages here -->
-
-            </main>
-
-
-
-            <!-- FOOTER -->
-
-            <footer class="main-footer">
-
-                <div class="footer-brand">
-                    vlyne<span class="accent">.</span>
-                </div>
-
-                <span>Made for people who love to play.</span>
-
-                <a href="privacy.html">Privacy</a>
-
-                <span>© 2026 Vlyne</span>
-
-            </footer>
+            <small>POWERED BY <b>LORDSGARDEN</b></small>
 
         </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT AREA -->
+    <div class="main-area">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <button
+                class="icon-button mobile-menu"
+                id="mobile-menu"
+                type="button"
+                aria-label="Open menu"
+            >
+                ☰
+            </button>
+
+            <a href="#home" class="mobile-brand">
+                Vlyne<span>.</span>
+            </a>
+
+            <div class="search-wrap">
+                <span>⌕</span>
+
+                <input
+                    type="search"
+                    id="global-search"
+                    placeholder="Search quizzes, people and more..."
+                    autocomplete="off"
+                >
+            </div>
+
+            <div class="top-actions">
+
+                <button
+                    class="icon-button"
+                    id="top-notifications"
+                    type="button"
+                    aria-label="Notifications"
+                >
+                    ♢
+                </button>
+
+                <button
+                    class="top-avatar"
+                    id="top-profile"
+                    type="button"
+                    data-route="profile"
+                >
+                    V
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- DYNAMIC PAGE CONTENT -->
+        <main class="content" id="view">
+
+            <div class="welcome-section">
+                <p class="eyebrow">WELCOME TO VLYNE</p>
+                <h1>Your world of quizzes.</h1>
+                <p>Discover, create and challenge your friends.</p>
+            </div>
+
+        </main>
+
+
+        <!-- FOOTER -->
+        <footer class="app-footer">
+
+            <span>© 2026 Vlyne by LORDSGARDEN</span>
+
+            <div>
+                <a href="privacy.html">Privacy</a>
+            </div>
+
+        </footer>
 
     </div>
 
+</div>
 
 
-    <!-- AUTHENTICATION / WELCOME MODAL -->
+<!-- WELCOME MODAL -->
+<dialog class="modal" id="auth-modal">
 
-    <dialog id="auth-modal" class="auth-modal">
+    <div class="modal-card">
 
-        <div class="modal-content">
-
-            <div class="modal-logo">
-                V<span>.</span>
-            </div>
-
-            <span class="eyebrow">WELCOME TO VLYNE</span>
-
-            <h2>Let's get you started.</h2>
-
-            <p>
-                What should we call you?
-            </p>
-
-
-            <form id="auth-form">
-
-                <label for="display-name">
-                    Your name
-                </label>
-
-                <input
-                    type="text"
-                    id="display-name"
-                    placeholder="Enter your name"
-                    maxlength="30"
-                    required
-                    autocomplete="name"
-                >
-
-                <button
-                    type="submit"
-                    id="preview-continue"
-                    class="btn btn-primary modal-submit">
-
-                    Continue →
-
-                </button>
-
-            </form>
-
-
-            <small>
-                You can create your full account later.
-            </small>
-
+        <div class="brand modal-mark">
+            <span class="brand-mark">V</span>
+            <span>vlyne</span>
         </div>
 
-    </dialog>
+        <p class="eyebrow">YOUR JOURNEY STARTS HERE</p>
+
+        <h2>Let's get you started.</h2>
+
+        <p class="muted">
+            What should we call you?
+        </p>
+
+        <form id="auth-form">
+
+            <label for="display-name">Your name</label>
+
+            <input
+                type="text"
+                id="display-name"
+                placeholder="Enter your name"
+                minlength="2"
+                maxlength="30"
+                autocomplete="name"
+                required
+            >
+
+            <button
+                type="submit"
+                class="primary-button full"
+                id="preview-continue"
+            >
+                Continue →
+            </button>
+
+        </form>
+
+        <p class="tiny-note">
+            Welcome to a different kind of social experience.
+        </p>
+
+    </div>
+
+</dialog>
 
 
-
-    <!-- TOAST NOTIFICATION -->
-
-    <div id="toast" class="toast"></div>
+<!-- TOAST NOTIFICATIONS -->
+<div class="toast" id="toast"></div>
 
 
-
-    <!-- JAVASCRIPT -->
-
-    <script type="module" src="js/app.js"></script>
+<!-- APPLICATION JAVASCRIPT -->
+<script type="module" src="js/app.js"></script>
 
 </body>
-
 </html>
