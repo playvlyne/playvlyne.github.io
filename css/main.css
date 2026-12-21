@@ -1820,3 +1820,94 @@ button:active,
     transition: none !important;
   }
 }
+/* ==========================================
+   VLYNE — ORIGINAL QUIZ POSTER ARTWORK
+========================================== */
+
+.quiz-card {
+    overflow: hidden;
+}
+
+.quiz-card-art {
+    height: 175px;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: 13px;
+    margin: 10px 10px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.quiz-card-art svg {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transition: transform .5s ease;
+}
+
+.quiz-card:hover .quiz-card-art svg {
+    transform: scale(1.09);
+}
+
+.art-label {
+    position: absolute;
+    top: 13px;
+    left: 15px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,.8);
+}
+
+.art-caption {
+    position: absolute;
+    bottom: 13px;
+    left: 15px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: rgba(255,255,255,.85);
+}
+
+.art-anime {
+    background: linear-gradient(130deg, #170d31, #56318a, #a34cce);
+}
+
+.art-football {
+    background: linear-gradient(130deg, #092c28, #14654b, #4b9c69);
+}
+
+.art-movies {
+    background: linear-gradient(130deg, #24102d, #793d51, #d88756);
+}
+
+.art-love {
+    background: linear-gradient(130deg, #48152e, #a42c64, #ed709c);
+}
+
+.art-naija {
+    background: linear-gradient(130deg, #092d25, #137a50, #60a875);
+}
+
+.art-gaming {
+    background: linear-gradient(130deg, #170d36, #5130a2, #9264e8);
+}
+
+.art-general {
+    background: linear-gradient(130deg, #17152f, #49417d, #9280cb);
+}
+
+@media (max-width: 600px) {
+    .quiz-card-art {
+        height: 145px;
+    }
+
+    .art-label,
+    .art-caption {
+        font-size: 8px;
+    }
+}
