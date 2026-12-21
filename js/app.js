@@ -1,18 +1,22 @@
-/* =========================================
+/* ==========================================
    VLYNE — APPLICATION CORE
-   Interface and navigation foundation
-========================================= */
+   Clean replacement
+========================================== */
 
 const view = document.getElementById("view");
 const toast = document.getElementById("toast");
+const authModal = document.getElementById("auth-modal");
+const authForm = document.getElementById("auth-form");
+const displayNameInput = document.getElementById("display-name");
 
 let currentRoute = "home";
 
-/* =========================================
-   SAMPLE DATA
-========================================= */
 
-const sampleQuizzes = [
+/* ==========================================
+   SAMPLE QUIZ DATA
+========================================== */
+
+const quizzes = [
     {
         title: "How well do you know your best friend?",
         category: "Best Friends",
@@ -64,36 +68,23 @@ const sampleQuizzes = [
 ];
 
 
-/* =========================================
+/* ==========================================
    UTILITIES
-========================================= */
+========================================== */
 
-function showToast(message) {
-    if (!toast) return;
-
-    toast.textContent = message;
-    toast.classList.add("show");
-
-    clearTimeout(window.toastTimer);
-
-    window.toastTimer = setTimeout(() => {
-        toast.classList.remove("show");
-    }, 3000);
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
 }
 
 
-function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, character => {
-        const entities = {
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#039;"
-        };
-
-        return entities[character];
-    });
+function getName() {
+    return localStorage.getItem("vlyne_name") || "Guest";
 }
 
 
@@ -107,62 +98,102 @@ function getInitials(name) {
 }
 
 
-/* =========================================
+function showToast(message) {
+    if (!toast) return;
+
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    clearTimeout(window.vlyneToastTimer);
+
+    window.vlyneToastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 3000);
+}
+
+
+/* ==========================================
+   USER DISPLAY
+========================================== */
+
+function updateUserDisplay() {
+    const name = getName();
+
+    const miniName = document.getElementById("mini-profile-name");
+    const miniAvatar = document.getElementById("mini-avatar");
+    const topAvatar = document.getElementById("top-profile");
+
+    if (miniName) {
+        miniName.textContent = name;
+    }
+
+    if (miniAvatar) {
+        miniAvatar.textContent = getInitials(name);
+    }
+
+    if (topAvatar) {
+        topAvatar.textContent = getInitials(name);
+    }
+}
+
+
+/* ==========================================
    NAVIGATION
-========================================= */
+========================================== */
 
 function navigate(route) {
     currentRoute = route;
 
-    const cleanRoute = route.split("?")[0];
-
     document.querySelectorAll("[data-route]").forEach(link => {
         link.classList.toggle(
             "active",
-            link.dataset.route === cleanRoute
+            link.dataset.route === route
         );
     });
 
     renderPage(route);
 
     document.querySelector(".sidebar")?.classList.remove("open");
+
+    if (window.location.hash !== `#${route}`) {
+        history.replaceState(null, "", `#${route}`);
+    }
 }
 
 
 function renderPage(route) {
-    if (!view) return;
+    switch (route) {
+        case "home":
+            renderHome();
+            break;
 
-    if (route === "home") {
-        renderHome();
-    }
+        case "explore":
+            renderExplore();
+            break;
 
-    else if (route === "explore") {
-        renderExplore();
-    }
+        case "friends":
+            renderFriends();
+            break;
 
-    else if (route === "friends") {
-        renderFriends();
-    }
+        case "notifications":
+            renderNotifications();
+            break;
 
-    else if (route === "notifications") {
-        renderNotifications();
-    }
+        case "profile":
+            renderProfile();
+            break;
 
-    else if (route === "profile") {
-        renderProfile();
-    }
-
-    else {
-        renderHome();
+        default:
+            renderHome();
     }
 }
 
 
-/* =========================================
-   SHARED COMPONENTS
-========================================= */
+/* ==========================================
+   COMPONENTS
+========================================== */
 
-function renderSectionHeading(title, subtitle, action = "") {
+function sectionHeading(title, subtitle, action = "") {
     return `
         <div class="section-heading">
             <div>
@@ -175,14 +206,16 @@ function renderSectionHeading(title, subtitle, action = "") {
 }
 
 
-function renderQuizCard(quiz) {
+function quizCard(quiz) {
     return `
         <article class="quiz-card">
+
             <div class="quiz-card-icon">
                 ${quiz.icon}
             </div>
 
             <div class="quiz-card-content">
+
                 <span class="quiz-category">
                     ${escapeHTML(quiz.category)}
                 </span>
@@ -199,49 +232,66 @@ function renderQuizCard(quiz) {
 
                     <button
                         class="btn btn-small btn-primary"
-                        onclick="openQuiz('${escapeHTML(quiz.title)}')"
-                    >
+                        data-play-quiz="${escapeHTML(quiz.title)}">
                         Play
                     </button>
                 </div>
+
             </div>
+
         </article>
     `;
 }
 
 
-function renderQuizGrid(quizzes) {
-    if (!quizzes.length) {
+function quizGrid(list) {
+    if (!list.length) {
         return `
             <div class="empty-state">
                 <div class="empty-icon">🔎</div>
                 <h3>No quizzes found</h3>
-                <p>Try searching for something else.</p>
+                <p>Try another search.</p>
             </div>
         `;
     }
 
     return `
         <div class="quiz-grid">
-            ${quizzes.map(renderQuizCard).join("")}
+            ${list.map(quizCard).join("")}
         </div>
     `;
 }
 
 
-/* =========================================
-   HOME
-========================================= */
+function categoryCard(icon, name) {
+    return `
+        <button class="category-card" data-category="${escapeHTML(name)}">
+            <span>${icon}</span>
+            <strong>${escapeHTML(name)}</strong>
+            <span class="category-arrow">↗</span>
+        </button>
+    `;
+}
+
+
+/* ==========================================
+   HOME PAGE
+========================================== */
 
 function renderHome() {
-    const savedName = localStorage.getItem("vlyne_name") || "Guest";
-
     view.innerHTML = `
-        <section class="welcome-section">
-            <div>
-                <span class="eyebrow">YOUR WORLD. YOUR QUIZZES.</span>
 
-                <h1>Welcome to Vlyne<span class="accent">.</span></h1>
+        <section class="welcome-section">
+
+            <div>
+
+                <span class="eyebrow">
+                    YOUR WORLD. YOUR QUIZZES.
+                </span>
+
+                <h1>
+                    Welcome to Vlyne<span class="accent">.</span>
+                </h1>
 
                 <p>
                     Discover quizzes, challenge your friends
@@ -249,16 +299,19 @@ function renderHome() {
                 </p>
 
                 <div class="welcome-actions">
-                    <button class="btn btn-primary"
-                        onclick="window.location.href='classic.html#new'">
+
+                    <a href="classic.html#new"
+                       class="btn btn-primary">
                         + Create a quiz
-                    </button>
+                    </a>
 
                     <button class="btn btn-secondary"
-                        onclick="navigate('explore')">
+                        data-navigate="explore">
                         Explore quizzes
                     </button>
+
                 </div>
+
             </div>
 
             <div class="welcome-decoration">
@@ -266,9 +319,12 @@ function renderHome() {
                 <div class="decoration-card decoration-two">⚡</div>
                 <div class="decoration-card decoration-three">🎯</div>
             </div>
+
         </section>
 
+
         <section class="stats-grid">
+
             <div class="stat-card">
                 <span class="stat-icon">📝</span>
                 <span class="stat-number">0</span>
@@ -292,254 +348,331 @@ function renderHome() {
                 <span class="stat-number">0</span>
                 <span class="stat-label">Achievements</span>
             </div>
+
         </section>
 
+
         <section class="content-section">
-            ${renderSectionHeading(
+
+            ${sectionHeading(
                 "Trending quizzes",
                 "See what people are playing right now.",
-                `<button class="text-button" onclick="navigate('explore')">Explore all →</button>`
+                `<button class="text-button" data-navigate="explore">Explore all →</button>`
             )}
 
-            ${renderQuizGrid(sampleQuizzes.slice(0, 3))}
+            ${quizGrid(quizzes.slice(0, 3))}
+
         </section>
 
+
         <section class="content-section">
-            ${renderSectionHeading(
+
+            ${sectionHeading(
                 "Discover something new",
                 "Find quizzes that match your interests."
             )}
 
             <div class="category-grid">
-                ${renderCategory("🎌", "Anime")}
-                ${renderCategory("🎬", "Movies & TV")}
-                ${renderCategory("⚽", "Sports")}
-                ${renderCategory("🎮", "Gaming")}
-                ${renderCategory("❤️", "Love")}
-                ${renderCategory("🇳🇬", "Naija Life")}
+
+                ${categoryCard("🎌", "Anime")}
+                ${categoryCard("🎬", "Movies & TV")}
+                ${categoryCard("⚽", "Sports")}
+                ${categoryCard("🎮", "Gaming")}
+                ${categoryCard("❤️", "Love")}
+                ${categoryCard("🇳🇬", "Naija Life")}
+
             </div>
+
         </section>
 
-        <p class="home-note">
-            Signed in as ${escapeHTML(savedName)} · Vlyne is just getting started.
-        </p>
     `;
+
 }
 
 
-function renderCategory(icon, name) {
-    return `
-        <button class="category-card"
-            onclick="filterCategory('${name}')">
-            <span>${icon}</span>
-            <strong>${name}</strong>
-            <span class="category-arrow">↗</span>
-        </button>
-    `;
-}
-
-
-/* =========================================
-   EXPLORE
-========================================= */
+/* ==========================================
+   EXPLORE PAGE
+========================================== */
 
 function renderExplore() {
     view.innerHTML = `
+
         <div class="page-header">
+
             <span class="eyebrow">DISCOVER</span>
-            <h1>Explore<span class="accent">.</span></h1>
-            <p>Find quizzes, test your knowledge and challenge yourself.</p>
+
+            <h1>
+                Explore<span class="accent">.</span>
+            </h1>
+
+            <p>
+                Find quizzes, test your knowledge and challenge yourself.
+            </p>
+
         </div>
 
+
         <div class="explore-search">
+
             <span>⌕</span>
+
             <input
-                type="text"
+                type="search"
                 id="explore-search-input"
                 placeholder="Search quizzes or categories..."
             >
+
         </div>
 
+
         <section class="content-section">
-            ${renderSectionHeading(
+
+            ${sectionHeading(
                 "Popular categories",
                 "Choose a category and start exploring."
             )}
 
             <div class="category-grid">
-                ${renderCategory("🎌", "Anime")}
-                ${renderCategory("🎬", "Movies & TV")}
-                ${renderCategory("⚽", "Sports")}
-                ${renderCategory("🎮", "Gaming")}
-                ${renderCategory("🧠", "Science")}
-                ${renderCategory("🌍", "General Knowledge")}
-                ${renderCategory("❤️", "Love")}
-                ${renderCategory("🇳🇬", "Naija Life")}
+
+                ${categoryCard("🎌", "Anime")}
+                ${categoryCard("🎬", "Movies & TV")}
+                ${categoryCard("⚽", "Sports")}
+                ${categoryCard("🎮", "Gaming")}
+                ${categoryCard("🧠", "Science")}
+                ${categoryCard("🌍", "General Knowledge")}
+                ${categoryCard("❤️", "Love")}
+                ${categoryCard("🇳🇬", "Naija Life")}
+
             </div>
+
         </section>
 
+
         <section class="content-section">
+
             <div id="explore-results">
-                ${renderSectionHeading(
+
+                ${sectionHeading(
                     "All quizzes",
                     "Popular quizzes from the Vlyne community."
                 )}
 
-                ${renderQuizGrid(sampleQuizzes)}
+                ${quizGrid(quizzes)}
+
             </div>
+
         </section>
+
     `;
 
-    const searchInput = document.getElementById("explore-search-input");
+    const input = document.getElementById("explore-search-input");
 
-    searchInput?.addEventListener("input", event => {
-        const query = event.target.value.toLowerCase();
-
-        const filtered = sampleQuizzes.filter(quiz =>
-            quiz.title.toLowerCase().includes(query) ||
-            quiz.category.toLowerCase().includes(query)
-        );
-
-        const results = document.getElementById("explore-results");
-
-        results.innerHTML = `
-            ${renderSectionHeading(
-                "Search results",
-                `${filtered.length} quizzes found.`
-            )}
-
-            ${renderQuizGrid(filtered)}
-        `;
+    input.addEventListener("input", () => {
+        filterExplore(input.value);
     });
 }
 
 
-function filterCategory(category) {
-    navigate("explore");
+function filterExplore(query) {
+    const search = query.toLowerCase().trim();
 
-    const input = document.getElementById("explore-search-input");
+    const results = quizzes.filter(quiz =>
+        quiz.title.toLowerCase().includes(search) ||
+        quiz.category.toLowerCase().includes(search)
+    );
 
-    if (input) {
-        input.value = category;
-        input.dispatchEvent(new Event("input"));
-    }
+    const container = document.getElementById("explore-results");
+
+    if (!container) return;
+
+    container.innerHTML = `
+        ${sectionHeading(
+            "Search results",
+            `${results.length} quizzes found.`
+        )}
+
+        ${quizGrid(results)}
+    `;
 }
 
 
-/* =========================================
-   FRIENDS
-========================================= */
+/* ==========================================
+   FRIENDS PAGE
+========================================== */
 
 function renderFriends() {
     view.innerHTML = `
+
         <div class="page-header">
+
             <span class="eyebrow">YOUR COMMUNITY</span>
-            <h1>Friends<span class="accent">.</span></h1>
-            <p>Connect with people and challenge them on Vlyne.</p>
+
+            <h1>
+                Friends<span class="accent">.</span>
+            </h1>
+
+            <p>
+                Connect with people and challenge them on Vlyne.
+            </p>
+
         </div>
 
+
         <div class="feature-banner">
+
             <div>
+
                 <h2>Your people make the game better.</h2>
+
                 <p>
                     Find friends, send requests and compete
                     with people you know.
                 </p>
+
             </div>
 
             <div class="feature-banner-icon">👥</div>
+
         </div>
 
+
         <section class="content-section">
-            ${renderSectionHeading(
+
+            ${sectionHeading(
                 "Find people",
                 "Search for people by their username."
             )}
 
             <div class="explore-search">
+
                 <span>⌕</span>
+
                 <input
-                    type="text"
-                    id="friend-search"
+                    type="search"
                     placeholder="Search usernames..."
+                    id="friend-search"
                 >
+
             </div>
+
         </section>
 
+
         <div class="empty-state">
+
             <div class="empty-icon">🤝</div>
+
             <h3>Your friends list is waiting.</h3>
+
             <p>
                 Friend discovery and friend requests
                 will be connected when accounts are implemented.
             </p>
+
         </div>
+
     `;
 }
 
 
-/* =========================================
-   NOTIFICATIONS
-========================================= */
+/* ==========================================
+   NOTIFICATIONS PAGE
+========================================== */
 
 function renderNotifications() {
     view.innerHTML = `
+
         <div class="page-header">
+
             <span class="eyebrow">STAY UPDATED</span>
-            <h1>Notifications<span class="accent">.</span></h1>
-            <p>Everything happening around your Vlyne account.</p>
+
+            <h1>
+                Notifications<span class="accent">.</span>
+            </h1>
+
+            <p>
+                Everything happening around your Vlyne account.
+            </p>
+
         </div>
 
+
         <div class="empty-state">
+
             <div class="empty-icon">🔔</div>
+
             <h3>You're all caught up.</h3>
+
             <p>
                 Friend requests, quiz challenges and activity
                 notifications will appear here.
             </p>
+
         </div>
+
     `;
 }
 
 
-/* =========================================
-   PROFILE
-========================================= */
+/* ==========================================
+   PROFILE PAGE
+========================================== */
 
 function renderProfile() {
-    const name = localStorage.getItem("vlyne_name") || "Guest";
+    const name = getName();
+
+    const username = name.toLowerCase().replace(/\s+/g, "");
 
     view.innerHTML = `
+
         <div class="page-header">
+
             <span class="eyebrow">YOUR SPACE</span>
-            <h1>My Profile<span class="accent">.</span></h1>
-            <p>Your identity and activity on Vlyne.</p>
+
+            <h1>
+                My Profile<span class="accent">.</span>
+            </h1>
+
+            <p>
+                Your identity and activity on Vlyne.
+            </p>
+
         </div>
 
+
         <div class="profile-card">
+
             <div class="profile-avatar-large">
-                ${getInitials(name)}
+                ${escapeHTML(getInitials(name))}
             </div>
 
             <div class="profile-details">
+
                 <h2>${escapeHTML(name)}</h2>
-                <p>@${escapeHTML(name.toLowerCase().replace(/\s+/g, ""))}</p>
+
+                <p>@${escapeHTML(username)}</p>
+
                 <span class="profile-status">New to Vlyne</span>
+
             </div>
 
             <button class="btn btn-secondary"
-                onclick="showToast('Profile editing is coming soon.')">
+                data-toast="Profile editing is coming soon.">
                 Edit profile
             </button>
+
         </div>
 
+
         <section class="content-section">
-            ${renderSectionHeading(
+
+            ${sectionHeading(
                 "Your activity",
                 "Your quizzes and achievements will appear here."
             )}
 
             <div class="stats-grid">
+
                 <div class="stat-card">
                     <span class="stat-number">0</span>
                     <span class="stat-label">Created</span>
@@ -554,32 +687,70 @@ function renderProfile() {
                     <span class="stat-number">0</span>
                     <span class="stat-label">Friends</span>
                 </div>
+
             </div>
+
         </section>
+
     `;
 }
 
 
-/* =========================================
-   QUIZ ACTION
-========================================= */
+/* ==========================================
+   CLICK HANDLER
+========================================== */
 
-function openQuiz(title) {
-    showToast(`Opening "${title}"...`);
+document.addEventListener("click", event => {
 
-    // These are currently sample discovery cards.
-    // Real quiz links will be connected to the existing quiz engine.
-}
+    const navigation = event.target.closest("[data-navigate]");
+
+    if (navigation) {
+        navigate(navigation.dataset.navigate);
+        return;
+    }
 
 
-/* =========================================
-   SEARCH
-========================================= */
+    const category = event.target.closest("[data-category]");
 
-const globalSearch = document.getElementById("global-search");
+    if (category) {
+        navigate("explore");
 
-globalSearch?.addEventListener("keydown", event => {
+        const input = document.getElementById("explore-search-input");
+
+        if (input) {
+            input.value = category.dataset.category;
+            filterExplore(input.value);
+        }
+
+        return;
+    }
+
+
+    const playButton = event.target.closest("[data-play-quiz]");
+
+    if (playButton) {
+        showToast("Quiz integration is coming next.");
+        return;
+    }
+
+
+    const toastButton = event.target.closest("[data-toast]");
+
+    if (toastButton) {
+        showToast(toastButton.dataset.toast);
+    }
+
+});
+
+
+/* ==========================================
+   GLOBAL SEARCH
+========================================== */
+
+document.getElementById("global-search")?.addEventListener("keydown", event => {
+
     if (event.key === "Enter") {
+
         const query = event.target.value.trim();
 
         navigate("explore");
@@ -588,134 +759,90 @@ globalSearch?.addEventListener("keydown", event => {
 
         if (input) {
             input.value = query;
-            input.dispatchEvent(new Event("input"));
+            filterExplore(query);
         }
+
     }
+
 });
 
 
-/* =========================================
-   AUTHENTICATION MODAL
-========================================= */
+/* ==========================================
+   WELCOME FORM
+========================================== */
 
-const authModal = document.getElementById("auth-modal");
-const displayNameInput = document.getElementById("display-name");
-const previewContinue = document.getElementById("preview-continue");
+authForm?.addEventListener("submit", event => {
 
-const existingName = localStorage.getItem("vlyne_name");
-
-if (!existingName && authModal) {
-    setTimeout(() => {
-        authModal.showModal();
-    }, 700);
-}
-
-
-document.getElementById("auth-form")?.addEventListener("submit", event => {
     event.preventDefault();
 
-    const name = displayNameInput?.value.trim();
+    const name = displayNameInput.value.trim();
 
-    if (!name || name.length < 2) {
-        showToast("Please enter a valid name.");
+    if (name.length < 2) {
+        showToast("Please enter a name with at least 2 characters.");
         return;
     }
 
     localStorage.setItem("vlyne_name", name);
 
-    authModal?.close();
-
-    showToast(`Welcome to Vlyne, ${name}.`);
+    authModal.close();
 
     updateUserDisplay();
 
     renderPage(currentRoute);
+
+    showToast(`Welcome to Vlyne, ${name}.`);
+
 });
 
 
-function updateUserDisplay() {
-    const name = localStorage.getItem("vlyne_name") || "Guest";
-
-    const miniName = document.getElementById("mini-profile-name");
-    const miniAvatar = document.getElementById("mini-avatar");
-    const topAvatar = document.getElementById("top-profile");
-
-    if (miniName) miniName.textContent = name;
-    if (miniAvatar) miniAvatar.textContent = getInitials(name);
-    if (topAvatar) topAvatar.textContent = getInitials(name);
-}
-
-
-/* =========================================
-   SIGN-IN BUTTONS
-========================================= */
+/* ==========================================
+   SIGN IN
+========================================== */
 
 document.getElementById("sign-in-nav")?.addEventListener("click", () => {
+
     if (authModal) {
         authModal.showModal();
     }
+
 });
 
+
+/* ==========================================
+   PROFILE BUTTON
+========================================== */
 
 document.getElementById("top-profile")?.addEventListener("click", () => {
     navigate("profile");
 });
 
 
-/* =========================================
-   NOTIFICATION BUTTON
-========================================= */
+/* ==========================================
+   NOTIFICATIONS BUTTON
+========================================== */
 
 document.getElementById("top-notifications")?.addEventListener("click", () => {
     navigate("notifications");
 });
 
 
-/* =========================================
+/* ==========================================
    MOBILE MENU
-========================================= */
+========================================== */
 
 document.getElementById("menu-toggle")?.addEventListener("click", () => {
-    document.querySelector(".sidebar")?.classList.toggle("open");
+    document.querySelector(".sidebar")?.classList.remove("open");
 });
 
 
-/* =========================================
-   NAVIGATION CLICK EVENTS
-========================================= */
+/* ==========================================
+   ROUTING
+========================================== */
 
-document.querySelectorAll("[data-route]").forEach(link => {
-    link.addEventListener("click", event => {
-        event.preventDefault();
+function handleRouting() {
 
-        navigate(link.dataset.route);
-    });
-});
-
-
-/* =========================================
-   HASH ROUTING
-========================================= */
-
-function handleHashRoute() {
     const hash = window.location.hash.replace("#", "");
 
-    if (!hash) {
-        navigate("home");
-        return;
-    }
-
-    if (hash === "home" ||
-        hash === "explore" ||
-        hash === "friends" ||
-        hash === "notifications" ||
-        hash === "profile") {
-
-        navigate(hash);
-        return;
-    }
-
-    // Preserve compatibility with the existing quiz system.
     if (
         hash === "new" ||
         hash.startsWith("q=") ||
@@ -725,19 +852,40 @@ function handleHashRoute() {
         return;
     }
 
-    navigate("home");
+    const validRoutes = [
+        "home",
+        "explore",
+        "friends",
+        "notifications",
+        "profile"
+    ];
+
+    if (validRoutes.includes(hash)) {
+        navigate(hash);
+    } else {
+        navigate("home");
+    }
+
 }
 
 
-window.addEventListener("hashchange", handleHashRoute);
+window.addEventListener("hashchange", handleRouting);
 
 
-/* =========================================
-   INITIALIZE
-========================================= */
-
-handleHashRoute();
+/* ==========================================
+   INITIALIZATION
+========================================== */
 
 updateUserDisplay();
 
-console.log("Vlyne application initialized.");
+if (!localStorage.getItem("vlyne_name")) {
+
+    setTimeout(() => {
+        authModal?.showModal();
+    }, 500);
+
+}
+
+handleRouting();
+
+console.log("Vlyne successfully initialized.");
