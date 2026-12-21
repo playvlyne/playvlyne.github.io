@@ -1,6 +1,6 @@
 /* ==========================================
    VLYNE — APPLICATION CORE
-   Clean replacement
+   Reconstructed clean version
 ========================================== */
 
 const view = document.getElementById("view");
@@ -66,6 +66,92 @@ const quizzes = [
         icon: "❤️"
     }
 ];
+
+
+/* ==========================================
+   ANIME QUIZ DATABASE
+========================================== */
+
+const animeQuestions = [
+    {
+        question: "What is the name of Naruto's signature technique?",
+        options: ["Chidori", "Rasengan", "Amaterasu", "Shadow Clone"],
+        answer: 1,
+        explanation: "The Rasengan was developed by Minato Namikaze."
+    },
+    {
+        question: "Who is known as the world's greatest detective in Death Note?",
+        options: ["Light", "Near", "L", "Mello"],
+        answer: 2,
+        explanation: "L is the mysterious detective investigating Kira."
+    },
+    {
+        question: "What is the name of Ichigo's Zanpakuto?",
+        options: ["Zangetsu", "Senbonzakura", "Ryujin Jakka", "Benihime"],
+        answer: 0,
+        explanation: "Ichigo's Zanpakuto is called Zangetsu."
+    },
+    {
+        question: "Who was the first person to inherit One For All?",
+        options: ["All Might", "Deku", "Yoichi Shigaraki", "Bakugo"],
+        answer: 2,
+        explanation: "Yoichi Shigaraki was the original holder of One For All."
+    },
+    {
+        question: "What is Eren Yeager's hometown?",
+        options: ["Trost", "Shiganshina", "Liberio", "Mitras"],
+        answer: 1,
+        explanation: "Eren grew up in Shiganshina District."
+    },
+    {
+        question: "Who is the captain of the Straw Hat Pirates?",
+        options: ["Zoro", "Sanji", "Shanks", "Monkey D. Luffy"],
+        answer: 3,
+        explanation: "Monkey D. Luffy is the captain of the Straw Hat Pirates."
+    },
+    {
+        question: "What is the name of Light Yagami's Shinigami?",
+        options: ["Ryuk", "Rem", "Sidoh", "Gelus"],
+        answer: 0,
+        explanation: "Ryuk drops the Death Note into the human world."
+    },
+    {
+        question: "Who trained Goku as a child?",
+        options: ["Vegeta", "Master Roshi", "Piccolo", "King Kai"],
+        answer: 1,
+        explanation: "Master Roshi trained Goku alongside Krillin."
+    },
+    {
+        question: "What is the name of Tanjiro's sister?",
+        options: ["Shinobu", "Kanao", "Nezuko", "Mitsuri"],
+        answer: 2,
+        explanation: "Nezuko Kamado is Tanjiro's younger sister."
+    },
+    {
+        question: "Which anime features the Phantom Troupe?",
+        options: ["Bleach", "Hunter x Hunter", "Naruto", "One Piece"],
+        answer: 1,
+        explanation: "The Phantom Troupe is a notorious group in Hunter x Hunter."
+    },
+    {
+        question: "What is Lelouch's alter ego?",
+        options: ["Zero", "Knightmare", "Violet", "Black King"],
+        answer: 0,
+        explanation: "Lelouch uses the identity Zero to lead the rebellion."
+    },
+    {
+        question: "Who is the strongest Hashira in Demon Slayer?",
+        options: ["Giyu", "Sanemi", "Rengoku", "Gyomei"],
+        answer: 3,
+        explanation: "Gyomei Himejima is widely recognized as the strongest Hashira."
+    }
+];
+
+let animeQuizState = {
+    index: 0,
+    score: 0,
+    answered: false
+};
 
 
 /* ==========================================
@@ -145,10 +231,7 @@ function navigate(route) {
     currentRoute = route;
 
     document.querySelectorAll("[data-route]").forEach(link => {
-        link.classList.toggle(
-            "active",
-            link.dataset.route === route
-        );
+        link.classList.toggle("active", link.dataset.route === route);
     });
 
     renderPage(route);
@@ -183,14 +266,19 @@ function renderPage(route) {
             renderProfile();
             break;
 
+        case "quiz":
+            renderAnimeQuiz();
+            break;
+
         default:
+            currentRoute = "home";
             renderHome();
     }
 }
 
 
 /* ==========================================
-   COMPONENTS
+   SHARED COMPONENTS
 ========================================== */
 
 function sectionHeading(title, subtitle, action = "") {
@@ -216,24 +304,16 @@ function quizArtwork(quiz) {
             <svg viewBox="0 0 600 270" aria-hidden="true">
                 <circle cx="460" cy="90" r="66" fill="#e6a7ff" opacity=".85"/>
                 <circle cx="460" cy="90" r="49" fill="#21143f"/>
-                <path d="M0 230 L120 105 L205 220 L310 65 L450 230 L520 145 L600 230Z"
-                    fill="#32215f"/>
-                <path d="M0 250 L170 175 L260 250 L390 155 L510 250Z"
-                    fill="#17102e"/>
-                <path d="M245 270 L275 145 L310 115 L345 145 L375 270Z"
-                    fill="#0b0918"/>
-                <path d="M270 153 L290 100 L320 100 L350 153 L329 177 L290 177Z"
-                    fill="#f3c5ad"/>
-                <path d="M260 145 L285 88 L335 95 L357 155 L326 128 L298 132 L273 165Z"
-                    fill="#171020"/>
-                <path d="M285 145 L300 139 M326 145 L340 139"
-                    stroke="#1a102b" stroke-width="5" stroke-linecap="round"/>
+                <path d="M0 230 L120 105 L205 220 L310 65 L450 230 L520 145 L600 230Z" fill="#32215f"/>
+                <path d="M0 250 L170 175 L260 250 L390 155 L510 250Z" fill="#17102e"/>
+                <path d="M245 270 L275 145 L310 115 L345 145 L375 270Z" fill="#0b0918"/>
+                <path d="M270 153 L290 100 L320 100 L350 153 L329 177 L290 177Z" fill="#f3c5ad"/>
+                <path d="M260 145 L285 88 L335 95 L357 155 L326 128 L298 132 L273 165Z" fill="#171020"/>
+                <path d="M285 145 L300 139 M326 145 L340 139" stroke="#1a102b" stroke-width="5" stroke-linecap="round"/>
                 <path d="M304 166 L322 166" stroke="#a34c77" stroke-width="3"/>
-                <path d="M290 185 L325 185 L350 270 L260 270Z"
-                    fill="#8b4dce"/>
+                <path d="M290 185 L325 185 L350 270 L260 270Z" fill="#8b4dce"/>
                 <path d="M310 185 L310 265" stroke="#e5b8ff" stroke-width="4"/>
-                <path d="M80 50 L88 70 L108 78 L88 86 L80 106 L72 86 L52 78 L72 70Z"
-                    fill="#fff" opacity=".8"/>
+                <path d="M80 50 L88 70 L108 78 L88 86 L80 106 L72 86 L52 78 L72 70Z" fill="#fff" opacity=".8"/>
             </svg>
             <span class="art-caption">ENTER ANOTHER WORLD</span>
         </div>`;
@@ -245,173 +325,84 @@ function quizArtwork(quiz) {
             <span class="art-label">THE BEAUTIFUL GAME</span>
             <svg viewBox="0 0 600 270" aria-hidden="true">
                 <circle cx="470" cy="55" r="90" fill="#b8ff75" opacity=".12"/>
-                <path d="M0 160 Q150 100 300 155 T600 140 V270 H0Z"
-                    fill="#123b36"/>
-                <path d="M0 195 Q150 145 300 195 T600 180 V270 H0Z"
-                    fill="#1a6249"/>
-                <path d="M0 225 Q150 175 300 225 T600 210"
-                    fill="none" stroke="#62d69b" stroke-width="2" opacity=".5"/>
-                <path d="M300 160 V270 M210 215 H390"
-                    stroke="#b8ff75" stroke-width="2" opacity=".55"/>
-                <circle cx="300" cy="215" r="35" fill="none"
-                    stroke="#b8ff75" stroke-width="2" opacity=".55"/>
-                <path d="M65 270 L170 120 L235 270Z" fill="#b8ff75" opacity=".13"/>
-                <circle cx="330" cy="130" r="54" fill="#fff" opacity=".12"/>
-                <circle cx="330" cy="130" r="45" fill="#f4f4ed"/>
-                <path d="M330 101 L351 116 L343 141 L317 141 L309 116Z"
-                    fill="#172b28"/>
-                <path d="M330 85 L309 94 L297 116 L309 116 L330 101 L351 116 L363 94Z"
-                    fill="#172b28"/>
-                <path d="M343 141 L365 151 L359 175 L330 175 L317 141Z"
-                    fill="#172b28"/>
-                <path d="M297 116 L276 130 L285 153 L309 141Z"
-                    fill="#172b28"/>
-                <path d="M365 116 L386 130 L375 153 L359 141Z"
-                    fill="#172b28"/>
-                <path d="M100 95 L100 165 M100 95 H155 M100 165 H155 M155 95 V165"
-                    fill="none" stroke="#b8ff75" stroke-width="3" opacity=".6"/>
+                <path d="M0 160 Q150 100 300 155 T600 140 V270 H0Z" fill="#123b36"/>
+                <path d="M0 195 Q150 145 300 195 T600 180 V270 H0Z" fill="#1a6249"/>
+                <path d="M0 225 Q150 175 300 225 T600 210" fill="none" stroke="#62d69b" stroke-width="2" opacity=".5"/>
+                <path d="M300 160 V270 M210 215 H390" stroke="#b8ff75" stroke-width="2" opacity=".55"/>
+                <circle cx="300" cy="215" r="35" fill="none" stroke="#b8ff75" stroke-width="2" opacity=".55"/>
+                <path d="M65 270 L170 120 L235 270Z" fill="#0d2926"/>
+                <path d="M400 270 L485 105 L570 270Z" fill="#0d2926"/>
+                <circle cx="300" cy="120" r="38" fill="#f4f1e8"/>
+                <path d="M300 96 L320 110 L312 134 L288 134 L280 110Z" fill="#17221f"/>
+                <path d="M300 82 L300 96 M320 110 L342 105 M312 134 L325 153 M288 134 L275 153 M280 110 L258 105" stroke="#17221f" stroke-width="7"/>
             </svg>
             <span class="art-caption">PROVE YOUR KNOWLEDGE</span>
         </div>`;
     }
 
-    if (/movie|film|tv|series/.test(type)) {
+    if (/movie|tv|film/.test(type)) {
         return `
         <div class="quiz-card-art art-movies">
-            <span class="art-label">CINEMA COLLECTION</span>
+            <span class="art-label">CINEMA CLUB</span>
             <svg viewBox="0 0 600 270" aria-hidden="true">
-                <circle cx="450" cy="100" r="100" fill="#ffad66" opacity=".12"/>
-                <rect x="150" y="55" width="300" height="175" rx="12"
-                    fill="#ffb45c" transform="rotate(-7 300 140)"/>
-                <rect x="150" y="78" width="300" height="175" rx="12"
-                    fill="#2b1638" stroke="#ffca82" stroke-width="3"
-                    transform="rotate(4 300 160)"/>
-                <path d="M150 95 L450 95" stroke="#ffca82" stroke-width="3"/>
-                <path d="M170 58 L195 58 L205 95 L180 95Z
-                    M220 58 L245 58 L255 95 L230 95Z
-                    M270 58 L295 58 L305 95 L280 95Z
-                    M320 58 L345 58 L355 95 L330 95Z
-                    M370 58 L395 58 L405 95 L380 95Z"
-                    fill="#ffca82" opacity=".8"/>
-                <path d="M260 120 L260 205 L335 162Z" fill="#ffb45c"/>
-                <circle cx="90" cy="70" r="5" fill="#fff"/>
-                <circle cx="510" cy="190" r="7" fill="#ffca82"/>
-                <path d="M90 140 L98 160 L118 168 L98 176 L90 196 L82 176 L62 168 L82 160Z"
-                    fill="#ffca82"/>
+                <circle cx="460" cy="80" r="100" fill="#ffbd75" opacity=".15"/>
+                <path d="M0 0 H600 V270 H0Z" fill="#301b40"/>
+                <path d="M0 200 L140 90 L260 210 L370 70 L600 215 V270 H0Z" fill="#5c2e64"/>
+                <path d="M0 240 L160 155 L280 250 L420 135 L600 240 V270 H0Z" fill="#20142f"/>
+                <rect x="245" y="65" width="110" height="145" rx="10" fill="#f8d69a" opacity=".9"/>
+                <rect x="257" y="77" width="86" height="121" rx="5" fill="#4b285b"/>
+                <path d="M300 93 L330 145 L300 180 L270 145Z" fill="#ffbd75"/>
+                <path d="M300 93 V180 M270 145 H330" stroke="#fff0ce" stroke-width="3"/>
             </svg>
-            <span class="art-caption">HOW MUCH DO YOU KNOW?</span>
+            <span class="art-caption">EVERY STORY MATTERS</span>
         </div>`;
     }
 
     if (/love|relationship|crush|friend/.test(type)) {
         return `
         <div class="quiz-card-art art-love">
-            <span class="art-label">LOVE & CONNECTION</span>
+            <span class="art-label">CONNECTIONS</span>
             <svg viewBox="0 0 600 270" aria-hidden="true">
-                <circle cx="300" cy="135" r="115" fill="#ff7baf" opacity=".1"/>
-                <path d="M300 225 C250 185 145 125 180 70
-                    C210 25 275 55 300 100
-                    C325 55 390 25 420 70
-                    C455 125 350 185 300 225Z"
-                    fill="#ff619c"/>
-                <path d="M300 204 C265 174 190 125 207 85
-                    C224 50 273 74 300 112
-                    C327 74 376 50 393 85
-                    C410 125 335 174 300 204Z"
-                    fill="#ffb1ce"/>
-                <path d="M100 70 L110 95 L135 105 L110 115 L100 140 L90 115 L65 105 L90 95Z"
-                    fill="#fff" opacity=".9"/>
-                <path d="M480 130 L488 150 L508 158 L488 166 L480 186 L472 166 L452 158 L472 150Z"
-                    fill="#fff" opacity=".7"/>
-                <circle cx="180" cy="200" r="8" fill="#ffb1ce"/>
-                <circle cx="435" cy="55" r="6" fill="#fff"/>
-                <circle cx="155" cy="45" r="4" fill="#fff"/>
+                <circle cx="300" cy="130" r="105" fill="#ff8bb8" opacity=".12"/>
+                <path d="M300 220 C250 175 145 120 190 65 C225 25 275 55 300 95 C325 55 375 25 410 65 C455 120 350 175 300 220Z" fill="#ff79ad"/>
+                <path d="M300 200 C260 165 190 125 220 85 C245 55 280 75 300 110 C320 75 355 55 380 85 C410 125 340 165 300 200Z" fill="#ffc0d8"/>
+                <circle cx="120" cy="65" r="7" fill="#fff" opacity=".7"/>
+                <circle cx="480" cy="180" r="9" fill="#fff" opacity=".7"/>
+                <path d="M95 155 L105 175 L125 185 L105 195 L95 215 L85 195 L65 185 L85 175Z" fill="#fff" opacity=".6"/>
             </svg>
-            <span class="art-caption">HOW WELL DO YOU REALLY KNOW THEM?</span>
+            <span class="art-caption">HOW WELL DO YOU KNOW THEM?</span>
         </div>`;
     }
 
-    if (/naija|nigeria/.test(type)) {
+    if (/naija|nigerian/.test(type)) {
         return `
         <div class="quiz-card-art art-naija">
-            <span class="art-label">NAIJA CULTURE</span>
+            <span class="art-label">NAIJA TO THE WORLD</span>
             <svg viewBox="0 0 600 270" aria-hidden="true">
-                <circle cx="440" cy="85" r="58" fill="#a7ffba" opacity=".8"/>
-                <path d="M0 210 L70 150 L135 210 L200 125 L280 210
-                    L360 145 L435 210 L510 130 L600 210 V270 H0Z"
-                    fill="#175c42"/>
-                <path d="M0 230 L120 180 L200 230 L330 165 L430 230
-                    L530 175 L600 220 V270 H0Z" fill="#0e392d"/>
-                <rect x="230" y="110" width="115" height="125" rx="5"
-                    fill="#f5f0df"/>
-                <rect x="245" y="130" width="22" height="30" fill="#137a50"/>
-                <rect x="280" y="130" width="22" height="30" fill="#137a50"/>
-                <rect x="315" y="130" width="15" height="105" fill="#137a50"/>
-                <path d="M215 110 L287 65 L360 110Z" fill="#137a50"/>
-                <path d="M90 110 V230 M75 145 H105 M75 180 H105"
-                    stroke="#a7ffba" stroke-width="5"/>
-                <path d="M440 160 V230 M420 180 H460"
-                    stroke="#a7ffba" stroke-width="5"/>
-                <path d="M55 55 L65 80 L90 90 L65 100 L55 125 L45 100 L20 90 L45 80Z"
-                    fill="#fff" opacity=".8"/>
+                <circle cx="300" cy="135" r="105" fill="#a7ffbd" opacity=".12"/>
+                <path d="M0 190 L100 120 L180 180 L270 75 L360 180 L455 105 L600 190 V270 H0Z" fill="#125b43"/>
+                <path d="M0 220 L150 155 L260 220 L390 145 L510 220 L600 185 V270 H0Z" fill="#0d392c"/>
+                <path d="M255 70 H345 V205 H255Z" fill="#fff"/>
+                <path d="M255 70 H285 V205 H255Z M315 70 H345 V205 H315Z" fill="#22b66c"/>
+                <path d="M300 40 L310 65 H290Z" fill="#fff"/>
+                <circle cx="110" cy="70" r="25" fill="#fff" opacity=".8"/>
+                <circle cx="490" cy="60" r="18" fill="#fff" opacity=".65"/>
             </svg>
-            <span class="art-caption">HOW WELL DO YOU KNOW NAIJA?</span>
-        </div>`;
-    }
-
-    if (/game|gaming/.test(type)) {
-        return `
-        <div class="quiz-card-art art-gaming">
-            <span class="art-label">PLAYER ONE</span>
-            <svg viewBox="0 0 600 270" aria-hidden="true">
-                <circle cx="300" cy="135" r="120" fill="#a48aff" opacity=".1"/>
-                <path d="M150 105 Q155 75 190 85 L410 85 Q445 75 450 105
-                    L490 185 Q500 225 465 225 L410 205 L190 205
-                    L135 225 Q100 225 110 185Z"
-                    fill="#7652db" stroke="#cbbaff" stroke-width="5"/>
-                <path d="M200 125 V180 M172 152 H228"
-                    stroke="#fff" stroke-width="13" stroke-linecap="round"/>
-                <circle cx="390" cy="135" r="12" fill="#ff85ba"/>
-                <circle cx="420" cy="165" r="12" fill="#a7ffba"/>
-                <circle cx="390" cy="195" r="6" fill="#fff"/>
-                <path d="M300 90 L300 48 M280 65 L300 45 L320 65"
-                    stroke="#cbbaff" stroke-width="5" fill="none"
-                    stroke-linecap="round"/>
-                <path d="M80 70 L90 95 L115 105 L90 115 L80 140 L70 115 L45 105 L70 95Z"
-                    fill="#a7ffba"/>
-                <path d="M500 45 L508 65 L528 73 L508 81 L500 101 L492 81 L472 73 L492 65Z"
-                    fill="#ff85ba"/>
-            </svg>
-            <span class="art-caption">ARE YOU THE ULTIMATE PLAYER?</span>
+            <span class="art-caption">HOW MUCH DO YOU KNOW?</span>
         </div>`;
     }
 
     return `
     <div class="quiz-card-art art-general">
-        <span class="art-label">TEST YOUR MIND</span>
+        <span class="art-label">VLYNE CHALLENGE</span>
         <svg viewBox="0 0 600 270" aria-hidden="true">
-            <circle cx="300" cy="130" r="115" fill="#b6a0ff" opacity=".12"/>
-            <path d="M300 45 C245 45 205 85 205 135
-                C205 175 230 190 250 210 L350 210
-                C370 190 395 175 395 135
-                C395 85 355 45 300 45Z"
-                fill="#b6a0ff"/>
-            <path d="M300 45 C245 45 205 85 205 135
-                C205 175 230 190 250 210 L300 210Z"
-                fill="#8a68e9"/>
-            <path d="M250 210 H350 M260 225 H340 M275 240 H325"
-                stroke="#e1d6ff" stroke-width="9" stroke-linecap="round"/>
-            <path d="M260 110 Q260 85 285 85 Q310 85 310 110
-                Q310 130 290 140 L290 155"
-                stroke="#fff" stroke-width="9" fill="none"
-                stroke-linecap="round"/>
-            <circle cx="290" cy="180" r="6" fill="#fff"/>
-            <path d="M100 75 L110 100 L135 110 L110 120 L100 145 L90 120 L65 110 L90 100Z"
-                fill="#fff" opacity=".9"/>
-            <path d="M490 75 L498 95 L518 103 L498 111 L490 131 L482 111 L462 103 L482 95Z"
-                fill="#b6a0ff"/>
+            <circle cx="300" cy="130" r="110" fill="#bba0ff" opacity=".12"/>
+            <path d="M300 40 L330 105 L400 115 L350 165 L362 235 L300 200 L238 235 L250 165 L200 115 L270 105Z" fill="#a78bfa"/>
+            <path d="M300 75 L318 115 L360 120 L330 150 L338 195 L300 174 L262 195 L270 150 L240 120 L282 115Z" fill="#e2d7ff"/>
+            <circle cx="300" cy="137" r="24" fill="#4b2c83"/>
+            <path d="M292 137 L300 145 L314 127" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
         </svg>
-        <span class="art-caption">LET'S SEE WHAT YOU KNOW</span>
+        <span class="art-caption">READY FOR A CHALLENGE?</span>
     </div>`;
 }
 
@@ -419,53 +410,46 @@ function quizArtwork(quiz) {
 function quizCard(quiz) {
     return `
         <article class="quiz-card">
-
             ${quizArtwork(quiz)}
 
             <div class="quiz-card-content">
-
-                <span class="quiz-category">
-                    ${escapeHTML(quiz.category)}
-                </span>
-
-                <h3>${escapeHTML(quiz.title)}</h3>
-
                 <div class="quiz-card-meta">
-                    <span>By ${escapeHTML(quiz.creator)}</span>
+                    <span>${escapeHTML(quiz.category)}</span>
                     <span>${quiz.questions} questions</span>
                 </div>
 
-                <div class="quiz-card-footer">
-                    <span>▶ ${quiz.plays.toLocaleString()} plays</span>
+                <h3>${escapeHTML(quiz.title)}</h3>
 
-                    <button
-                        class="btn btn-small btn-primary"
-                        data-play-quiz="${escapeHTML(quiz.title)}">
-                        Play
-                    </button>
+                <div class="quiz-card-footer">
+                    <span>By ${escapeHTML(quiz.creator)}</span>
+                    <span>${quiz.plays.toLocaleString()} plays</span>
                 </div>
 
+                <button
+                    class="btn btn-primary quiz-play-button"
+                    data-play-quiz="${escapeHTML(quiz.title)}"
+                >
+                    Play quiz
+                </button>
             </div>
-
         </article>
     `;
 }
 
 
-function quizGrid(list) {
-    if (!list.length) {
+function quizGrid(items) {
+    if (!items.length) {
         return `
             <div class="empty-state">
-                <div class="empty-icon">🔎</div>
-                <h3>No quizzes found</h3>
-                <p>Try another search.</p>
+                <h3>No quizzes found.</h3>
+                <p>Try searching for something else.</p>
             </div>
         `;
     }
 
     return `
         <div class="quiz-grid">
-            ${list.map(quizCard).join("")}
+            ${items.map(quizCard).join("")}
         </div>
     `;
 }
@@ -474,127 +458,79 @@ function quizGrid(list) {
 function categoryCard(icon, name) {
     return `
         <button class="category-card" data-category="${escapeHTML(name)}">
-            <span>${icon}</span>
-            <strong>${escapeHTML(name)}</strong>
+            <span class="category-icon">${icon}</span>
+            <span>${escapeHTML(name)}</span>
             <span class="category-arrow">↗</span>
         </button>
     `;
 }
-
-
 /* ==========================================
    HOME PAGE
 ========================================== */
 
 function renderHome() {
     view.innerHTML = `
-
         <section class="welcome-section">
-
-            <div>
-
-                <span class="eyebrow">
-                    YOUR WORLD. YOUR QUIZZES.
-                </span>
-
-                <h1>
-                    Welcome to Vlyne<span class="accent">.</span>
-                </h1>
-
-                <p>
-                    Discover quizzes, challenge your friends
-                    and see how well you really know each other.
-                </p>
+            <div class="welcome-content">
+                <span class="eyebrow">WELCOME TO VLYNE</span>
+                <h1>Discover what you <span>really know.</span></h1>
+                <p>Challenge your mind, discover new quizzes and connect with people through fun.</p>
 
                 <div class="welcome-actions">
-
-                    <a href="classic.html#new"
-                       class="btn btn-primary">
-                        + Create a quiz
-                    </a>
-
-                    <button class="btn btn-secondary"
-                        data-navigate="explore">
+                    <button class="btn btn-primary" data-route="explore">
                         Explore quizzes
                     </button>
 
+                    <button class="btn btn-secondary" data-action="create-quiz">
+                        Create a quiz
+                    </button>
                 </div>
-
             </div>
 
-            <div class="welcome-decoration">
-                <div class="decoration-card decoration-one">🧠</div>
-                <div class="decoration-card decoration-two">⚡</div>
-                <div class="decoration-card decoration-three">🎯</div>
+            <div class="welcome-visual">
+                <div class="welcome-orbit orbit-one"></div>
+                <div class="welcome-orbit orbit-two"></div>
+                <div class="welcome-symbol">✦</div>
+                <div class="welcome-floating floating-one">?</div>
+                <div class="welcome-floating floating-two">✧</div>
+                <div class="welcome-floating floating-three">✦</div>
             </div>
-
         </section>
 
+        ${sectionHeading(
+            "Trending quizzes",
+            "Discover what everyone is playing.",
+            `<button class="text-button" data-route="explore">View all ↗</button>`
+        )}
 
-        <section class="stats-grid">
+        ${quizGrid(quizzes.slice(0, 3))}
 
-            <div class="stat-card">
-                <span class="stat-icon">📝</span>
-                <span class="stat-number">0</span>
-                <span class="stat-label">Quizzes created</span>
+        ${sectionHeading(
+            "Explore categories",
+            "Find something that interests you."
+        )}
+
+        <div class="category-grid">
+            ${categoryCard("🎌", "Anime")}
+            ${categoryCard("⚽", "Sports")}
+            ${categoryCard("🎬", "Movies & TV")}
+            ${categoryCard("❤️", "Love & Relationships")}
+            ${categoryCard("🇳🇬", "Naija Life")}
+            ${categoryCard("🎮", "Gaming")}
+        </div>
+
+        <section class="create-banner">
+            <div>
+                <span class="eyebrow">YOUR TURN</span>
+                <h2>Have something interesting in mind?</h2>
+                <p>Create a quiz and challenge your friends.</p>
             </div>
 
-            <div class="stat-card">
-                <span class="stat-icon">🎮</span>
-                <span class="stat-number">0</span>
-                <span class="stat-label">Quizzes played</span>
-            </div>
-
-            <div class="stat-card">
-                <span class="stat-icon">👥</span>
-                <span class="stat-number">0</span>
-                <span class="stat-label">Friends</span>
-            </div>
-
-            <div class="stat-card">
-                <span class="stat-icon">🏆</span>
-                <span class="stat-number">0</span>
-                <span class="stat-label">Achievements</span>
-            </div>
-
+            <button class="btn btn-primary" data-action="create-quiz">
+                Create your quiz ↗
+            </button>
         </section>
-
-
-        <section class="content-section">
-
-            ${sectionHeading(
-                "Trending quizzes",
-                "See what people are playing right now.",
-                `<button class="text-button" data-navigate="explore">Explore all →</button>`
-            )}
-
-            ${quizGrid(quizzes.slice(0, 3))}
-
-        </section>
-
-
-        <section class="content-section">
-
-            ${sectionHeading(
-                "Discover something new",
-                "Find quizzes that match your interests."
-            )}
-
-            <div class="category-grid">
-
-                ${categoryCard("🎌", "Anime")}
-                ${categoryCard("🎬", "Movies & TV")}
-                ${categoryCard("⚽", "Sports")}
-                ${categoryCard("🎮", "Gaming")}
-                ${categoryCard("❤️", "Love")}
-                ${categoryCard("🇳🇬", "Naija Life")}
-
-            </div>
-
-        </section>
-
     `;
-
 }
 
 
@@ -604,103 +540,62 @@ function renderHome() {
 
 function renderExplore() {
     view.innerHTML = `
-
-        <div class="page-header">
-
+        <section class="page-header">
             <span class="eyebrow">DISCOVER</span>
-
-            <h1>
-                Explore<span class="accent">.</span>
-            </h1>
-
-            <p>
-                Find quizzes, test your knowledge and challenge yourself.
-            </p>
-
-        </div>
-
+            <h1>Explore quizzes</h1>
+            <p>Find your next challenge.</p>
+        </section>
 
         <div class="explore-search">
-
             <span>⌕</span>
-
             <input
                 type="search"
-                id="explore-search-input"
-                placeholder="Search quizzes or categories..."
+                id="explore-search"
+                placeholder="Search quizzes..."
+                autocomplete="off"
             >
-
         </div>
 
+        <div class="category-filter">
+            <button class="filter-chip active" data-filter="All">All</button>
+            <button class="filter-chip" data-filter="Anime">Anime</button>
+            <button class="filter-chip" data-filter="Sports">Sports</button>
+            <button class="filter-chip" data-filter="Movies & TV">Movies</button>
+            <button class="filter-chip" data-filter="Love & Relationships">Love</button>
+            <button class="filter-chip" data-filter="Naija Life">Naija</button>
+        </div>
 
-        <section class="content-section">
-
-            ${sectionHeading(
-                "Popular categories",
-                "Choose a category and start exploring."
-            )}
-
-            <div class="category-grid">
-
-                ${categoryCard("🎌", "Anime")}
-                ${categoryCard("🎬", "Movies & TV")}
-                ${categoryCard("⚽", "Sports")}
-                ${categoryCard("🎮", "Gaming")}
-                ${categoryCard("🧠", "Science")}
-                ${categoryCard("🌍", "General Knowledge")}
-                ${categoryCard("❤️", "Love")}
-                ${categoryCard("🇳🇬", "Naija Life")}
-
-            </div>
-
-        </section>
-
-
-        <section class="content-section">
-
-            <div id="explore-results">
-
-                ${sectionHeading(
-                    "All quizzes",
-                    "Popular quizzes from the Vlyne community."
-                )}
-
-                ${quizGrid(quizzes)}
-
-            </div>
-
-        </section>
-
+        <div id="explore-results">
+            ${quizGrid(quizzes)}
+        </div>
     `;
-
-    const input = document.getElementById("explore-search-input");
-
-    input.addEventListener("input", () => {
-        filterExplore(input.value);
-    });
 }
 
 
-function filterExplore(query) {
-    const search = query.toLowerCase().trim();
+function filterExplore() {
+    const searchInput = document.getElementById("explore-search");
+    const results = document.getElementById("explore-results");
 
-    const results = quizzes.filter(quiz =>
-        quiz.title.toLowerCase().includes(search) ||
-        quiz.category.toLowerCase().includes(search)
-    );
+    if (!searchInput || !results) return;
 
-    const container = document.getElementById("explore-results");
+    const search = searchInput.value.toLowerCase().trim();
 
-    if (!container) return;
+    const activeFilter =
+        document.querySelector(".filter-chip.active")?.dataset.filter || "All";
 
-    container.innerHTML = `
-        ${sectionHeading(
-            "Search results",
-            `${results.length} quizzes found.`
-        )}
+    const filtered = quizzes.filter(quiz => {
+        const matchesSearch =
+            quiz.title.toLowerCase().includes(search) ||
+            quiz.category.toLowerCase().includes(search) ||
+            quiz.creator.toLowerCase().includes(search);
 
-        ${quizGrid(results)}
-    `;
+        const matchesCategory =
+            activeFilter === "All" || quiz.category === activeFilter;
+
+        return matchesSearch && matchesCategory;
+    });
+
+    results.innerHTML = quizGrid(filtered);
 }
 
 
@@ -710,75 +605,21 @@ function filterExplore(query) {
 
 function renderFriends() {
     view.innerHTML = `
-
-        <div class="page-header">
-
+        <section class="page-header">
             <span class="eyebrow">YOUR COMMUNITY</span>
-
-            <h1>
-                Friends<span class="accent">.</span>
-            </h1>
-
-            <p>
-                Connect with people and challenge them on Vlyne.
-            </p>
-
-        </div>
-
-
-        <div class="feature-banner">
-
-            <div>
-
-                <h2>Your people make the game better.</h2>
-
-                <p>
-                    Find friends, send requests and compete
-                    with people you know.
-                </p>
-
-            </div>
-
-            <div class="feature-banner-icon">👥</div>
-
-        </div>
-
-
-        <section class="content-section">
-
-            ${sectionHeading(
-                "Find people",
-                "Search for people by their username."
-            )}
-
-            <div class="explore-search">
-
-                <span>⌕</span>
-
-                <input
-                    type="search"
-                    placeholder="Search usernames..."
-                    id="friend-search"
-                >
-
-            </div>
-
+            <h1>Friends</h1>
+            <p>Connect with people and challenge each other.</p>
         </section>
 
-
         <div class="empty-state">
+            <div class="empty-icon">♧</div>
+            <h2>Your circle starts here.</h2>
+            <p>Friend connections and challenges will appear here.</p>
 
-            <div class="empty-icon">🤝</div>
-
-            <h3>Your friends list is waiting.</h3>
-
-            <p>
-                Friend discovery and friend requests
-                will be connected when accounts are implemented.
-            </p>
-
+            <button class="btn btn-primary" data-action="find-friends">
+                Find friends
+            </button>
         </div>
-
     `;
 }
 
@@ -789,35 +630,17 @@ function renderFriends() {
 
 function renderNotifications() {
     view.innerHTML = `
-
-        <div class="page-header">
-
-            <span class="eyebrow">STAY UPDATED</span>
-
-            <h1>
-                Notifications<span class="accent">.</span>
-            </h1>
-
-            <p>
-                Everything happening around your Vlyne account.
-            </p>
-
-        </div>
-
+        <section class="page-header">
+            <span class="eyebrow">UPDATES</span>
+            <h1>Notifications</h1>
+            <p>Stay updated on what's happening.</p>
+        </section>
 
         <div class="empty-state">
-
-            <div class="empty-icon">🔔</div>
-
-            <h3>You're all caught up.</h3>
-
-            <p>
-                Friend requests, quiz challenges and activity
-                notifications will appear here.
-            </p>
-
+            <div class="empty-icon">♧</div>
+            <h2>You're all caught up.</h2>
+            <p>New activity and updates will appear here.</p>
         </div>
-
     `;
 }
 
@@ -829,208 +652,469 @@ function renderNotifications() {
 function renderProfile() {
     const name = getName();
 
-    const username = name.toLowerCase().replace(/\s+/g, "");
-
     view.innerHTML = `
-
-        <div class="page-header">
-
-            <span class="eyebrow">YOUR SPACE</span>
-
-            <h1>
-                My Profile<span class="accent">.</span>
-            </h1>
-
-            <p>
-                Your identity and activity on Vlyne.
-            </p>
-
-        </div>
-
-
-        <div class="profile-card">
-
-            <div class="profile-avatar-large">
+        <section class="profile-header">
+            <div class="profile-avatar">
                 ${escapeHTML(getInitials(name))}
             </div>
 
-            <div class="profile-details">
-
-                <h2>${escapeHTML(name)}</h2>
-
-                <p>@${escapeHTML(username)}</p>
-
-                <span class="profile-status">New to Vlyne</span>
-
+            <div class="profile-information">
+                <span class="eyebrow">YOUR PROFILE</span>
+                <h1>${escapeHTML(name)}</h1>
+                <p>Welcome to your Vlyne profile.</p>
             </div>
-
-            <button class="btn btn-secondary"
-                data-toast="Profile editing is coming soon.">
-                Edit profile
-            </button>
-
-        </div>
-
-
-        <section class="content-section">
-
-            ${sectionHeading(
-                "Your activity",
-                "Your quizzes and achievements will appear here."
-            )}
-
-            <div class="stats-grid">
-
-                <div class="stat-card">
-                    <span class="stat-number">0</span>
-                    <span class="stat-label">Created</span>
-                </div>
-
-                <div class="stat-card">
-                    <span class="stat-number">0</span>
-                    <span class="stat-label">Played</span>
-                </div>
-
-                <div class="stat-card">
-                    <span class="stat-number">0</span>
-                    <span class="stat-label">Friends</span>
-                </div>
-
-            </div>
-
         </section>
 
+        <div class="profile-stats">
+            <div class="stat-card">
+                <strong>0</strong>
+                <span>Quizzes played</span>
+            </div>
+
+            <div class="stat-card">
+                <strong>0</strong>
+                <span>Friends</span>
+            </div>
+
+            <div class="stat-card">
+                <strong>0</strong>
+                <span>Quizzes created</span>
+            </div>
+        </div>
+
+        <section class="profile-settings">
+            <h2>Account settings</h2>
+
+            <button class="settings-item" data-action="edit-profile">
+                <span>Edit display name</span>
+                <span>↗</span>
+            </button>
+
+            <button class="settings-item" data-action="sign-out">
+                <span>Sign out</span>
+                <span>↗</span>
+            </button>
+        </section>
     `;
 }
 
 
 /* ==========================================
-   CLICK HANDLER
+   ANIME QUIZ ENGINE
 ========================================== */
 
-document.addEventListener("click", event => {
+function startAnimeQuiz() {
+    animeQuizState = {
+        index: 0,
+        score: 0,
+        answered: false
+    };
 
-    const navigation = event.target.closest("[data-navigate]");
+    renderAnimeQuiz();
+}
 
-    if (navigation) {
-        navigate(navigation.dataset.navigate);
+
+function renderAnimeQuiz() {
+    currentRoute = "quiz";
+
+    const question = animeQuestions[animeQuizState.index];
+
+    if (!question) {
+        renderAnimeResults();
         return;
     }
 
+    const progress =
+        ((animeQuizState.index + 1) / animeQuestions.length) * 100;
 
-    const category = event.target.closest("[data-category]");
+    view.innerHTML = `
+        <section class="quiz-screen">
 
-    if (category) {
-        navigate("explore");
+            <div class="quiz-topbar">
+                <button class="text-button" data-action="exit-quiz">
+                    ← Exit quiz
+                </button>
 
-        const input = document.getElementById("explore-search-input");
+                <span>
+                    ${animeQuizState.index + 1} / ${animeQuestions.length}
+                </span>
+            </div>
 
-        if (input) {
-            input.value = category.dataset.category;
-            filterExplore(input.value);
+            <div class="quiz-progress">
+                <div style="width: ${progress}%"></div>
+            </div>
+
+            <div class="quiz-question-container">
+                <span class="eyebrow">ANIME CHALLENGE</span>
+
+                <h1>${escapeHTML(question.question)}</h1>
+
+                <div class="quiz-options">
+                    ${question.options.map((option, index) => `
+                        <button
+                            class="quiz-option"
+                            data-answer="${index}"
+                            ${animeQuizState.answered ? "disabled" : ""}
+                        >
+                            <span class="option-letter">
+                                ${String.fromCharCode(65 + index)}
+                            </span>
+
+                            <span>${escapeHTML(option)}</span>
+                        </button>
+                    `).join("")}
+                </div>
+
+                <div id="answer-feedback"></div>
+            </div>
+        </section>
+    `;
+}
+
+
+function selectAnimeAnswer(selectedIndex) {
+    if (animeQuizState.answered) return;
+
+    const question = animeQuestions[animeQuizState.index];
+
+    animeQuizState.answered = true;
+
+    const correct = selectedIndex === question.answer;
+
+    if (correct) {
+        animeQuizState.score++;
+    }
+
+    document.querySelectorAll(".quiz-option").forEach((button, index) => {
+        button.disabled = true;
+
+        if (index === question.answer) {
+            button.classList.add("correct");
         }
 
+        if (index === selectedIndex && !correct) {
+            button.classList.add("incorrect");
+        }
+    });
+
+    const feedback = document.getElementById("answer-feedback");
+
+    if (feedback) {
+        feedback.innerHTML = `
+            <div class="answer-explanation">
+                <strong>${correct ? "Correct!" : "Not quite."}</strong>
+
+                <p>${escapeHTML(question.explanation)}</p>
+
+                <button class="btn btn-primary" data-action="next-question">
+                    ${animeQuizState.index === animeQuestions.length - 1
+                        ? "See results"
+                        : "Next question"}
+                    →
+                </button>
+            </div>
+        `;
+    }
+}
+
+
+function nextAnimeQuestion() {
+    animeQuizState.index++;
+    animeQuizState.answered = false;
+
+    if (animeQuizState.index >= animeQuestions.length) {
+        renderAnimeResults();
         return;
     }
 
+    renderAnimeQuiz();
+}
 
-    const playButton = event.target.closest("[data-play-quiz]");
 
-    if (playButton) {
-        showToast("Quiz integration is coming next.");
-        return;
+function renderAnimeResults() {
+    const percentage = Math.round(
+        (animeQuizState.score / animeQuestions.length) * 100
+    );
+
+    let message = "Keep practising. You'll get better.";
+
+    if (percentage >= 80) {
+        message = "Outstanding. You're an anime expert.";
+    } else if (percentage >= 60) {
+        message = "Impressive. You know your anime.";
+    } else if (percentage >= 40) {
+        message = "Not bad. There's more to discover.";
     }
 
+    view.innerHTML = `
+        <section class="quiz-results">
 
-    const toastButton = event.target.closest("[data-toast]");
+            <span class="eyebrow">CHALLENGE COMPLETE</span>
 
-    if (toastButton) {
-        showToast(toastButton.dataset.toast);
-    }
+            <div class="result-icon">✦</div>
 
-});
+            <h1>You've finished!</h1>
 
+            <div class="result-score">
+                <strong>${animeQuizState.score}</strong>
+                <span>/ ${animeQuestions.length}</span>
+            </div>
 
+            <div class="result-percentage">
+                ${percentage}%
+            </div>
+
+            <p>${message}</p>
+
+            <div class="result-actions">
+                <button class="btn btn-primary" data-action="restart-quiz">
+                    Play again
+                </button>
+
+                <button class="btn btn-secondary" data-action="exit-quiz">
+                    Back home
+                </button>
+            </div>
+
+        </section>
+    `;
+}
 /* ==========================================
    GLOBAL SEARCH
 ========================================== */
 
-document.getElementById("global-search")?.addEventListener("keydown", event => {
+function handleGlobalSearch(value) {
+    if (!value.trim()) return;
 
-    if (event.key === "Enter") {
+    navigate("explore");
 
-        const query = event.target.value.trim();
+    const searchInput = document.getElementById("explore-search");
 
-        navigate("explore");
-
-        const input = document.getElementById("explore-search-input");
-
-        if (input) {
-            input.value = query;
-            filterExplore(query);
-        }
-
+    if (searchInput) {
+        searchInput.value = value;
+        filterExplore();
     }
-
-});
+}
 
 
 /* ==========================================
-   WELCOME FORM
+   AUTHENTICATION
 ========================================== */
 
-authForm?.addEventListener("submit", event => {
-
-    event.preventDefault();
-
-    const name = displayNameInput.value.trim();
-
-    if (name.length < 2) {
-        showToast("Please enter a name with at least 2 characters.");
+function openAuthModal() {
+    if (!authModal) {
+        showToast("Sign-in is currently unavailable.");
         return;
     }
 
-    localStorage.setItem("vlyne_name", name);
+    authModal.classList.add("open");
+}
 
-    authModal.close();
+
+function closeAuthModal() {
+    authModal?.classList.remove("open");
+}
+
+
+function signIn(name) {
+    const cleanName = name.trim();
+
+    if (!cleanName) {
+        showToast("Please enter your name.");
+        return;
+    }
+
+    localStorage.setItem("vlyne_name", cleanName);
 
     updateUserDisplay();
+    closeAuthModal();
+    navigate("home");
 
-    renderPage(currentRoute);
-
-    showToast(`Welcome to Vlyne, ${name}.`);
-
-});
+    showToast(`Welcome to Vlyne, ${cleanName}!`);
+}
 
 
 /* ==========================================
-   SIGN IN
+   ACTION HANDLER
 ========================================== */
 
-document.getElementById("sign-in-nav")?.addEventListener("click", () => {
+function handleAction(action) {
+    switch (action) {
+        case "create-quiz":
+            window.location.href = "classic.html#new";
+            break;
 
-    if (authModal) {
-        authModal.showModal();
+        case "exit-quiz":
+            navigate("home");
+            break;
+
+        case "next-question":
+            nextAnimeQuestion();
+            break;
+
+        case "restart-quiz":
+            startAnimeQuiz();
+            break;
+
+        case "find-friends":
+            showToast("Friend discovery is coming soon.");
+            break;
+
+        case "edit-profile":
+            openAuthModal();
+            break;
+
+        case "sign-out":
+            localStorage.removeItem("vlyne_name");
+            updateUserDisplay();
+            navigate("home");
+            showToast("You have signed out.");
+            break;
+
+        default:
+            showToast("This feature is coming soon.");
+    }
+}
+
+
+/* ==========================================
+   EVENT LISTENERS
+========================================== */
+
+document.addEventListener("click", event => {
+
+    // Navigation
+    const routeButton = event.target.closest("[data-route]");
+
+    if (routeButton) {
+        event.preventDefault();
+        navigate(routeButton.dataset.route);
+        return;
+    }
+
+
+    // Actions
+    const actionButton = event.target.closest("[data-action]");
+
+    if (actionButton) {
+        event.preventDefault();
+        handleAction(actionButton.dataset.action);
+        return;
+    }
+
+
+    // Quiz categories
+    const categoryButton = event.target.closest("[data-category]");
+
+    if (categoryButton) {
+        const category = categoryButton.dataset.category;
+
+        navigate("explore");
+
+        const searchInput = document.getElementById("explore-search");
+
+        if (searchInput) {
+            searchInput.value = category;
+            filterExplore();
+        }
+
+        return;
+    }
+
+
+    // Play quiz
+    const playButton = event.target.closest("[data-play-quiz]");
+
+    if (playButton) {
+        const title = playButton.dataset.playQuiz;
+
+        if (title.toLowerCase().includes("anime")) {
+            startAnimeQuiz();
+        } else {
+            showToast("This quiz is coming soon.");
+        }
+
+        return;
+    }
+
+
+    // Anime answer
+    const answerButton = event.target.closest("[data-answer]");
+
+    if (answerButton) {
+        selectAnimeAnswer(Number(answerButton.dataset.answer));
+        return;
+    }
+
+
+    // Explore filter
+    const filterButton = event.target.closest("[data-filter]");
+
+    if (filterButton) {
+        document.querySelectorAll(".filter-chip").forEach(button => {
+            button.classList.remove("active");
+        });
+
+        filterButton.classList.add("active");
+        filterExplore();
+
+        return;
+    }
+
+
+    // Close authentication modal
+    if (event.target === authModal) {
+        closeAuthModal();
     }
 
 });
 
 
 /* ==========================================
-   PROFILE BUTTON
+   INPUT EVENT LISTENERS
 ========================================== */
 
-document.getElementById("top-profile")?.addEventListener("click", () => {
-    navigate("profile");
+document.addEventListener("input", event => {
+
+    if (event.target.id === "explore-search") {
+        filterExplore();
+    }
+
+    if (event.target.id === "global-search") {
+        // Search is submitted with Enter.
+    }
+
 });
 
 
 /* ==========================================
-   NOTIFICATIONS BUTTON
+   FORM EVENT LISTENERS
 ========================================== */
 
-document.getElementById("top-notifications")?.addEventListener("click", () => {
-    navigate("notifications");
+if (authForm) {
+    authForm.addEventListener("submit", event => {
+        event.preventDefault();
+
+        const name = displayNameInput?.value || "";
+
+        signIn(name);
+    });
+}
+
+
+document.addEventListener("keydown", event => {
+
+    if (event.key === "Escape") {
+        closeAuthModal();
+    }
+
+    if (
+        event.key === "Enter" &&
+        event.target.id === "global-search"
+    ) {
+        handleGlobalSearch(event.target.value);
+    }
+
 });
 
 
@@ -1038,9 +1122,16 @@ document.getElementById("top-notifications")?.addEventListener("click", () => {
    MOBILE MENU
 ========================================== */
 
-document.getElementById("menu-toggle")?.addEventListener("click", () => {
-    document.querySelector(".sidebar")?.classList.remove("open");
-});
+function initializeMobileMenu() {
+    const mobileMenu = document.querySelector(".mobile-menu");
+    const sidebar = document.querySelector(".sidebar");
+
+    if (!mobileMenu || !sidebar) return;
+
+    mobileMenu.addEventListener("click", () => {
+        sidebar.classList.toggle("open");
+    });
+}
 
 
 /* ==========================================
@@ -1048,15 +1139,10 @@ document.getElementById("menu-toggle")?.addEventListener("click", () => {
 ========================================== */
 
 function handleRouting() {
-
     const hash = window.location.hash.replace("#", "");
 
-    if (
-        hash === "new" ||
-        hash.startsWith("q=") ||
-        hash.startsWith("d=")
-    ) {
-        window.location.href = `classic.html#${hash}`;
+    if (hash === "new" || hash.startsWith("q=") || hash.startsWith("d=")) {
+        window.location.href = "classic.html" + window.location.hash;
         return;
     }
 
@@ -1073,27 +1159,33 @@ function handleRouting() {
     } else {
         navigate("home");
     }
-
 }
 
 
-window.addEventListener("hashchange", handleRouting);
+window.addEventListener("hashchange", () => {
+    handleRouting();
+});
 
 
 /* ==========================================
-   INITIALIZATION
+   APPLICATION INITIALIZATION
 ========================================== */
 
-updateUserDisplay();
+function initializeVlyne() {
+    updateUserDisplay();
 
-if (!localStorage.getItem("vlyne_name")) {
+    initializeMobileMenu();
 
-    setTimeout(() => {
-        authModal?.showModal();
-    }, 500);
+    handleRouting();
 
+    console.log("Vlyne initialized successfully.");
 }
 
-handleRouting();
 
-console.log("Vlyne successfully initialized.");
+document.addEventListener("DOMContentLoaded", initializeVlyne);
+
+
+// Handle cases where this script loads after DOMContentLoaded.
+if (document.readyState !== "loading") {
+    initializeVlyne();
+}
