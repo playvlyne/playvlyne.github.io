@@ -882,170 +882,85 @@ function renderAnimeSetup() {
 
     const totalAvailable = validAnimeQuestions.length;
 
+    // Automatically select every section for active difficulties.
+    renderAnimeSectionOptions();
+
     view.innerHTML = `
         <section class="anime-setup">
 
             <div class="anime-setup-hero">
-
                 <span class="anime-eyebrow">VLYNE ORIGINAL</span>
 
                 <h1>
-                    ANIME
-                    <span>UNIVERSE</span>
+                    ANIME <span>UNIVERSE</span>
                 </h1>
 
                 <p>
-                    One thousand questions. Five difficulty levels.
-                    How deep does your anime knowledge go?
+                    Test your knowledge. Discover your level.
+                    Prove how much anime you really know.
                 </p>
 
                 <div class="anime-bank-count">
                     <strong>${totalAvailable.toLocaleString()}</strong>
                     <span>QUESTIONS AVAILABLE</span>
                 </div>
-
             </div>
-
 
             <div class="anime-setup-content">
 
                 <div class="anime-setup-heading">
-                    <h2>Choose your challenge</h2>
-                    <p>Select your preferred difficulty levels.</p>
+                    <h2>Select difficulty</h2>
+                    <p>You can select more than one.</p>
                 </div>
 
-
                 <div class="anime-difficulty-grid">
-
                     ${difficulties.map(difficulty => {
-                        const count = getDifficultyCount(difficulty);
-                        const active = animeQuizState.settings.difficulties
-                            .includes(difficulty);
+                        const active =
+                            animeQuizState.settings.difficulties.includes(difficulty);
 
                         return `
                             <button
                                 class="anime-difficulty-card ${active ? "selected" : ""}"
                                 data-anime-difficulty="${difficulty}">
 
-                                <span class="difficulty-indicator">
-                                    ${active ? "✓" : "+"}
-                                </span>
-
-                                <strong>
-                                    ${difficultyLabels[difficulty]}
-                                </strong>
-
-                                <span>
-                                    ${count} questions
-                                </span>
+                                <strong>${difficultyLabels[difficulty]}</strong>
+                                <span>${getDifficultyCount(difficulty)} questions</span>
 
                             </button>
                         `;
                     }).join("")}
-
                 </div>
 
-
-                <div class="anime-section-selector">
-
-                    <div class="anime-setup-heading">
-                        <h2>Choose sections</h2>
-                        <p>
-                            Each section contains up to 50 questions.
-                            Leave all sections selected for a complete difficulty pool.
-                        </p>
-                    </div>
-
-                    <div id="anime-section-options">
-                        ${renderAnimeSectionOptions()}
-                    </div>
-
+                <div class="anime-setup-heading">
+                    <h2>Number of questions</h2>
+                    <p>Choose how long your challenge should be.</p>
                 </div>
 
-
-                <div class="anime-attempt-selector">
-
-                    <div class="anime-setup-heading">
-                        <h2>How many questions?</h2>
-                        <p>Choose the length of your attempt.</p>
-                    </div>
-
-                    <div class="anime-attempt-grid">
-
-                        ${attemptOptions.map(amount => `
-                            <button
-                                class="anime-attempt-option ${animeQuizState.settings.amount === amount ? "selected" : ""}"
-                                data-anime-amount="${amount}">
-
-                                ${amount.toLocaleString()}
-
-                            </button>
-                        `).join("")}
-
-                    </div>
-
-                    <div class="anime-custom-attempt">
-                        <label for="anime-custom-amount">
-                            Custom amount
-                        </label>
-
-                        <input
-                            type="number"
-                            id="anime-custom-amount"
-                            min="1"
-                            max="1000"
-                            placeholder="Enter number"
-                        >
-
+                <div class="anime-attempt-grid">
+                    ${[50, 100, 200, 500, 1000].map(amount => `
                         <button
-                            class="btn btn-secondary"
-                            data-anime-custom-amount>
-                            Apply
+                            class="anime-attempt-option ${
+                                animeQuizState.settings.amount === amount ? "selected" : ""
+                            }"
+                            data-anime-amount="${amount}">
+                            ${amount.toLocaleString()}
                         </button>
-                    </div>
-
+                    `).join("")}
                 </div>
 
-
-                <div class="anime-timer-setting">
-
-                    <label>
-                        <input
-                            type="checkbox"
-                            id="anime-timer-toggle"
-                            ${animeQuizState.timerEnabled ? "checked" : ""}
-                        >
-
-                        <span>Enable question timer</span>
-                    </label>
-
-                    <select id="anime-timer-duration">
-                        <option value="15">15 seconds</option>
-                        <option value="20" selected>20 seconds</option>
-                        <option value="30">30 seconds</option>
-                        <option value="45">45 seconds</option>
-                        <option value="60">60 seconds</option>
-                    </select>
-
+                <div id="anime-start-summary">
+                    ${renderAnimeStartSummary()}
                 </div>
-
 
                 <div class="anime-start-area">
-
-                    <div id="anime-start-summary">
-                        ${renderAnimeStartSummary()}
-                    </div>
-
                     <button
                         class="btn btn-primary anime-start-button"
                         data-anime-start>
-                        START CHALLENGE →
+                        START QUIZ →
                     </button>
-
                 </div>
 
             </div>
-
         </section>
     `;
 }
@@ -1470,81 +1385,91 @@ function renderAnimeQuiz() {
 /* ==========================================
    ANIME CHARACTER ARTWORK
 ========================================== */
-
-function loadAnimeCharacterArtwork(question) {
+async function loadAnimeCharacterArtwork(question) {
     const character = question.character || "";
     const anime = question.anime || "";
 
-    if (!character) return;
-
     const area = document.getElementById("anime-character-area");
 
-    if (!area) return;
+    if (!area || !character) return;
 
     const requestId = ++animeImageRequestId;
-
     const cacheKey = `${anime}-${character}`.toLowerCase();
 
-    if (animeImageCache[cacheKey]) {
-        area.innerHTML = `
+    function showImage(imageURL) {
+        if (requestId !== animeImageRequestId) return;
+
+        const currentArea = document.getElementById("anime-character-area");
+
+        if (!currentArea) return;
+
+        currentArea.innerHTML = `
             <img
-                src="${animeImageCache[cacheKey]}"
+                src="${escapeHTML(imageURL)}"
                 alt="${escapeHTML(character)}"
                 class="anime-character-image"
+                loading="eager"
             >
             <span class="anime-character-name">
                 ${escapeHTML(character)}
             </span>
         `;
+
+        const img = currentArea.querySelector("img");
+
+        img.onerror = () => {
+            currentArea.innerHTML = `
+                <div class="anime-character-placeholder">
+                    <span>✦</span>
+                    <strong>${escapeHTML(character)}</strong>
+                    <small>${escapeHTML(anime)}</small>
+                </div>
+            `;
+        };
+    }
+
+    if (animeImageCache[cacheKey]) {
+        showImage(animeImageCache[cacheKey]);
         return;
     }
 
-    const search = encodeURIComponent(
-        `${character} ${anime} anime character`
-    );
+    try {
+        const searchURL =
+            `https://api.jikan.moe/v4/characters?q=${encodeURIComponent(character)}&limit=5`;
 
-    const imageURL =
-        `https://api.jikan.moe/v4/characters?q=${search}&limit=1`;
+        const response = await fetch(searchURL);
 
-    fetch(imageURL)
-        .then(response => {
-            if (!response.ok) {
-                throw new Error("Artwork request failed.");
-            }
+        if (!response.ok) {
+            throw new Error(`Image API returned ${response.status}`);
+        }
 
-            return response.json();
-        })
-        .then(data => {
-            if (requestId !== animeImageRequestId) return;
+        const result = await response.json();
 
-            const image = data?.data?.[0]?.images?.jpg?.image_url;
+        if (requestId !== animeImageRequestId) return;
 
-            if (!image) return;
+        const matches = result.data || [];
 
-            animeImageCache[cacheKey] = image;
+        const match =
+            matches.find(item =>
+                item.name?.toLowerCase() === character.toLowerCase()
+            ) || matches[0];
 
-            const currentArea =
-                document.getElementById("anime-character-area");
+        const imageURL =
+            match?.images?.webp?.image_url ||
+            match?.images?.jpg?.image_url;
 
-            if (!currentArea) return;
+        if (!imageURL) {
+            throw new Error("No character image found.");
+        }
 
-            currentArea.innerHTML = `
-                <img
-                    src="${escapeHTML(image)}"
-                    alt="${escapeHTML(character)}"
-                    class="anime-character-image"
-                >
+        animeImageCache[cacheKey] = imageURL;
 
-                <span class="anime-character-name">
-                    ${escapeHTML(character)}
-                </span>
-            `;
-        })
-        .catch(error => {
-            console.warn("Anime artwork unavailable:", error);
-        });
+        showImage(imageURL);
+
+    } catch (error) {
+        console.warn(`Could not load ${character}:`, error);
+    }
 }
-
 
 /* ==========================================
    ANIME QUIZ — ANSWER HANDLER
