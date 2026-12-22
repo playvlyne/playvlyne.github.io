@@ -809,7 +809,7 @@ function quizCard(quiz) {
                 </div>
 
                 <button class="btn btn-primary quiz-play-button"
-                    data-play-quiz="${escapeHTML(quiz.title)}">
+                    data-quiz="anime">
                     Play quiz
                 </button>
             </div>
