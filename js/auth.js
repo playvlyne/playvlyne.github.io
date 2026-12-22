@@ -50,9 +50,10 @@ function setMode(signUp) {
     $("[data-swap]").textContent = signUp ? "Already have an account? Sign in" : "No account? Sign up";
     for (const name of ["fullName", "username", "age"]) {
         const field = form.elements[name];
-        (name === "age" ? field.parentElement : field).hidden = !signUp;
+        // The age box stays visible: Google can create a new account from either screen
+        (name === "age" ? field.parentElement : field).hidden = !signUp && name !== "age";
         field.required = signUp;
-        field.disabled = !signUp;
+        field.disabled = !signUp && name !== "age";
     }
     $("[data-reset]").hidden = signUp;
     say("");
@@ -105,7 +106,7 @@ form.addEventListener("submit", event => {
 });
 
 $("[data-google]").onclick = () => run(async () => {
-    if (creating && !form.elements.age.checked) return say("Please tick the age box first.");
+    if (!form.elements.age.checked) return say("Please tick the age box first.");
     const { user } = await signInWithPopup(auth, new GoogleAuthProvider());
     await saveProfile(user);
     box.close();
@@ -126,6 +127,7 @@ button.onclick = () => {
             .then(() => localStorage.removeItem("vlyne"))
             .catch(console.warn)
             .then(() => signOut(auth))
+            .then(() => localStorage.removeItem("vlyne_name"))
             .then(() => window.dispatchEvent(new HashChangeEvent("hashchange")));
     }
     setMode(false);
@@ -135,7 +137,6 @@ button.onclick = () => {
 function showUser(user) {
     const name = user ? user.displayName || "Player" : "Guest";
     if (user) localStorage.setItem("vlyne_name", name);
-    else localStorage.removeItem("vlyne_name");
     const initials = name.split(" ").filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join("");
     document.getElementById("mini-name").textContent = user ? name : "Guest User";
     document.getElementById("mini-avatar").textContent = initials;

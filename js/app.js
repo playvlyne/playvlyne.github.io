@@ -4,7 +4,7 @@
    Rebuilt Application
 ========================================== */
 
-import { animeQuestions } from "./anime-questions.js";
+import { animeQuestions } from "./anime-questions.js?v=2";
 
 
 /* ==========================================
@@ -13,9 +13,6 @@ import { animeQuestions } from "./anime-questions.js";
 
 const view = document.getElementById("view");
 const toast = document.getElementById("toast");
-const authModal = document.getElementById("auth-modal");
-const authForm = document.getElementById("auth-form");
-const displayNameInput = document.getElementById("display-name");
 
 let currentRoute = "home";
 
@@ -25,48 +22,15 @@ let currentRoute = "home";
 ========================================== */
 
 const quizzes = [
-    {
-        title: "How well do you know your best friend?",
-        category: "Best Friends",
-        creator: "Vlyne",
-        questions: 15,
-        plays: 1240
-    },
-    {
-        title: "How Nigerian are you?",
-        category: "Naija Life",
-        creator: "Vlyne",
-        questions: 20,
-        plays: 980
-    },
-    {
-        title: "Anime Knowledge Challenge",
-        category: "Anime",
-        creator: "Vlyne",
-        questions: 1000,
-        plays: 856
-    },
-    {
-        title: "How well do you know football?",
-        category: "Sports",
-        creator: "Vlyne",
-        questions: 15,
-        plays: 734
-    },
-    {
-        title: "Are you a true movie fan?",
-        category: "Movies & TV",
-        creator: "Vlyne",
-        questions: 10,
-        plays: 612
-    },
-    {
-        title: "How well do you know your crush?",
-        category: "Love & Relationships",
-        creator: "Vlyne",
-        questions: 10,
-        plays: 490
-    }
+    { title: "How well do you know your best friend?", category: "Best Friends", make: "bf", questions: 20 },
+    { title: "How Nigerian are you?", category: "Naija Life", make: "fd", questions: 20 },
+    { title: "Anime Knowledge Challenge", category: "Anime" },
+    { title: "How well do you know football?", category: "Sports", make: "fb", questions: 20 },
+    { title: "Are you a true movie fan?", category: "Movies & TV", make: "mv", questions: 20 },
+    { title: "How well do you know your crush?", category: "Love & Relationships", make: "lv", questions: 20 },
+    { title: "Are you a real gamer?", category: "Gaming", make: "gm", questions: 20 },
+    { title: "How sharp is your science?", category: "Science", make: "sc", questions: 20 },
+    { title: "Do you know your geography?", category: "Geography", make: "ge", questions: 20 }
 ];
 
 
@@ -465,20 +429,23 @@ function quizCard(quiz) {
                     "Love & Relationships": "Know each other better.",
                     "Movies & TV": "How much of a movie fan are you?",
                     "Naija Life": "How well do you know Naija?",
-                    "Best Friends": "Find out who really knows you."
+                    "Best Friends": "Find out who really knows you.",
+                    "Gaming": "Put your gaming knowledge to the test.",
+                    "Science": "Challenge friends on science.",
+                    "Geography": "Capitals, rivers and countries."
                 })[quiz.category] || "See what you know."}</p>
 
                 <div class="quiz-card-meta">
-                    <span>By ${escapeHTML(quiz.creator)}</span>
-                    <span>${quiz.questions.toLocaleString()} questions</span>
+                    <span>By Vlyne</span>
+                    <span>${(quiz.questions || validAnimeQuestions.length).toLocaleString()} questions</span>
                 </div>
 
                 <div class="quiz-card-footer">
-                    <span>▶ ${quiz.plays.toLocaleString()} plays</span>
+                    <span>${quiz.make ? "Challenge friends" : "Play solo"}</span>
 
                     ${quiz.category === "Anime"
                         ? `<button class="btn btn-small btn-primary" data-play-quiz="anime">Play</button>`
-                        : `<button class="btn btn-small btn-secondary" disabled>Coming soon</button>`}
+                        : `<a class="btn btn-small btn-primary" href="#new/${quiz.make}">Make this quiz</a>`}
                 </div>
 
             </div>
@@ -570,8 +537,8 @@ function renderHome() {
         <section class="content-section">
 
             ${sectionHeading(
-                "🔥 Trending quizzes",
-                "See what people are playing right now.",
+                "🔥 Featured quizzes",
+                "Pick one and get started.",
                 `<button class="text-button"
                     data-navigate="explore">Explore all →</button>`
             )}
@@ -634,7 +601,7 @@ function renderExplore() {
                 ${categoryCard("⚽", "Sports")}
                 ${categoryCard("🎮", "Gaming")}
                 ${categoryCard("🧠", "Science")}
-                ${categoryCard("🌍", "General Knowledge")}
+                ${categoryCard("🌍", "Geography")}
                 ${categoryCard("❤️", "Love")}
                 ${categoryCard('<i class="ng"></i>', "Naija Life")}
             </div>
@@ -644,7 +611,7 @@ function renderExplore() {
             <div id="explore-results">
                 ${sectionHeading(
                     "All quizzes",
-                    "Popular quizzes from the Vlyne community."
+                    "Pick one to get started."
                 )}
                 ${quizGrid(quizzes)}
             </div>
@@ -1193,10 +1160,6 @@ function renderAnimeQuiz() {
 
                 <span>VLYNE ANIME CHALLENGE</span>
 
-                <button class="anime-back" data-anime-pause>
-                    Settings
-                </button>
-
             </div>
 
 
@@ -1242,7 +1205,7 @@ function renderAnimeQuiz() {
 
 
             <div class="anime-progress">
-                <div style="width:${progress}%"></div>
+                <div class="anime-progress-bar" style="width:${progress}%"></div>
             </div>
 
 
@@ -1882,48 +1845,10 @@ if (globalSearch) {
 
 
 /* ==========================================
-   AUTHENTICATION
-========================================== */
-
-if (authForm) {
-    authForm.addEventListener("submit", event => {
-        event.preventDefault();
-
-        const name = displayNameInput?.value.trim();
-
-        if (!name) {
-            showToast("Enter your display name.");
-            return;
-        }
-
-        localStorage.setItem("vlyne_name", name);
-
-        if (authModal) {
-            authModal.classList.remove("active");
-            authModal.style.display = "none";
-        }
-
-        updateUserDisplay();
-        renderPage(currentRoute);
-
-        showToast(`Welcome to Vlyne, ${name}.`);
-    });
-}
-
-
-/* ==========================================
    SIGN IN / PROFILE / MENU
 ========================================== */
 
 document.addEventListener("click", event => {
-    const signIn = event.target.closest("[data-signin]");
-
-    if (signIn && authModal) {
-        authModal.style.display = "flex";
-        authModal.classList.add("active");
-        return;
-    }
-
     const profile = event.target.closest("[data-profile]");
 
     if (profile) {
@@ -1981,11 +1906,6 @@ window.addEventListener("hashchange", handleRouting);
 ========================================== */
 
 updateUserDisplay();
-
-if (!getName() && authModal) {
-    authModal.style.display = "flex";
-    authModal.classList.add("active");
-}
 
 handleRouting();
 

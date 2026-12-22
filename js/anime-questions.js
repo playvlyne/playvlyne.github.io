@@ -2261,15 +2261,6 @@ export const animeQuestions = [
         answer: 0,
         explanation: "Lelouch's Geass allows him to issue commands that a person must obey."
     },
-    {
-        anime: "Code Geass",
-        character: "C.C.",
-        difficulty: "medium",
-        question: "What does C.C. grant Lelouch?",
-        options: ["The power of the Code", "The power of Geass", "The power of immortality immediately", "The power of telepathy"],
-        answer: 1,
-        explanation: "C.C. gives Lelouch the contract that awakens his Geass."
-    },
         /* ================= MEDIUM — 51–100 ================= */
 
     {
@@ -2688,15 +2679,6 @@ export const animeQuestions = [
     },
     {
         anime: "Haikyuu!!",
-        character: "Kei Tsukishima",
-        difficulty: "medium",
-        question: "What position does Tsukishima play?",
-        options: ["Setter", "Middle blocker", "Libero", "Opposite hitter"],
-        answer: 1,
-        explanation: "Tsukishima plays as a middle blocker for Karasuno."
-    },
-    {
-        anime: "Haikyuu!!",
         character: "Toru Oikawa",
         difficulty: "medium",
         question: "Which school does Oikawa captain?",
@@ -2816,15 +2798,6 @@ export const animeQuestions = [
     },
     {
         anime: "The Seven Deadly Sins",
-        character: "King",
-        difficulty: "medium",
-        question: "What is King's real name?",
-        options: ["Harlequin", "Gloxinia", "Drole", "Zeldris"],
-        answer: 0,
-        explanation: "King's real name is Harlequin, and he is the Fairy King."
-    },
-    {
-        anime: "The Seven Deadly Sins",
         character: "Diane",
         difficulty: "medium",
         question: "Which race does Diane belong to?",
@@ -2932,24 +2905,6 @@ export const animeQuestions = [
         explanation: "Reigen runs the Spirits and Such Consultation Office."
     },
     {
-        anime: "Mob Psycho 100",
-        character: "Ritsu Kageyama",
-        difficulty: "medium",
-        question: "What is Ritsu's relationship to Mob?",
-        options: ["His cousin", "His younger brother", "His childhood friend", "His rival from school"],
-        answer: 1,
-        explanation: "Ritsu is Mob's younger brother."
-    },
-    {
-        anime: "JoJo's Bizarre Adventure",
-        character: "Jotaro Kujo",
-        difficulty: "medium",
-        question: "What is the name of Jotaro's Stand?",
-        options: ["Crazy Diamond", "Star Platinum", "The World", "King Crimson"],
-        answer: 1,
-        explanation: "Jotaro's Stand is Star Platinum."
-    },
-    {
         anime: "JoJo's Bizarre Adventure",
         character: "Dio Brando",
         difficulty: "medium",
@@ -2957,24 +2912,6 @@ export const animeQuestions = [
         options: ["Killer Queen", "The World", "Purple Haze", "Stone Free"],
         answer: 1,
         explanation: "Dio uses The World, a Stand with the ability to stop time."
-    },
-    {
-        anime: "JoJo's Bizarre Adventure",
-        character: "Josuke Higashikata",
-        difficulty: "medium",
-        question: "What is the name of Josuke's Stand?",
-        options: ["Crazy Diamond", "Gold Experience", "Echoes", "Silver Chariot"],
-        answer: 0,
-        explanation: "Josuke's Stand is Crazy Diamond, which can restore damaged objects and people."
-    },
-    {
-        anime: "JoJo's Bizarre Adventure",
-        character: "Giorno Giovanna",
-        difficulty: "medium",
-        question: "What is the name of Giorno's Stand?",
-        options: ["Gold Experience", "Sticky Fingers", "Aerosmith", "Moody Blues"],
-        answer: 0,
-        explanation: "Giorno's Stand is Gold Experience, which can give life to objects."
     },
     {
         anime: "JoJo's Bizarre Adventure",
@@ -3095,15 +3032,6 @@ export const animeQuestions = [
     },
     {
         anime: "The Promised Neverland",
-        character: "Emma",
-        difficulty: "medium",
-        question: "What is the name of the orphanage where Emma lives?",
-        options: ["Grace Field House", "Goldy Pond", "Lambda House", "Shelter 3"],
-        answer: 0,
-        explanation: "Emma and the other children live at Grace Field House."
-    },
-    {
-        anime: "The Promised Neverland",
         character: "Norman",
         difficulty: "medium",
         question: "What makes Norman especially valuable to the children?",
@@ -3119,15 +3047,6 @@ export const animeQuestions = [
         options: ["Violin", "Piano", "Cello", "Flute"],
         answer: 1,
         explanation: "Kousei is a gifted pianist."
-    },
-    {
-        anime: "Your Lie in April",
-        character: "Kaori Miyazono",
-        difficulty: "medium",
-        question: "Which instrument does Kaori play?",
-        options: ["Violin", "Piano", "Guitar", "Clarinet"],
-        answer: 0,
-        explanation: "Kaori is a violinist who encourages Kousei to rediscover music."
     },
     {
         anime: "Soul Eater",
@@ -3313,15 +3232,6 @@ export const animeQuestions = [
     },
     {
         anime: "Attack on Titan",
-        character: "Mikasa Ackerman",
-        difficulty: "medium",
-        question: "What is Mikasa's relationship to Eren?",
-        options: ["Biological sister", "Adoptive sister", "Cousin", "Childhood teacher"],
-        answer: 1,
-        explanation: "Mikasa becomes part of the Yeager family after being taken in by Eren's parents."
-    },
-    {
-        anime: "Attack on Titan",
         character: "Levi Ackerman",
         difficulty: "medium",
         question: "What is Levi's relationship to Kenny Ackerman?",
@@ -3382,15 +3292,6 @@ export const animeQuestions = [
         options: ["Upper Rank One", "Upper Rank Two", "Upper Rank Three", "Upper Rank Four"],
         answer: 1,
         explanation: "Doma is Upper Rank Two."
-    },
-    {
-        anime: "My Hero Academia",
-        character: "Shota Aizawa",
-        difficulty: "medium",
-        question: "What is Aizawa's hero name?",
-        options: ["Eraser Head", "Present Mic", "Vlad King", "Hound Dog"],
-        answer: 0,
-        explanation: "Aizawa operates as the underground hero Eraser Head."
     },
     {
         anime: "My Hero Academia",
@@ -5374,24 +5275,6 @@ export const animeQuestions = [
         explanation: "Mikami views Light as his god and repeatedly calls him that."
     },
     {
-        anime: "Death Note",
-        character: "Mello",
-        difficulty: "hard",
-        question: "What is Mello's real name?",
-        options: ["Mihael Keehl", "Mail Jeevas", "Near Nate River", "Beyond Birthday"],
-        answer: 0,
-        explanation: "Mello's real name is Mihael Keehl."
-    },
-    {
-        anime: "Hunter x Hunter",
-        character: "Chrollo Lucilfer",
-        difficulty: "hard",
-        question: "What is the name of Chrollo's Nen ability?",
-        options: ["Skill Hunter", "Chain Jail", "Godspeed", "Bungee Gum"],
-        answer: 0,
-        explanation: "Skill Hunter allows Chrollo to steal and use other people's Nen abilities."
-    },
-    {
         anime: "Hunter x Hunter",
         character: "Neferpitou",
         difficulty: "hard",
@@ -5456,15 +5339,6 @@ export const animeQuestions = [
     },
     {
         anime: "Demon Slayer",
-        character: "Kokushibo",
-        difficulty: "hard",
-        question: "What was Kokushibo's human name?",
-        options: ["Michikatsu Tsugikuni", "Yoriichi Tsugikuni", "Kagaya Ubuyashiki", "Sakonji Urokodaki"],
-        answer: 0,
-        explanation: "Kokushibo was originally Michikatsu Tsugikuni, Yoriichi's older twin brother."
-    },
-    {
-        anime: "Demon Slayer",
         character: "Akaza",
         difficulty: "hard",
         question: "What was Akaza's human name?",
@@ -5480,15 +5354,6 @@ export const animeQuestions = [
         options: ["Upper Rank Two", "Upper Rank One", "Upper Rank Three", "Upper Rank Four"],
         answer: 0,
         explanation: "Doma held the position of Upper Rank Two."
-    },
-    {
-        anime: "Demon Slayer",
-        character: "Yoriichi Tsugikuni",
-        difficulty: "hard",
-        question: "Which breathing style did Yoriichi originally create?",
-        options: ["Sun Breathing", "Moon Breathing", "Flame Breathing", "Water Breathing"],
-        answer: 0,
-        explanation: "Yoriichi created Sun Breathing, the original breathing style."
     },
     {
         anime: "My Hero Academia",
@@ -5543,24 +5408,6 @@ export const animeQuestions = [
         options: ["Zanka no Tachi", "Daiguren Hyorinmaru", "Tensa Zangetsu", "Kannonbiraki Benihime Aratame"],
         answer: 0,
         explanation: "Yamamoto's Bankai is Zanka no Tachi."
-    },
-    {
-        anime: "Black Clover",
-        character: "Julius Novachrono",
-        difficulty: "hard",
-        question: "What type of magic does Julius use?",
-        options: ["Time Magic", "Space Magic", "Gravity Magic", "Dream Magic"],
-        answer: 0,
-        explanation: "Julius uses Time Magic to manipulate and store time."
-    },
-    {
-        anime: "Black Clover",
-        character: "William Vangeance",
-        difficulty: "hard",
-        question: "Which Magic Knight squad does William lead?",
-        options: ["Golden Dawn", "Black Bulls", "Silver Eagles", "Crimson Lions"],
-        answer: 0,
-        explanation: "William Vangeance is the captain of the Golden Dawn."
     },
     {
         anime: "Black Clover",
@@ -5726,15 +5573,6 @@ export const animeQuestions = [
     },
     {
         anime: "JoJo's Bizarre Adventure",
-        character: "Diavolo",
-        difficulty: "hard",
-        question: "What is the name of Diavolo's Stand?",
-        options: ["King Crimson", "Gold Experience", "Sticky Fingers", "Silver Chariot"],
-        answer: 0,
-        explanation: "King Crimson can erase time from the perspective of others while allowing Diavolo to perceive what happens."
-    },
-    {
-        anime: "JoJo's Bizarre Adventure",
         character: "Enrico Pucci",
         difficulty: "hard",
         question: "What is the final form of Pucci's Stand?",
@@ -5836,24 +5674,6 @@ export const animeQuestions = [
     },
     {
         anime: "One Piece",
-        character: "Gol D. Roger",
-        difficulty: "expert",
-        question: "What was the name of Roger's ship?",
-        options: ["Oro Jackson", "Red Force", "Moby Dick", "Thousand Sunny"],
-        answer: 0,
-        explanation: "The Oro Jackson was built by Tom and carried the Roger Pirates."
-    },
-    {
-        anime: "One Piece",
-        character: "Kozuki Oden",
-        difficulty: "expert",
-        question: "Which two swords did Oden wield?",
-        options: ["Enma and Ame no Habakiri", "Enma and Shusui", "Wado Ichimonji and Nidai Kitetsu", "Sandai Kitetsu and Ame no Habakiri"],
-        answer: 0,
-        explanation: "Oden wielded Enma and Ame no Habakiri."
-    },
-    {
-        anime: "One Piece",
         character: "Dracule Mihawk",
         difficulty: "expert",
         question: "What is the name of Mihawk's black blade?",
@@ -5887,15 +5707,6 @@ export const animeQuestions = [
         options: ["Ohara", "Elbaf", "Jaya", "Lodestar"],
         answer: 0,
         explanation: "Robin grew up on Ohara, where scholars studied the Poneglyphs."
-    },
-    {
-        anime: "One Piece",
-        character: "Kaido",
-        difficulty: "expert",
-        question: "What is the name of Kaido's Devil Fruit?",
-        options: ["Uo Uo no Mi, Model: Seiryu", "Ryu Ryu no Mi, Model: Pteranodon", "Hebi Hebi no Mi, Model: Yamata no Orochi", "Tori Tori no Mi, Model: Phoenix"],
-        answer: 0,
-        explanation: "Kaido ate the Mythical Zoan Uo Uo no Mi, Model: Seiryu."
     },
     {
         anime: "One Piece",
@@ -5941,15 +5752,6 @@ export const animeQuestions = [
         options: ["The Walls", "The Marleyan military", "The Scout Regiment", "The Warrior program"],
         answer: 0,
         explanation: "Karl Fritz used the Founding Titan to create the Walls around the island's population."
-    },
-    {
-        anime: "Attack on Titan",
-        character: "Pieck Finger",
-        difficulty: "expert",
-        question: "Which Titan does Pieck inherit?",
-        options: ["Cart Titan", "Jaw Titan", "Female Titan", "Beast Titan"],
-        answer: 0,
-        explanation: "Pieck is the inheritor of the Cart Titan."
     },
     {
         anime: "Attack on Titan",
@@ -6006,15 +5808,6 @@ export const animeQuestions = [
         explanation: "The Shinigami Eyes allow their owner to see a person's name and remaining lifespan."
     },
     {
-        anime: "Death Note",
-        character: "Near",
-        difficulty: "expert",
-        question: "What is Near's real name?",
-        options: ["Nate River", "Mihael Keehl", "L Lawliet", "Mail Jeevas"],
-        answer: 0,
-        explanation: "Near's real name is Nate River."
-    },
-    {
         anime: "Hunter x Hunter",
         character: "Isaac Netero",
         difficulty: "expert",
@@ -6061,15 +5854,6 @@ export const animeQuestions = [
     },
     {
         anime: "Jujutsu Kaisen",
-        character: "Satoru Gojo",
-        difficulty: "expert",
-        question: "What is the name of Gojo's Domain Expansion?",
-        options: ["Unlimited Void", "Malevolent Shrine", "Self-Embodiment of Perfection", "Horizon of the Captivating Skandha"],
-        answer: 0,
-        explanation: "Unlimited Void overwhelms targets with limitless information."
-    },
-    {
-        anime: "Jujutsu Kaisen",
         character: "Ryomen Sukuna",
         difficulty: "expert",
         question: "What is the name of Sukuna's Domain Expansion?",
@@ -6088,15 +5872,6 @@ export const animeQuestions = [
     },
     {
         anime: "Jujutsu Kaisen",
-        character: "Aoi Todo",
-        difficulty: "expert",
-        question: "What is the name of Todo's cursed technique?",
-        options: ["Boogie Woogie", "Projection Sorcery", "Ratio Technique", "Cursed Speech"],
-        answer: 0,
-        explanation: "Boogie Woogie allows Todo to swap the positions of targets with cursed energy."
-    },
-    {
-        anime: "Jujutsu Kaisen",
         character: "Yuki Tsukumo",
         difficulty: "expert",
         question: "What is the name of Yuki's shikigami?",
@@ -6112,15 +5887,6 @@ export const animeQuestions = [
         options: ["Stone Breathing", "Wind Breathing", "Sound Breathing", "Mist Breathing"],
         answer: 0,
         explanation: "Gyomei is the Stone Hashira and uses Stone Breathing."
-    },
-    {
-        anime: "Demon Slayer",
-        character: "Sanemi Shinazugawa",
-        difficulty: "expert",
-        question: "What unusual property does Sanemi's blood possess?",
-        options: ["Marechi blood", "Poisoned blood", "Demon blood", "Healing blood"],
-        answer: 0,
-        explanation: "Sanemi has Marechi blood, which is especially intoxicating to demons."
     },
     {
         anime: "Demon Slayer",
@@ -6169,30 +5935,12 @@ export const animeQuestions = [
     },
     {
         anime: "My Hero Academia",
-        character: "Mirio Togata",
-        difficulty: "expert",
-        question: "What is the name of Mirio's Quirk?",
-        options: ["Permeation", "Manifest", "Warp Gate", "Foresight"],
-        answer: 0,
-        explanation: "Permeation allows Mirio to pass through solid objects."
-    },
-    {
-        anime: "My Hero Academia",
         character: "Sir Nighteye",
         difficulty: "expert",
         question: "What is the name of Sir Nighteye's Quirk?",
         options: ["Foresight", "Future Sight", "Prediction", "Precognition"],
         answer: 0,
         explanation: "Foresight allows him to see a person's future after making eye contact and touching them."
-    },
-    {
-        anime: "Bleach",
-        character: "Sosuke Aizen",
-        difficulty: "expert",
-        question: "What is the name of Aizen's Zanpakuto?",
-        options: ["Kyoka Suigetsu", "Benihime", "Sakanade", "Suzumushi"],
-        answer: 0,
-        explanation: "Kyoka Suigetsu controls the senses of those who have witnessed its release."
     },
     {
         anime: "Bleach",
@@ -6215,15 +5963,6 @@ export const animeQuestions = [
 
     /* ================= EXPERT — 51–100 ================= */
 
-    {
-        anime: "Bleach",
-        character: "Ichibe Hyosube",
-        difficulty: "expert",
-        question: "What is Ichibe's title within the Royal Guard?",
-        options: ["Monk Who Calls the Real Name", "God of the Soul Society", "First Captain", "Royal Executioner"],
-        answer: 0,
-        explanation: "Ichibe is known as the Monk Who Calls the Real Name."
-    },
     {
         anime: "Bleach",
         character: "Gerard Valkyrie",
@@ -6513,15 +6252,6 @@ export const animeQuestions = [
         explanation: "Whitesnake was Pucci's original Stand before its evolution."
     },
     {
-        anime: "JoJo's Bizarre Adventure",
-        character: "Rohan Kishibe",
-        difficulty: "expert",
-        question: "What is the name of Rohan's Stand?",
-        options: ["Heaven's Door", "Echoes", "Harvest", "The Hand"],
-        answer: 0,
-        explanation: "Heaven's Door allows Rohan to turn people into books and read or alter information about them."
-    },
-    {
         anime: "Haikyuu!!",
         character: "Keiji Akaashi",
         difficulty: "expert",
@@ -6706,57 +6436,12 @@ export const animeQuestions = [
     },
     {
         anime: "Bungou Stray Dogs",
-        character: "Osamu Dazai",
-        difficulty: "expert",
-        question: "What is the name of Dazai's ability?",
-        options: ["No Longer Human", "Rashomon", "Demon Snow", "The Overcoat"],
-        answer: 0,
-        explanation: "No Longer Human nullifies supernatural abilities through physical contact."
-    },
-    {
-        anime: "Bungou Stray Dogs",
-        character: "Chuuya Nakahara",
-        difficulty: "expert",
-        question: "What is the name of Chuuya's ability?",
-        options: ["Upon the Tainted Sorrow", "No Longer Human", "Rashomon", "Light Snow"],
-        answer: 0,
-        explanation: "Upon the Tainted Sorrow allows Chuuya to manipulate gravity."
-    },
-    {
-        anime: "Bungou Stray Dogs",
-        character: "Fyodor Dostoevsky",
-        difficulty: "expert",
-        question: "What is the name of Fyodor's ability?",
-        options: ["Crime and Punishment", "The Overcoat", "The Black Cat in the Rue Morgue", "The Great Fitzgerald"],
-        answer: 0,
-        explanation: "Fyodor's ability is called Crime and Punishment."
-    },
-    {
-        anime: "Bungou Stray Dogs",
         character: "Nikolai Gogol",
         difficulty: "expert",
         question: "What is the name of Nikolai's ability?",
         options: ["The Overcoat", "Crime and Punishment", "Upon the Tainted Sorrow", "No Longer Human"],
         answer: 0,
         explanation: "Nikolai's ability is named The Overcoat."
-    },
-    {
-        anime: "Bungou Stray Dogs",
-        character: "Ougai Mori",
-        difficulty: "expert",
-        question: "What is the name of Mori's ability?",
-        options: ["Vita Sexualis", "Golden Demon", "The Great Fitzgerald", "Anne of Abyssal Red"],
-        answer: 0,
-        explanation: "Mori's ability is Vita Sexualis, which manifests as Elise."
-    },
-    {
-        anime: "Bungou Stray Dogs",
-        character: "Atsushi Nakajima",
-        difficulty: "expert",
-        question: "What is the name of Atsushi's ability?",
-        options: ["Beast Beneath the Moonlight", "Rashomon", "The Great Fitzgerald", "Demon Snow"],
-        answer: 0,
-        explanation: "Beast Beneath the Moonlight allows Atsushi to transform into a powerful white tiger."
     },
     {
         anime: "Kaguya-sama: Love Is War",
@@ -6784,15 +6469,6 @@ export const animeQuestions = [
         options: ["The White Room", "The Black Room", "The Advanced Training Center", "The Special Curriculum"],
         answer: 0,
         explanation: "Ayanokoji was raised in the White Room, an extreme educational facility."
-    },
-    {
-        anime: "Classroom of the Elite",
-        character: "Arisu Sakayanagi",
-        difficulty: "expert",
-        question: "Which class does Arisu lead?",
-        options: ["Class A", "Class B", "Class C", "Class D"],
-        answer: 0,
-        explanation: "Arisu is the leader of Class A."
     },
     {
         anime: "Classroom of the Elite",
@@ -7093,15 +6769,6 @@ export const animeQuestions = [
         options: ["Fairy Glitter", "Fairy Law", "Fairy Sphere", "Grand Chariot"],
         answer: 0,
         explanation: "Fairy Glitter is one of the three Great Fairy Magics."
-    },
-    {
-        anime: "Soul Eater",
-        character: "Death the Kid",
-        difficulty: "expert",
-        question: "Who are Death the Kid's weapon partners?",
-        options: ["Liz and Patty Thompson", "Maka and Soul", "Tsubaki and Black Star", "Crona and Ragnarok"],
-        answer: 0,
-        explanation: "Liz and Patty Thompson are Kid's twin pistol partners."
     },
     {
         anime: "Soul Eater",
@@ -8034,15 +7701,6 @@ export const animeQuestions = [
         options: ["Fragments of his own being", "The souls of the Elric brothers", "The remains of Xerxes' king", "The Truth's body"],
         answer: 0,
         explanation: "Father created the Homunculi by separating aspects of himself into individual beings."
-    },
-    {
-        anime: "Fullmetal Alchemist: Brotherhood",
-        character: "Van Hohenheim",
-        difficulty: "legendary",
-        question: "What was Hohenheim's original name in Xerxes?",
-        options: ["Slave No. 23", "The Dwarf", "Father", "The First Alchemist"],
-        answer: 0,
-        explanation: "Hohenheim was originally an unnamed slave, designated Slave No. 23."
     },
     {
         anime: "Code Geass",

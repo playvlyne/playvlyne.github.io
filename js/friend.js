@@ -823,7 +823,7 @@
     if (qid && live) results(qid, function (L) { if (L && L.length) cnt.textContent = "👥 " + L.length + (L.length > 1 ? " friends have" : " friend has") + " tried this \u00b7 top score " + L[0].s + "/" + L[0].t; });
     var c = h("div", "card"); c.append(h("label", "", "Your name"), n);
     app.append(c, B("Start 🚀", function () { if (!confirm("Are you 18 or older, or do you have a parent or guardian\u2019s permission to play?")) return; play(n.value.trim() || "A friend"); }, "gold"),
-      h("p", "note", (qid ? "Your name and score will show on the leaderboard. " : "") + "Just for fun. For ages 18 and up, or with a parent or guardian\u2019s permission."));
+      h("p", "note", (qid ? "Anyone with this quiz link can see your name, score and answers. " : "") + "Just for fun. For ages 18 and up, or with a parent or guardian\u2019s permission."));
   }
 
   function play(you) {
@@ -929,7 +929,7 @@
         L.forEach(function (r, i) { lb.append(row(r, i, q)); });
         var hq = h("div", "card"); hq.append(h("h2", "", "😅 Most missed: Q" + (wi + 1)), h("p", "", q.q[wi].t));
         app.append(st, lb, hq); actions();
-        app.append(h("p", "note", "Names and scores are visible to people who have your quiz link, so friends should use first names or nicknames."));
+        app.append(h("p", "note", "Names, scores and answers are visible to anyone who has your quiz link, so friends should use first names or nicknames."));
       });
     });
   }
