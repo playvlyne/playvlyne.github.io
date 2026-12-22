@@ -25,7 +25,7 @@
 
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="css/main.css?v=15">
+    <link rel="stylesheet" href="css/main.css?v=16">
 </head>
 
 <body>
@@ -204,7 +204,7 @@
             <span>© 2026 Vlyne by LORDSGARDEN</span>
 
             <div>
-                <a href="https://commons.wikimedia.org/">Photos: Wikipedia</a>
+                <a href="https://commons.wikimedia.org/">Photos: Wikipedia, Pexels</a>
                 <a href="privacy.html">Privacy</a>
             </div>
 
@@ -233,7 +233,7 @@ setTimeout(async () => {
             report.push("js/" + file + ": " + (reply.ok ? "found" : "MISSING (" + reply.status + ")"));
         } catch { report.push("js/" + file + ": could not be checked"); }
     }
-    try { await import("./js/app.js?v=15"); } catch (e) { report.push("Error: " + e.message); }
+    try { await import("./js/app.js?v=16"); } catch (e) { report.push("Error: " + e.message); }
     if (scriptError) report.push("Error: " + scriptError);
     box.style.whiteSpace = "pre-line";
     box.textContent = report.join("\n");
@@ -241,7 +241,7 @@ setTimeout(async () => {
 </script>
 
 <!-- APPLICATION JAVASCRIPT -->
-<script type="module" src="js/app.js?v=15"></script>
+<script type="module" src="js/app.js?v=16"></script>
 <script type="module" src="js/auth.js?v=7"></script>
 <script type="module" src="js/profile.js?v=1"></script>
 <script defer src="js/friend.js?v=9"></script>

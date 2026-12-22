@@ -58,7 +58,13 @@ export function renderHomePage(view) {
         photo(card, PHOTOS[key]);
         grid.append(card);
     }
-    photo(hero, PHOTOS.home, 960);
+    // Header slideshow: free Pexels photos (swap the numbers to change them)
+    hero.classList.add("lively");
+    hero.prepend(...[6690659, 936048, 8910365].map(id => {
+        const slide = el("div", "slide");
+        slide.style.backgroundImage = `url("https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1400")`;
+        return slide;
+    }));
     view.replaceChildren(hero, grid);
 }
 
