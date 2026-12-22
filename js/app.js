@@ -5,7 +5,7 @@
 ========================================== */
 
 import { animeQuestions } from "./anime-questions.js?v=2";
-import { SECTIONS, renderHomePage, renderSection } from "./sections.js?v=1";
+import { SECTIONS, renderHomePage, renderSection } from "./sections.js?v=2";
 
 
 /* ==========================================

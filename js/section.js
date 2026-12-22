@@ -4,8 +4,7 @@ import { BANK } from "./content.js?v=1";
 export const SECTIONS = {
     trend: ["🔥", "Trending", "What's popular"],
     subjective: ["💬", "Subjective", "What you think"],
-    personality: ["🪞", "Personality", "Who you might be"],
-    fun: ["🎉", "Fun", "Play and relax"],
+    fun: ["🎉", "Personality & Fun", "Discover yourself and play"],
     hub: ["📚", "Quiz Hub", "What you know"],
     challenge: ["🏆", "Challenge", "What you can achieve"]
 };
@@ -42,7 +41,7 @@ export function renderHomePage(view) {
 
 export function renderSection(view, key) {
     const [, title, text] = SECTIONS[key];
-    const list = BANK.filter(quiz => key === "trend" ? quiz.trending : quiz.section === key);
+    const list = BANK.filter(quiz => key === "trend" ? quiz.trending : (quiz.section === "personality" ? "fun" : quiz.section) === key);
     const head = el("div", "section-heading");
     head.append(el("h1", "", title), el("p", "", text));
     const grid = el("div", "tile-grid");

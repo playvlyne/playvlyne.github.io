@@ -1,5 +1,5 @@
 /* Question bank. Add quizzes here; the sections fill up by themselves.
-   section:  subjective | personality | fun | challenge | hub
+   section:  subjective | fun (personality and fun) | challenge | hub
    trending: true also lists it under Trending
    answer:   position of the correct option (0 = first). Leave out for opinions.
    results:  personality only, one per option position
