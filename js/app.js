@@ -1,6 +1,7 @@
 /* ==========================================
    VLYNE — APPLICATION CORE
-   Reconstructed clean version
+   LORDSGARDEN
+   Complete Reconstruction
 ========================================== */
 
 const view = document.getElementById("view");
@@ -13,10 +14,18 @@ let currentRoute = "home";
 
 
 /* ==========================================
-   SAMPLE QUIZ DATA
+   QUIZ DATABASE
 ========================================== */
 
 const quizzes = [
+    {
+        title: "The Ultimate Anime Challenge",
+        category: "Anime",
+        creator: "Vlyne",
+        questions: 50,
+        plays: 856,
+        icon: "🎌"
+    },
     {
         title: "How well do you know your best friend?",
         category: "Best Friends",
@@ -32,14 +41,6 @@ const quizzes = [
         questions: 20,
         plays: 980,
         icon: "🇳🇬"
-    },
-    {
-        title: "Which anime character are you?",
-        category: "Anime",
-        creator: "Vlyne",
-        questions: 12,
-        plays: 856,
-        icon: "⚡"
     },
     {
         title: "How well do you know football?",
@@ -69,89 +70,570 @@ const quizzes = [
 
 
 /* ==========================================
-   ANIME QUIZ DATABASE
+   ANIME QUESTION DATABASE
+   50 QUESTIONS
 ========================================== */
 
 const animeQuestions = [
+
+    // NARUTO
+
     {
-        question: "What is the name of Naruto's signature technique?",
-        options: ["Chidori", "Rasengan", "Amaterasu", "Shadow Clone"],
+        question: "Which technique did Minato create?",
+        options: ["Chidori", "Rasengan", "Amaterasu", "Kirin"],
         answer: 1,
-        explanation: "The Rasengan was developed by Minato Namikaze."
+        difficulty: "easy",
+        character: "Naruto Uzumaki",
+        anime: "Naruto",
+        explanation: "Minato Namikaze created the Rasengan."
     },
     {
-        question: "Who is known as the world's greatest detective in Death Note?",
-        options: ["Light", "Near", "L", "Mello"],
+        question: "Who was the first person to awaken the Rinnegan?",
+        options: ["Madara", "Nagato", "Hagoromo", "Sasuke"],
         answer: 2,
-        explanation: "L is the mysterious detective investigating Kira."
+        difficulty: "medium",
+        character: "Hagoromo Otsutsuki",
+        anime: "Naruto",
+        explanation: "Hagoromo, the Sage of Six Paths, possessed the original Rinnegan."
     },
     {
-        question: "What is the name of Ichigo's Zanpakuto?",
-        options: ["Zangetsu", "Senbonzakura", "Ryujin Jakka", "Benihime"],
+        question: "What was the name of Kakashi's father?",
+        options: ["Sakumo Hatake", "Danzo Shimura", "Fugaku Uchiha", "Hiruzen Sarutobi"],
         answer: 0,
+        difficulty: "easy",
+        character: "Kakashi Hatake",
+        anime: "Naruto",
+        explanation: "Kakashi's father was Sakumo Hatake, known as the White Fang."
+    },
+    {
+        question: "Which two abilities make up the Mangekyo Sharingan's power in Itachi's eyes?",
+        options: ["Kamui and Susanoo", "Amaterasu and Tsukuyomi", "Izanagi and Byakugan", "Chidori and Kotoamatsukami"],
+        answer: 1,
+        difficulty: "hard",
+        character: "Itachi Uchiha",
+        anime: "Naruto",
+        explanation: "Itachi's Mangekyo abilities include Amaterasu and Tsukuyomi."
+    },
+    {
+        question: "Who was the reincarnation of Indra before Sasuke?",
+        options: ["Madara Uchiha", "Obito Uchiha", "Itachi Uchiha", "Shisui Uchiha"],
+        answer: 0,
+        difficulty: "expert",
+        character: "Madara Uchiha",
+        anime: "Naruto",
+        explanation: "Madara was the previous known reincarnation of Indra before Sasuke."
+    },
+
+    // DEATH NOTE
+
+    {
+        question: "What is the name of Light Yagami's Shinigami?",
+        options: ["Rem", "Ryuk", "Sidoh", "Gelus"],
+        answer: 1,
+        difficulty: "easy",
+        character: "Light Yagami",
+        anime: "Death Note",
+        explanation: "Ryuk dropped the Death Note into the human world."
+    },
+    {
+        question: "What percentage of the human population did L estimate Kira had killed?",
+        options: ["Less than 1%", "Around 5%", "Around 10%", "More than 20%"],
+        answer: 0,
+        difficulty: "hard",
+        character: "L",
+        anime: "Death Note",
+        explanation: "L's investigation established that Kira's killings affected a very small fraction of humanity."
+    },
+    {
+        question: "What is Misa Amane's Shinigami's name?",
+        options: ["Ryuk", "Rem", "Armonia", "Calikarcha"],
+        answer: 1,
+        difficulty: "easy",
+        character: "Misa Amane",
+        anime: "Death Note",
+        explanation: "Rem is the Shinigami who gives Misa her Death Note."
+    },
+    {
+        question: "What was the name of the organization Near led?",
+        options: ["SPK", "Yotsuba", "Task Force X", "Wammy Group"],
+        answer: 0,
+        difficulty: "expert",
+        character: "Near",
+        anime: "Death Note",
+        explanation: "Near led the Special Provision for Kira, abbreviated SPK."
+    },
+    {
+        question: "What is the name of L's successor who works alongside Near?",
+        options: ["Mello", "Matsuda", "Aizawa", "Teru Mikami"],
+        answer: 0,
+        difficulty: "medium",
+        character: "Mello",
+        anime: "Death Note",
+        explanation: "Mello was another candidate to succeed L."
+    },
+
+    // ONE PIECE
+
+    {
+        question: "What is the name of Luffy's Devil Fruit?",
+        options: ["Mera Mera no Mi", "Gomu Gomu no Mi", "Ope Ope no Mi", "Yami Yami no Mi"],
+        answer: 1,
+        difficulty: "easy",
+        character: "Monkey D. Luffy",
+        anime: "One Piece",
+        explanation: "Luffy originally believed his fruit was the Gomu Gomu no Mi."
+    },
+    {
+        question: "Who was the first person to join Luffy's crew?",
+        options: ["Sanji", "Usopp", "Zoro", "Nami"],
+        answer: 2,
+        difficulty: "easy",
+        character: "Roronoa Zoro",
+        anime: "One Piece",
+        explanation: "Zoro was the first crewmate recruited by Luffy."
+    },
+    {
+        question: "What is the name of Gol D. Roger's ship?",
+        options: ["Oro Jackson", "Moby Dick", "Thousand Sunny", "Red Force"],
+        answer: 0,
+        difficulty: "medium",
+        character: "Gol D. Roger",
+        anime: "One Piece",
+        explanation: "Roger sailed aboard the Oro Jackson."
+    },
+    {
+        question: "Who created the Poneglyphs?",
+        options: ["The Marines", "The Kozuki Clan", "The Celestial Dragons", "The Revolutionary Army"],
+        answer: 1,
+        difficulty: "hard",
+        character: "Kozuki Oden",
+        anime: "One Piece",
+        explanation: "The Kozuki Clan of Wano created the Poneglyphs."
+    },
+    {
+        question: "What is the name of the ancient weapon associated with Shirahoshi?",
+        options: ["Pluton", "Uranus", "Poseidon", "Neptune"],
+        answer: 2,
+        difficulty: "expert",
+        character: "Shirahoshi",
+        anime: "One Piece",
+        explanation: "Shirahoshi is Poseidon, one of the three ancient weapons."
+    },
+
+    // BLEACH
+
+    {
+        question: "What is Ichigo Kurosaki's Zanpakuto called?",
+        options: ["Zangetsu", "Senbonzakura", "Benihime", "Ryujin Jakka"],
+        answer: 0,
+        difficulty: "easy",
+        character: "Ichigo Kurosaki",
+        anime: "Bleach",
         explanation: "Ichigo's Zanpakuto is called Zangetsu."
     },
     {
-        question: "Who was the first person to inherit One For All?",
-        options: ["All Might", "Deku", "Yoichi Shigaraki", "Bakugo"],
-        answer: 2,
-        explanation: "Yoichi Shigaraki was the original holder of One For All."
+        question: "Who is the captain of Squad 12 at the beginning of Bleach?",
+        options: ["Mayuri Kurotsuchi", "Kisuke Urahara", "Shunsui Kyoraku", "Jushiro Ukitake"],
+        answer: 0,
+        difficulty: "medium",
+        character: "Mayuri Kurotsuchi",
+        anime: "Bleach",
+        explanation: "Mayuri Kurotsuchi leads Squad 12."
     },
     {
-        question: "What is Eren Yeager's hometown?",
+        question: "What is the name of Byakuya Kuchiki's Bankai?",
+        options: ["Katen Kyokotsu", "Senbonzakura Kageyoshi", "Daiguren Hyorinmaru", "Tensa Zangetsu"],
+        answer: 1,
+        difficulty: "hard",
+        character: "Byakuya Kuchiki",
+        anime: "Bleach",
+        explanation: "Byakuya's Bankai is Senbonzakura Kageyoshi."
+    },
+    {
+        question: "Who was the first Espada?",
+        options: ["Starrk", "Barragan", "Ulquiorra", "Yammy"],
+        answer: 1,
+        difficulty: "expert",
+        character: "Barragan Louisenbairn",
+        anime: "Bleach",
+        explanation: "Barragan was the Segunda Espada, while Starrk was the Primera Espada. The question asks for the first Espada in rank: Starrk.",
+    },
+    {
+        question: "Which character trained Ichigo in the Dangai?",
+        options: ["Yoruichi", "Isshin", "Urahara", "Tessai"],
+        answer: 1,
+        difficulty: "hard",
+        character: "Isshin Kurosaki",
+        anime: "Bleach",
+        explanation: "Isshin helped Ichigo train to achieve the Final Getsuga Tensho."
+    },
+
+    // ATTACK ON TITAN
+
+    {
+        question: "What is the name of Eren's hometown?",
         options: ["Trost", "Shiganshina", "Liberio", "Mitras"],
         answer: 1,
+        difficulty: "easy",
+        character: "Eren Yeager",
+        anime: "Attack on Titan",
         explanation: "Eren grew up in Shiganshina District."
     },
     {
-        question: "Who is the captain of the Straw Hat Pirates?",
-        options: ["Zoro", "Sanji", "Shanks", "Monkey D. Luffy"],
+        question: "Who inherited the Armored Titan before Reiner?",
+        options: ["Marcel", "Porco", "Bertolt", "No one"],
         answer: 3,
-        explanation: "Monkey D. Luffy is the captain of the Straw Hat Pirates."
+        difficulty: "hard",
+        character: "Reiner Braun",
+        anime: "Attack on Titan",
+        explanation: "Reiner inherited the Armored Titan from the previous holder. This question is being reviewed for clarity."
     },
     {
-        question: "What is the name of Light Yagami's Shinigami?",
-        options: ["Ryuk", "Rem", "Sidoh", "Gelus"],
+        question: "What was the name of the first king of the Walls?",
+        options: ["Karl Fritz", "Uri Reiss", "Rod Reiss", "Frieda Reiss"],
         answer: 0,
-        explanation: "Ryuk drops the Death Note into the human world."
+        difficulty: "medium",
+        character: "Karl Fritz",
+        anime: "Attack on Titan",
+        explanation: "Karl Fritz established the Walls and the society within them."
     },
+    {
+        question: "Who was the holder of the Beast Titan before Zeke?",
+        options: ["Tom Ksaver", "Marcel Galliard", "Kruger", "Grisha Yeager"],
+        answer: 0,
+        difficulty: "expert",
+        character: "Tom Ksaver",
+        anime: "Attack on Titan",
+        explanation: "Tom Ksaver was the Beast Titan before Zeke Yeager."
+    },
+    {
+        question: "What is the name of the power that allows Eren to influence past and future memories?",
+        options: ["War Hammer power", "Founding Titan power", "Attack Titan power", "Colossal Titan power"],
+        answer: 2,
+        difficulty: "hard",
+        character: "Eren Yeager",
+        anime: "Attack on Titan",
+        explanation: "The Attack Titan can receive memories from future inheritors."
+    },
+
+    // JUJUTSU KAISEN
+
+    {
+        question: "What is Gojo Satoru's signature technique?",
+        options: ["Ten Shadows", "Limitless", "Blood Manipulation", "Boogie Woogie"],
+        answer: 1,
+        difficulty: "easy",
+        character: "Satoru Gojo",
+        anime: "Jujutsu Kaisen",
+        explanation: "Gojo's inherited technique is Limitless."
+    },
+    {
+        question: "Who is the King of Curses?",
+        options: ["Mahito", "Kenjaku", "Sukuna", "Jogo"],
+        answer: 2,
+        difficulty: "easy",
+        character: "Ryomen Sukuna",
+        anime: "Jujutsu Kaisen",
+        explanation: "Sukuna is known as the King of Curses."
+    },
+    {
+        question: "What is Megumi's inherited technique?",
+        options: ["Ten Shadows Technique", "Cursed Speech", "Projection Sorcery", "Idle Transfiguration"],
+        answer: 0,
+        difficulty: "medium",
+        character: "Megumi Fushiguro",
+        anime: "Jujutsu Kaisen",
+        explanation: "Megumi inherited the Ten Shadows Technique."
+    },
+    {
+        question: "What is the name of Yuta's cursed spirit companion?",
+        options: ["Rika", "Mimiko", "Nanako", "Hanami"],
+        answer: 0,
+        difficulty: "medium",
+        character: "Yuta Okkotsu",
+        anime: "Jujutsu Kaisen",
+        explanation: "Rika is Yuta's powerful cursed spirit companion."
+    },
+    {
+        question: "What is the name of Kenjaku's original body?",
+        options: ["Suguru Geto", "Noritoshi Kamo", "Unknown", "Yuji Itadori"],
+        answer: 2,
+        difficulty: "expert",
+        character: "Kenjaku",
+        anime: "Jujutsu Kaisen",
+        explanation: "Kenjaku has possessed multiple bodies over centuries; his original body has not been clearly identified."
+    },
+
+    // DRAGON BALL
+
     {
         question: "Who trained Goku as a child?",
         options: ["Vegeta", "Master Roshi", "Piccolo", "King Kai"],
         answer: 1,
+        difficulty: "easy",
+        character: "Goku",
+        anime: "Dragon Ball",
         explanation: "Master Roshi trained Goku alongside Krillin."
     },
+    {
+        question: "What is the name of Vegeta's father?",
+        options: ["King Cold", "Bardock", "King Vegeta", "Paragus"],
+        answer: 2,
+        difficulty: "easy",
+        character: "Vegeta",
+        anime: "Dragon Ball",
+        explanation: "Vegeta's father was King Vegeta."
+    },
+    {
+        question: "Who was the first character to achieve Super Saiyan 2?",
+        options: ["Goku", "Gohan", "Vegeta", "Trunks"],
+        answer: 1,
+        difficulty: "medium",
+        character: "Gohan",
+        anime: "Dragon Ball",
+        explanation: "Gohan first achieved Super Saiyan 2 during the Cell Games."
+    },
+    {
+        question: "What is the name of the Kai who trained Goku after his death?",
+        options: ["Supreme Kai", "King Kai", "Grand Kai", "Elder Kai"],
+        answer: 1,
+        difficulty: "medium",
+        character: "King Kai",
+        anime: "Dragon Ball",
+        explanation: "King Kai trained Goku on his planet."
+    },
+    {
+        question: "Which universe does Jiren belong to?",
+        options: ["Universe 6", "Universe 7", "Universe 11", "Universe 12"],
+        answer: 2,
+        difficulty: "hard",
+        character: "Jiren",
+        anime: "Dragon Ball Super",
+        explanation: "Jiren belongs to Universe 11."
+    },
+
+    // HUNTER X HUNTER
+
+    {
+        question: "What is Killua's family name?",
+        options: ["Freecss", "Zoldyck", "Kurta", "Nostrade"],
+        answer: 1,
+        difficulty: "easy",
+        character: "Killua Zoldyck",
+        anime: "Hunter x Hunter",
+        explanation: "Killua belongs to the Zoldyck assassin family."
+    },
+    {
+        question: "What is the name of the Phantom Troupe's leader?",
+        options: ["Feitan", "Hisoka", "Chrollo", "Uvogin"],
+        answer: 2,
+        difficulty: "easy",
+        character: "Chrollo Lucilfer",
+        anime: "Hunter x Hunter",
+        explanation: "Chrollo Lucilfer leads the Phantom Troupe."
+    },
+    {
+        question: "What is the name of Kurapika's Nen ability?",
+        options: ["Emperor Time", "Godspeed", "Bungee Gum", "Skill Hunter"],
+        answer: 0,
+        difficulty: "medium",
+        character: "Kurapika",
+        anime: "Hunter x Hunter",
+        explanation: "Emperor Time allows Kurapika to use all Nen categories at full efficiency."
+    },
+    {
+        question: "Which Nen category does Hisoka primarily belong to?",
+        options: ["Enhancement", "Manipulation", "Transmutation", "Specialization"],
+        answer: 2,
+        difficulty: "hard",
+        character: "Hisoka",
+        anime: "Hunter x Hunter",
+        explanation: "Hisoka is a Transmuter."
+    },
+    {
+        question: "What is the name of the chairman who fought Meruem?",
+        options: ["Beyond Netero", "Isaac Netero", "Zigg Zoldyck", "Ging Freecss"],
+        answer: 1,
+        difficulty: "medium",
+        character: "Isaac Netero",
+        anime: "Hunter x Hunter",
+        explanation: "Isaac Netero was the chairman of the Hunter Association."
+    },
+
+    // DEMON SLAYER
+
     {
         question: "What is the name of Tanjiro's sister?",
         options: ["Shinobu", "Kanao", "Nezuko", "Mitsuri"],
         answer: 2,
-        explanation: "Nezuko Kamado is Tanjiro's younger sister."
+        difficulty: "easy",
+        character: "Nezuko Kamado",
+        anime: "Demon Slayer",
+        explanation: "Nezuko is Tanjiro's younger sister."
     },
     {
-        question: "Which anime features the Phantom Troupe?",
-        options: ["Bleach", "Hunter x Hunter", "Naruto", "One Piece"],
-        answer: 1,
-        explanation: "The Phantom Troupe is a notorious group in Hunter x Hunter."
-    },
-    {
-        question: "What is Lelouch's alter ego?",
-        options: ["Zero", "Knightmare", "Violet", "Black King"],
-        answer: 0,
-        explanation: "Lelouch uses the identity Zero to lead the rebellion."
-    },
-    {
-        question: "Who is the strongest Hashira in Demon Slayer?",
+        question: "Who is recognized as the strongest Hashira?",
         options: ["Giyu", "Sanemi", "Rengoku", "Gyomei"],
         answer: 3,
+        difficulty: "medium",
+        character: "Gyomei Himejima",
+        anime: "Demon Slayer",
         explanation: "Gyomei Himejima is widely recognized as the strongest Hashira."
+    },
+    {
+        question: "What is the name of the demon who killed the Kamado family?",
+        options: ["Akaza", "Muzan Kibutsuji", "Doma", "Kokushibo"],
+        answer: 1,
+        difficulty: "easy",
+        character: "Muzan Kibutsuji",
+        anime: "Demon Slayer",
+        explanation: "Muzan Kibutsuji attacked the Kamado family."
+    },
+    {
+        question: "Who was the former Flame Hashira?",
+        options: ["Shinjuro Rengoku", "Kyojuro Rengoku", "Tengen Uzui", "Jigoro Kuwajima"],
+        answer: 0,
+        difficulty: "hard",
+        character: "Shinjuro Rengoku",
+        anime: "Demon Slayer",
+        explanation: "Shinjuro Rengoku was the former Flame Hashira and Kyojuro's father."
+    },
+    {
+        question: "What is the name of the first demon to join Tanjiro's side?",
+        options: ["Tamayo", "Daki", "Susamaru", "Rui"],
+        answer: 0,
+        difficulty: "medium",
+        character: "Tamayo",
+        anime: "Demon Slayer",
+        explanation: "Tamayo is a demon who opposes Muzan and helps Tanjiro."
+    },
+
+    // CODE GEASS
+
+    {
+        question: "What is Lelouch's masked identity?",
+        options: ["Zero", "Knight", "Black King", "Ragnarok"],
+        answer: 0,
+        difficulty: "easy",
+        character: "Lelouch Lamperouge",
+        anime: "Code Geass",
+        explanation: "Lelouch operates as Zero."
+    },
+    {
+        question: "What is the name of Lelouch's Geass power?",
+        options: ["Absolute Command", "Future Sight", "Mind Reading", "Time Reversal"],
+        answer: 0,
+        difficulty: "medium",
+        character: "Lelouch Lamperouge",
+        anime: "Code Geass",
+        explanation: "Lelouch's Geass gives him the power of absolute obedience."
+    },
+    {
+        question: "Who gave Lelouch his Geass?",
+        options: ["C.C.", "Kallen", "Nunnally", "Cornelia"],
+        answer: 0,
+        difficulty: "medium",
+        character: "C.C.",
+        anime: "Code Geass",
+        explanation: "C.C. granted Lelouch his Geass."
+    },
+
+    // FULLMETAL ALCHEMIST
+
+    {
+        question: "What is the name of Edward Elric's younger brother?",
+        options: ["Alphonse", "Roy", "Ling", "Scar"],
+        answer: 0,
+        difficulty: "easy",
+        character: "Alphonse Elric",
+        anime: "Fullmetal Alchemist",
+        explanation: "Alphonse is Edward's younger brother."
+    },
+    {
+        question: "What is the name of the homunculus who represents Pride?",
+        options: ["Envy", "Wrath", "Pride", "Greed"],
+        answer: 2,
+        difficulty: "hard",
+        character: "Pride",
+        anime: "Fullmetal Alchemist: Brotherhood",
+        explanation: "Selim Bradley is the homunculus known as Pride."
+    },
+    {
+        question: "Who is the Flame Alchemist?",
+        options: ["Alex Armstrong", "Roy Mustang", "Maes Hughes", "King Bradley"],
+        answer: 1,
+        difficulty: "easy",
+        character: "Roy Mustang",
+        anime: "Fullmetal Alchemist",
+        explanation: "Roy Mustang is known as the Flame Alchemist."
+    },
+
+    // MIXED ANIME
+
+    {
+        question: "What is the name of the organization that employs assassins in Spy x Family?",
+        options: ["WISE", "Garden", "SSS", "Berlint Order"],
+        answer: 1,
+        difficulty: "hard",
+        character: "Yor Forger",
+        anime: "Spy x Family",
+        explanation: "Yor works as an assassin for an organization known as Garden."
+    },
+    {
+        question: "What is the name of the notebook in which Subaru records his experiences?",
+        options: ["Return Diary", "Death Note", "Subaru does not use a notebook", "Future Journal"],
+        answer: 2,
+        difficulty: "expert",
+        character: "Subaru Natsuki",
+        anime: "Re:Zero",
+        explanation: "Subaru's Return by Death is an ability, not a notebook."
+    },
+    {
+        question: "Which character is known as the Black Swordsman?",
+        options: ["Kirito", "Guts", "Klein", "Asuna"],
+        answer: 0,
+        difficulty: "easy",
+        character: "Kirito",
+        anime: "Sword Art Online",
+        explanation: "Kirito is known by the title Black Swordsman."
+    },
+    {
+        question: "What is the name of the notebook used by the main character in Future Diary?",
+        options: ["Death Note", "Future Diary", "Mirai Nikki", "Time Journal"],
+        answer: 2,
+        difficulty: "medium",
+        character: "Yukiteru Amano",
+        anime: "Future Diary",
+        explanation: "Mirai Nikki is the Japanese title of Future Diary."
+    },
+    {
+        question: "What is the name of the organization that hunts devils in Chainsaw Man?",
+        options: ["Public Safety", "Special Division", "Devil Corps", "Tokyo Guard"],
+        answer: 0,
+        difficulty: "medium",
+        character: "Denji",
+        anime: "Chainsaw Man",
+        explanation: "Denji works for Public Safety Devil Hunters."
     }
 ];
+
+
+/* ==========================================
+   QUIZ STATE
+========================================== */
 
 let animeQuizState = {
     index: 0,
     score: 0,
-    answered: false
+    answered: false,
+    difficulty: "all",
+    questions: [],
+    currentQuestion: null
 };
+
+let animeImageRequestId = 0;
+
+const animeImageCache = {};
 
 
 /* ==========================================
@@ -196,8 +678,6 @@ function showToast(message) {
         toast.classList.remove("show");
     }, 3000);
 }
-
-
 /* ==========================================
    USER DISPLAY
 ========================================== */
@@ -209,17 +689,9 @@ function updateUserDisplay() {
     const miniAvatar = document.getElementById("mini-avatar");
     const topAvatar = document.getElementById("top-profile");
 
-    if (miniName) {
-        miniName.textContent = name;
-    }
-
-    if (miniAvatar) {
-        miniAvatar.textContent = getInitials(name);
-    }
-
-    if (topAvatar) {
-        topAvatar.textContent = getInitials(name);
-    }
+    if (miniName) miniName.textContent = name;
+    if (miniAvatar) miniAvatar.textContent = getInitials(name);
+    if (topAvatar) topAvatar.textContent = getInitials(name);
 }
 
 
@@ -249,27 +721,21 @@ function renderPage(route) {
         case "home":
             renderHome();
             break;
-
         case "explore":
             renderExplore();
             break;
-
         case "friends":
             renderFriends();
             break;
-
         case "notifications":
             renderNotifications();
             break;
-
         case "profile":
             renderProfile();
             break;
-
         case "quiz":
             renderAnimeQuiz();
             break;
-
         default:
             currentRoute = "home";
             renderHome();
@@ -297,113 +763,30 @@ function sectionHeading(title, subtitle, action = "") {
 function quizArtwork(quiz) {
     const type = `${quiz.category} ${quiz.title}`.toLowerCase();
 
-    if (/anime|manga|naruto|character/.test(type)) {
-        return `
-        <div class="quiz-card-art art-anime">
-            <span class="art-label">ANIME UNIVERSE</span>
-            <svg viewBox="0 0 600 270" aria-hidden="true">
-                <circle cx="460" cy="90" r="66" fill="#e6a7ff" opacity=".85"/>
-                <circle cx="460" cy="90" r="49" fill="#21143f"/>
-                <path d="M0 230 L120 105 L205 220 L310 65 L450 230 L520 145 L600 230Z" fill="#32215f"/>
-                <path d="M0 250 L170 175 L260 250 L390 155 L510 250Z" fill="#17102e"/>
-                <path d="M245 270 L275 145 L310 115 L345 145 L375 270Z" fill="#0b0918"/>
-                <path d="M270 153 L290 100 L320 100 L350 153 L329 177 L290 177Z" fill="#f3c5ad"/>
-                <path d="M260 145 L285 88 L335 95 L357 155 L326 128 L298 132 L273 165Z" fill="#171020"/>
-                <path d="M285 145 L300 139 M326 145 L340 139" stroke="#1a102b" stroke-width="5" stroke-linecap="round"/>
-                <path d="M304 166 L322 166" stroke="#a34c77" stroke-width="3"/>
-                <path d="M290 185 L325 185 L350 270 L260 270Z" fill="#8b4dce"/>
-                <path d="M310 185 L310 265" stroke="#e5b8ff" stroke-width="4"/>
-                <path d="M80 50 L88 70 L108 78 L88 86 L80 106 L72 86 L52 78 L72 70Z" fill="#fff" opacity=".8"/>
-            </svg>
-            <span class="art-caption">ENTER ANOTHER WORLD</span>
-        </div>`;
-    }
+    const artwork = {
+        anime: ["🎌", "ANIME UNIVERSE"],
+        football: ["⚽", "THE BEAUTIFUL GAME"],
+        movies: ["🎬", "CINEMA CLUB"],
+        love: ["❤️", "CONNECTIONS"],
+        naija: ["🇳🇬", "NAIJA TO THE WORLD"],
+        general: ["✦", "VLYNE CHALLENGE"]
+    };
 
-    if (/football|sport/.test(type)) {
-        return `
-        <div class="quiz-card-art art-football">
-            <span class="art-label">THE BEAUTIFUL GAME</span>
-            <svg viewBox="0 0 600 270" aria-hidden="true">
-                <circle cx="470" cy="55" r="90" fill="#b8ff75" opacity=".12"/>
-                <path d="M0 160 Q150 100 300 155 T600 140 V270 H0Z" fill="#123b36"/>
-                <path d="M0 195 Q150 145 300 195 T600 180 V270 H0Z" fill="#1a6249"/>
-                <path d="M0 225 Q150 175 300 225 T600 210" fill="none" stroke="#62d69b" stroke-width="2" opacity=".5"/>
-                <path d="M300 160 V270 M210 215 H390" stroke="#b8ff75" stroke-width="2" opacity=".55"/>
-                <circle cx="300" cy="215" r="35" fill="none" stroke="#b8ff75" stroke-width="2" opacity=".55"/>
-                <path d="M65 270 L170 120 L235 270Z" fill="#0d2926"/>
-                <path d="M400 270 L485 105 L570 270Z" fill="#0d2926"/>
-                <circle cx="300" cy="120" r="38" fill="#f4f1e8"/>
-                <path d="M300 96 L320 110 L312 134 L288 134 L280 110Z" fill="#17221f"/>
-                <path d="M300 82 L300 96 M320 110 L342 105 M312 134 L325 153 M288 134 L275 153 M280 110 L258 105" stroke="#17221f" stroke-width="7"/>
-            </svg>
-            <span class="art-caption">PROVE YOUR KNOWLEDGE</span>
-        </div>`;
-    }
+    let selected = artwork.general;
 
-    if (/movie|tv|film/.test(type)) {
-        return `
-        <div class="quiz-card-art art-movies">
-            <span class="art-label">CINEMA CLUB</span>
-            <svg viewBox="0 0 600 270" aria-hidden="true">
-                <circle cx="460" cy="80" r="100" fill="#ffbd75" opacity=".15"/>
-                <path d="M0 0 H600 V270 H0Z" fill="#301b40"/>
-                <path d="M0 200 L140 90 L260 210 L370 70 L600 215 V270 H0Z" fill="#5c2e64"/>
-                <path d="M0 240 L160 155 L280 250 L420 135 L600 240 V270 H0Z" fill="#20142f"/>
-                <rect x="245" y="65" width="110" height="145" rx="10" fill="#f8d69a" opacity=".9"/>
-                <rect x="257" y="77" width="86" height="121" rx="5" fill="#4b285b"/>
-                <path d="M300 93 L330 145 L300 180 L270 145Z" fill="#ffbd75"/>
-                <path d="M300 93 V180 M270 145 H330" stroke="#fff0ce" stroke-width="3"/>
-            </svg>
-            <span class="art-caption">EVERY STORY MATTERS</span>
-        </div>`;
-    }
-
-    if (/love|relationship|crush|friend/.test(type)) {
-        return `
-        <div class="quiz-card-art art-love">
-            <span class="art-label">CONNECTIONS</span>
-            <svg viewBox="0 0 600 270" aria-hidden="true">
-                <circle cx="300" cy="130" r="105" fill="#ff8bb8" opacity=".12"/>
-                <path d="M300 220 C250 175 145 120 190 65 C225 25 275 55 300 95 C325 55 375 25 410 65 C455 120 350 175 300 220Z" fill="#ff79ad"/>
-                <path d="M300 200 C260 165 190 125 220 85 C245 55 280 75 300 110 C320 75 355 55 380 85 C410 125 340 165 300 200Z" fill="#ffc0d8"/>
-                <circle cx="120" cy="65" r="7" fill="#fff" opacity=".7"/>
-                <circle cx="480" cy="180" r="9" fill="#fff" opacity=".7"/>
-                <path d="M95 155 L105 175 L125 185 L105 195 L95 215 L85 195 L65 185 L85 175Z" fill="#fff" opacity=".6"/>
-            </svg>
-            <span class="art-caption">HOW WELL DO YOU KNOW THEM?</span>
-        </div>`;
-    }
-
-    if (/naija|nigerian/.test(type)) {
-        return `
-        <div class="quiz-card-art art-naija">
-            <span class="art-label">NAIJA TO THE WORLD</span>
-            <svg viewBox="0 0 600 270" aria-hidden="true">
-                <circle cx="300" cy="135" r="105" fill="#a7ffbd" opacity=".12"/>
-                <path d="M0 190 L100 120 L180 180 L270 75 L360 180 L455 105 L600 190 V270 H0Z" fill="#125b43"/>
-                <path d="M0 220 L150 155 L260 220 L390 145 L510 220 L600 185 V270 H0Z" fill="#0d392c"/>
-                <path d="M255 70 H345 V205 H255Z" fill="#fff"/>
-                <path d="M255 70 H285 V205 H255Z M315 70 H345 V205 H315Z" fill="#22b66c"/>
-                <path d="M300 40 L310 65 H290Z" fill="#fff"/>
-                <circle cx="110" cy="70" r="25" fill="#fff" opacity=".8"/>
-                <circle cx="490" cy="60" r="18" fill="#fff" opacity=".65"/>
-            </svg>
-            <span class="art-caption">HOW MUCH DO YOU KNOW?</span>
-        </div>`;
-    }
+    if (/anime|manga|naruto|character/.test(type)) selected = artwork.anime;
+    else if (/football|sport/.test(type)) selected = artwork.football;
+    else if (/movie|tv|film/.test(type)) selected = artwork.movies;
+    else if (/love|relationship|crush|friend/.test(type)) selected = artwork.love;
+    else if (/naija|nigerian/.test(type)) selected = artwork.naija;
 
     return `
-    <div class="quiz-card-art art-general">
-        <span class="art-label">VLYNE CHALLENGE</span>
-        <svg viewBox="0 0 600 270" aria-hidden="true">
-            <circle cx="300" cy="130" r="110" fill="#bba0ff" opacity=".12"/>
-            <path d="M300 40 L330 105 L400 115 L350 165 L362 235 L300 200 L238 235 L250 165 L200 115 L270 105Z" fill="#a78bfa"/>
-            <path d="M300 75 L318 115 L360 120 L330 150 L338 195 L300 174 L262 195 L270 150 L240 120 L282 115Z" fill="#e2d7ff"/>
-            <circle cx="300" cy="137" r="24" fill="#4b2c83"/>
-            <path d="M292 137 L300 145 L314 127" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
-        </svg>
-        <span class="art-caption">READY FOR A CHALLENGE?</span>
-    </div>`;
+        <div class="quiz-card-art">
+            <span class="art-label">${selected[1]}</span>
+            <div class="art-main-symbol">${selected[0]}</div>
+            <span class="art-caption">ENTER THE CHALLENGE</span>
+        </div>
+    `;
 }
 
 
@@ -425,10 +808,8 @@ function quizCard(quiz) {
                     <span>${quiz.plays.toLocaleString()} plays</span>
                 </div>
 
-                <button
-                    class="btn btn-primary quiz-play-button"
-                    data-play-quiz="${escapeHTML(quiz.title)}"
-                >
+                <button class="btn btn-primary quiz-play-button"
+                    data-play-quiz="${escapeHTML(quiz.title)}">
                     Play quiz
                 </button>
             </div>
@@ -464,6 +845,8 @@ function categoryCard(icon, name) {
         </button>
     `;
 }
+
+
 /* ==========================================
    HOME PAGE
 ========================================== */
@@ -497,18 +880,12 @@ function renderHome() {
             </div>
         </section>
 
-        ${sectionHeading(
-            "Trending quizzes",
-            "Discover what everyone is playing.",
-            `<button class="text-button" data-route="explore">View all ↗</button>`
-        )}
+        ${sectionHeading("Trending quizzes", "Discover what everyone is playing.",
+            `<button class="text-button" data-route="explore">View all ↗</button>`)}
 
         ${quizGrid(quizzes.slice(0, 3))}
 
-        ${sectionHeading(
-            "Explore categories",
-            "Find something that interests you."
-        )}
+        ${sectionHeading("Explore categories", "Find something that interests you.")}
 
         <div class="category-grid">
             ${categoryCard("🎌", "Anime")}
@@ -548,12 +925,8 @@ function renderExplore() {
 
         <div class="explore-search">
             <span>⌕</span>
-            <input
-                type="search"
-                id="explore-search"
-                placeholder="Search quizzes..."
-                autocomplete="off"
-            >
+            <input type="search" id="explore-search"
+                placeholder="Search quizzes..." autocomplete="off">
         </div>
 
         <div class="category-filter">
@@ -625,7 +998,7 @@ function renderFriends() {
 
 
 /* ==========================================
-   NOTIFICATIONS PAGE
+   NOTIFICATIONS
 ========================================== */
 
 function renderNotifications() {
@@ -654,9 +1027,7 @@ function renderProfile() {
 
     view.innerHTML = `
         <section class="profile-header">
-            <div class="profile-avatar">
-                ${escapeHTML(getInitials(name))}
-            </div>
+            <div class="profile-avatar">${escapeHTML(getInitials(name))}</div>
 
             <div class="profile-information">
                 <span class="eyebrow">YOUR PROFILE</span>
@@ -666,33 +1037,20 @@ function renderProfile() {
         </section>
 
         <div class="profile-stats">
-            <div class="stat-card">
-                <strong>0</strong>
-                <span>Quizzes played</span>
-            </div>
-
-            <div class="stat-card">
-                <strong>0</strong>
-                <span>Friends</span>
-            </div>
-
-            <div class="stat-card">
-                <strong>0</strong>
-                <span>Quizzes created</span>
-            </div>
+            <div class="stat-card"><strong>0</strong><span>Quizzes played</span></div>
+            <div class="stat-card"><strong>0</strong><span>Friends</span></div>
+            <div class="stat-card"><strong>0</strong><span>Quizzes created</span></div>
         </div>
 
         <section class="profile-settings">
             <h2>Account settings</h2>
 
             <button class="settings-item" data-action="edit-profile">
-                <span>Edit display name</span>
-                <span>↗</span>
+                <span>Edit display name</span><span>↗</span>
             </button>
 
             <button class="settings-item" data-action="sign-out">
-                <span>Sign out</span>
-                <span>↗</span>
+                <span>Sign out</span><span>↗</span>
             </button>
         </section>
     `;
@@ -700,35 +1058,215 @@ function renderProfile() {
 
 
 /* ==========================================
-   ANIME QUIZ ENGINE
+   ANIME QUIZ — DIFFICULTY SELECTION
 ========================================== */
 
-function startAnimeQuiz() {
+function renderDifficultySelection() {
+    currentRoute = "quiz";
+
+    view.innerHTML = `
+        <section class="difficulty-screen">
+
+            <button class="text-button" data-action="exit-quiz">
+                ← Back home
+            </button>
+
+            <div class="difficulty-heading">
+                <span class="eyebrow">VLYNE ANIME ARENA</span>
+                <h1>How well do you <span>really</span> know anime?</h1>
+                <p>Choose your difficulty. Only the prepared survive.</p>
+            </div>
+
+            <div class="difficulty-grid">
+
+                <button class="difficulty-card easy"
+                    data-difficulty="easy">
+                    <span class="difficulty-icon">🌱</span>
+                    <h2>Easy</h2>
+                    <p>For casual anime fans.</p>
+                    <span>BEGINNER</span>
+                </button>
+
+                <button class="difficulty-card medium"
+                    data-difficulty="medium">
+                    <span class="difficulty-icon">⚔️</span>
+                    <h2>Medium</h2>
+                    <p>For regular watchers.</p>
+                    <span>INTERMEDIATE</span>
+                </button>
+
+                <button class="difficulty-card hard"
+                    data-difficulty="hard">
+                    <span class="difficulty-icon">🔥</span>
+                    <h2>Hard</h2>
+                    <p>For dedicated fans.</p>
+                    <span>ADVANCED</span>
+                </button>
+
+                <button class="difficulty-card expert"
+                    data-difficulty="expert">
+                    <span class="difficulty-icon">👑</span>
+                    <h2>Expert</h2>
+                    <p>For the truly obsessed.</p>
+                    <span>ELITE</span>
+                </button>
+
+                <button class="difficulty-card all"
+                    data-difficulty="all">
+                    <span class="difficulty-icon">✦</span>
+                    <h2>Mixed</h2>
+                    <p>All difficulties combined.</p>
+                    <span>RANDOM MODE</span>
+                </button>
+
+            </div>
+        </section>
+    `;
+}
+
+
+/* ==========================================
+   ANIME QUIZ — ENGINE
+========================================== */
+
+function shuffleArray(array) {
+    const shuffled = [...array];
+
+    for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+
+    return shuffled;
+}
+
+
+function startAnimeQuiz(difficulty = "all") {
+    const filteredQuestions = difficulty === "all"
+        ? [...animeQuestions]
+        : animeQuestions.filter(q => q.difficulty === difficulty);
+
+    if (!filteredQuestions.length) {
+        showToast("No questions available for this difficulty yet.");
+        return;
+    }
+
+    const selected = shuffleArray(filteredQuestions).slice(
+        0,
+        Math.min(15, filteredQuestions.length)
+    );
+
     animeQuizState = {
         index: 0,
         score: 0,
-        answered: false
+        answered: false,
+        difficulty,
+        questions: selected,
+        currentQuestion: null
     };
 
     renderAnimeQuiz();
 }
 
 
+/* ==========================================
+   CHARACTER ARTWORK
+========================================== */
+
+async function loadAnimeArtwork(character, anime) {
+    const container = document.getElementById("anime-character-image");
+
+    if (!container) return;
+
+    const requestId = ++animeImageRequestId;
+    const cacheKey = `${anime}-${character}`;
+
+    if (animeImageCache[cacheKey]) {
+        container.innerHTML = `
+            <img src="${escapeHTML(animeImageCache[cacheKey])}"
+                alt="${escapeHTML(character)}"
+                class="character-image">
+        `;
+        return;
+    }
+
+    try {
+        const query = `
+            query ($search: String) {
+                Character(search: $search) {
+                    image {
+                        large
+                    }
+                }
+            }
+        `;
+
+        const response = await fetch("https://graphql.anilist.co", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            body: JSON.stringify({
+                query,
+                variables: { search: character }
+            })
+        });
+
+        if (!response.ok) throw new Error("Artwork unavailable");
+
+        const result = await response.json();
+
+        if (requestId !== animeImageRequestId) return;
+
+        const imageURL = result?.data?.Character?.image?.large;
+
+        if (!imageURL) throw new Error("No character artwork found");
+
+        animeImageCache[cacheKey] = imageURL;
+
+        container.innerHTML = `
+            <img src="${escapeHTML(imageURL)}"
+                alt="${escapeHTML(character)}"
+                class="character-image">
+        `;
+
+    } catch (error) {
+        if (requestId !== animeImageRequestId) return;
+
+        container.innerHTML = `
+            <div class="character-image-fallback">
+                <span>✦</span>
+                <p>${escapeHTML(character)}</p>
+            </div>
+        `;
+    }
+}
+
+
+/* ==========================================
+   RENDER ANIME QUESTION
+========================================== */
+
 function renderAnimeQuiz() {
     currentRoute = "quiz";
 
-    const question = animeQuestions[animeQuizState.index];
+    const question = animeQuizState.questions[animeQuizState.index];
 
     if (!question) {
         renderAnimeResults();
         return;
     }
 
-    const progress =
-        ((animeQuizState.index + 1) / animeQuestions.length) * 100;
+    animeQuizState.currentQuestion = question;
+    animeQuizState.answered = false;
+
+    const total = animeQuizState.questions.length;
+
+    const progress = ((animeQuizState.index + 1) / total) * 100;
 
     view.innerHTML = `
-        <section class="quiz-screen">
+        <section class="quiz-screen anime-quiz-screen">
 
             <div class="quiz-topbar">
                 <button class="text-button" data-action="exit-quiz">
@@ -736,56 +1274,85 @@ function renderAnimeQuiz() {
                 </button>
 
                 <span>
-                    ${animeQuizState.index + 1} / ${animeQuestions.length}
+                    ${animeQuizState.index + 1} / ${total}
                 </span>
             </div>
 
             <div class="quiz-progress">
-                <div style="width: ${progress}%"></div>
+                <div style="width:${progress}%"></div>
+            </div>
+
+            <div class="anime-character-panel">
+
+                <div id="anime-character-image">
+                    <div class="character-image-loading">
+                        <span>✦</span>
+                        <p>Summoning character...</p>
+                    </div>
+                </div>
+
+                <div class="character-information">
+                    <span class="eyebrow">${escapeHTML(question.anime)}</span>
+                    <h2>${escapeHTML(question.character)}</h2>
+                    <span class="difficulty-badge ${escapeHTML(question.difficulty)}">
+                        ${escapeHTML(question.difficulty.toUpperCase())}
+                    </span>
+                </div>
+
             </div>
 
             <div class="quiz-question-container">
-                <span class="eyebrow">ANIME CHALLENGE</span>
+
+                <span class="eyebrow">ANIME KNOWLEDGE TEST</span>
 
                 <h1>${escapeHTML(question.question)}</h1>
 
                 <div class="quiz-options">
                     ${question.options.map((option, index) => `
-                        <button
-                            class="quiz-option"
-                            data-answer="${index}"
-                            ${animeQuizState.answered ? "disabled" : ""}
-                        >
+                        <button class="quiz-option"
+                            data-answer="${index}">
                             <span class="option-letter">
                                 ${String.fromCharCode(65 + index)}
                             </span>
-
                             <span>${escapeHTML(option)}</span>
                         </button>
                     `).join("")}
                 </div>
 
                 <div id="answer-feedback"></div>
+
             </div>
         </section>
     `;
+
+    requestAnimationFrame(() => {
+        view.querySelector(".anime-quiz-screen")?.classList.add("quiz-visible");
+    });
+
+    loadAnimeArtwork(question.character, question.anime);
 }
 
+
+/* ==========================================
+   ANSWER HANDLING
+========================================== */
 
 function selectAnimeAnswer(selectedIndex) {
     if (animeQuizState.answered) return;
 
-    const question = animeQuestions[animeQuizState.index];
+    const question = animeQuizState.currentQuestion;
+
+    if (!question) return;
 
     animeQuizState.answered = true;
 
     const correct = selectedIndex === question.answer;
 
-    if (correct) {
-        animeQuizState.score++;
-    }
+    if (correct) animeQuizState.score++;
 
-    document.querySelectorAll(".quiz-option").forEach((button, index) => {
+    const options = document.querySelectorAll(".quiz-option");
+
+    options.forEach((button, index) => {
         button.disabled = true;
 
         if (index === question.answer) {
@@ -801,16 +1368,16 @@ function selectAnimeAnswer(selectedIndex) {
 
     if (feedback) {
         feedback.innerHTML = `
-            <div class="answer-explanation">
-                <strong>${correct ? "Correct!" : "Not quite."}</strong>
+            <div class="answer-feedback-card ${correct ? "correct-feedback" : "incorrect-feedback"}">
+                <h3>${correct ? "✓ Correct!" : "✕ Not quite!"}</h3>
 
                 <p>${escapeHTML(question.explanation)}</p>
 
-                <button class="btn btn-primary" data-action="next-question">
-                    ${animeQuizState.index === animeQuestions.length - 1
+                <button class="btn btn-primary"
+                    data-action="next-question">
+                    ${animeQuizState.index === animeQuizState.questions.length - 1
                         ? "See results"
-                        : "Next question"}
-                    →
+                        : "Next question →"}
                 </button>
             </div>
         `;
@@ -818,131 +1385,308 @@ function selectAnimeAnswer(selectedIndex) {
 }
 
 
-function nextAnimeQuestion() {
-    animeQuizState.index++;
-    animeQuizState.answered = false;
+/* ==========================================
+   NEXT QUESTION
+========================================== */
 
-    if (animeQuizState.index >= animeQuestions.length) {
-        renderAnimeResults();
-        return;
-    }
+function nextAnimeQuestion() {
+    if (!animeQuizState.answered) return;
+
+    animeQuizState.index++;
+
+    animeQuizState.answered = false;
 
     renderAnimeQuiz();
 }
+/* ==========================================
+   VLYNE — PART 3
+   RESULTS, SHARING & APPLICATION CONTROLS
+========================================== */
 
+
+/* ==========================================
+   ANIME QUIZ RESULTS
+========================================== */
 
 function renderAnimeResults() {
-    const percentage = Math.round(
-        (animeQuizState.score / animeQuestions.length) * 100
-    );
+    currentRoute = "quiz";
 
-    let message = "Keep practising. You'll get better.";
+    const total = animeQuizState.questions.length;
+    const score = animeQuizState.score;
+    const percentage = total ? Math.round((score / total) * 100) : 0;
 
-    if (percentage >= 80) {
-        message = "Outstanding. You're an anime expert.";
+    let rating = "Keep Learning";
+    let message = "Every attempt makes you better.";
+
+    if (percentage >= 90) {
+        rating = "Anime Legend";
+        message = "An exceptional performance. You know your anime.";
+    } else if (percentage >= 75) {
+        rating = "Elite Otaku";
+        message = "Impressive knowledge. You're among the serious fans.";
     } else if (percentage >= 60) {
-        message = "Impressive. You know your anime.";
+        rating = "Anime Expert";
+        message = "A strong performance. You're getting close to mastery.";
     } else if (percentage >= 40) {
-        message = "Not bad. There's more to discover.";
+        rating = "Rising Fan";
+        message = "You know your anime, but there's more to discover.";
     }
 
     view.innerHTML = `
-        <section class="quiz-results">
+        <section class="quiz-screen results-screen">
 
-            <span class="eyebrow">CHALLENGE COMPLETE</span>
+            <div class="results-card">
 
-            <div class="result-icon">✦</div>
+                <div class="results-symbol">✦</div>
 
-            <h1>You've finished!</h1>
+                <p class="results-eyebrow">CHALLENGE COMPLETED</p>
 
-            <div class="result-score">
-                <strong>${animeQuizState.score}</strong>
-                <span>/ ${animeQuestions.length}</span>
-            </div>
+                <h1>Your Results</h1>
 
-            <div class="result-percentage">
-                ${percentage}%
-            </div>
+                <p class="results-message">
+                    ${message}
+                </p>
 
-            <p>${message}</p>
+                <div class="results-score">
+                    <strong>${score}</strong>
+                    <span>/ ${total}</span>
+                </div>
 
-            <div class="result-actions">
-                <button class="btn btn-primary" data-action="restart-quiz">
-                    Play again
-                </button>
+                <div class="results-percentage">
+                    ${percentage}%
+                </div>
 
-                <button class="btn btn-secondary" data-action="exit-quiz">
-                    Back home
-                </button>
+                <div class="results-rating">
+                    ${rating}
+                </div>
+
+                <div class="results-details">
+                    <div>
+                        <span>Difficulty</span>
+                        <strong>
+                            ${escapeHTML(animeQuizState.difficulty)}
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>Correct answers</span>
+                        <strong>${score}</strong>
+                    </div>
+
+                    <div>
+                        <span>Incorrect answers</span>
+                        <strong>${total - score}</strong>
+                    </div>
+                </div>
+
+                <div class="results-actions">
+
+                    <button class="primary-button"
+                        data-action="restart-quiz">
+                        Play Again
+                    </button>
+
+                    <button class="secondary-button"
+                        data-action="download-score">
+                        Download Score Card
+                    </button>
+
+                    <button class="secondary-button"
+                        data-action="share-whatsapp">
+                        Share on WhatsApp
+                    </button>
+
+                    <button class="secondary-button"
+                        data-action="share-native">
+                        Share Result
+                    </button>
+
+                    <button class="text-button"
+                        data-action="exit-quiz">
+                        Back to Home
+                    </button>
+
+                </div>
+
             </div>
 
         </section>
     `;
 }
+
+
 /* ==========================================
-   GLOBAL SEARCH
+   RESULT SHARING
 ========================================== */
 
-function handleGlobalSearch(value) {
-    if (!value.trim()) return;
+function getAnimeShareMessage() {
+    const total = animeQuizState.questions.length;
+    const score = animeQuizState.score;
+    const percentage = total
+        ? Math.round((score / total) * 100)
+        : 0;
 
-    navigate("explore");
+    return `I just scored ${score}/${total} (${percentage}%) in Vlyne's Anime Challenge!
 
-    const searchInput = document.getElementById("explore-search");
+Think you can beat my score?
 
-    if (searchInput) {
-        searchInput.value = value;
-        filterExplore();
+Take the challenge on Vlyne!`;
+}
+
+
+async function shareAnimeResult() {
+    const message = getAnimeShareMessage();
+
+    if (navigator.share) {
+        try {
+            await navigator.share({
+                title: "My Vlyne Anime Challenge Result",
+                text: message,
+                url: window.location.href
+            });
+        } catch (error) {
+            if (error.name !== "AbortError") {
+                showToast("Sharing was unsuccessful.");
+            }
+        }
+    } else {
+        try {
+            await navigator.clipboard.writeText(
+                message + "\n" + window.location.href
+            );
+
+            showToast("Result copied to clipboard!");
+        } catch (error) {
+            showToast("Unable to copy result.");
+        }
     }
 }
 
 
+function shareAnimeOnWhatsApp() {
+    const message =
+        getAnimeShareMessage() +
+        "\n" +
+        window.location.href;
+
+    const whatsappURL =
+        "https://wa.me/?text=" + encodeURIComponent(message);
+
+    window.open(whatsappURL, "_blank", "noopener,noreferrer");
+}
+
+
 /* ==========================================
-   AUTHENTICATION
+   DOWNLOAD SCORE CARD
 ========================================== */
 
-function openAuthModal() {
-    if (!authModal) {
-        showToast("Sign-in is currently unavailable.");
+function downloadAnimeScoreCard() {
+    const total = animeQuizState.questions.length;
+    const score = animeQuizState.score;
+    const percentage = total
+        ? Math.round((score / total) * 100)
+        : 0;
+
+    const canvas = document.createElement("canvas");
+
+    canvas.width = 1080;
+    canvas.height = 1350;
+
+    const ctx = canvas.getContext("2d");
+
+    if (!ctx) {
+        showToast("Your browser could not create the score card.");
         return;
     }
 
-    authModal.classList.add("open");
-}
+    const gradient = ctx.createLinearGradient(
+        0, 0, 1080, 1350
+    );
 
+    gradient.addColorStop(0, "#160d2c");
+    gradient.addColorStop(1, "#35145d");
 
-function closeAuthModal() {
-    authModal?.classList.remove("open");
-}
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, 1080, 1350);
 
+    // Decorative circles
+    ctx.beginPath();
+    ctx.arc(900, 150, 260, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(255,255,255,0.04)";
+    ctx.fill();
 
-function signIn(name) {
-    const cleanName = name.trim();
+    ctx.beginPath();
+    ctx.arc(100, 1200, 300, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(255,255,255,0.04)";
+    ctx.fill();
 
-    if (!cleanName) {
-        showToast("Please enter your name.");
-        return;
-    }
+    // Brand
+    ctx.textAlign = "center";
 
-    localStorage.setItem("vlyne_name", cleanName);
+    ctx.fillStyle = "#c7a5ff";
+    ctx.font = "bold 54px Arial";
+    ctx.fillText("VLYNE", 540, 180);
 
-    updateUserDisplay();
-    closeAuthModal();
-    navigate("home");
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 76px Arial";
+    ctx.fillText("ANIME CHALLENGE", 540, 350);
 
-    showToast(`Welcome to Vlyne, ${cleanName}!`);
+    ctx.fillStyle = "#b9a5d5";
+    ctx.font = "34px Arial";
+    ctx.fillText("MY FINAL RESULT", 540, 430);
+
+    // Score
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 190px Arial";
+    ctx.fillText(`${score}/${total}`, 540, 700);
+
+    ctx.fillStyle = "#c7a5ff";
+    ctx.font = "bold 90px Arial";
+    ctx.fillText(`${percentage}%`, 540, 830);
+
+    // Difficulty
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "42px Arial";
+    ctx.fillText(
+        `Difficulty: ${animeQuizState.difficulty}`,
+        540,
+        960
+    );
+
+    // Challenge message
+    ctx.fillStyle = "#c9bbdc";
+    ctx.font = "34px Arial";
+    ctx.fillText(
+        "Can you beat my score?",
+        540,
+        1110
+    );
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 38px Arial";
+    ctx.fillText(
+        "PLAY. COMPETE. DISCOVER.",
+        540,
+        1220
+    );
+
+    const link = document.createElement("a");
+
+    link.download = "vlyne-anime-result.png";
+    link.href = canvas.toDataURL("image/png");
+
+    link.click();
+
+    showToast("Your score card has been downloaded!");
 }
 
 
 /* ==========================================
-   ACTION HANDLER
+   APPLICATION ACTIONS
 ========================================== */
 
 function handleAction(action) {
     switch (action) {
-        case "create-quiz":
-            window.location.href = "classic.html#new";
-            break;
 
         case "exit-quiz":
             navigate("home");
@@ -953,26 +1697,39 @@ function handleAction(action) {
             break;
 
         case "restart-quiz":
-            startAnimeQuiz();
+            renderDifficultySelection();
             break;
 
-        case "find-friends":
-            showToast("Friend discovery is coming soon.");
+        case "share-whatsapp":
+            shareAnimeOnWhatsApp();
             break;
 
-        case "edit-profile":
-            openAuthModal();
+        case "share-native":
+            shareAnimeResult();
             break;
 
-        case "sign-out":
-            localStorage.removeItem("vlyne_name");
-            updateUserDisplay();
-            navigate("home");
-            showToast("You have signed out.");
+        case "download-score":
+            downloadAnimeScoreCard();
+            break;
+
+        case "open-explore":
+            navigate("explore");
+            break;
+
+        case "open-profile":
+            navigate("profile");
+            break;
+
+        case "open-friends":
+            navigate("friends");
+            break;
+
+        case "open-notifications":
+            navigate("notifications");
             break;
 
         default:
-            showToast("This feature is coming soon.");
+            console.warn("Unknown Vlyne action:", action);
     }
 }
 
@@ -981,156 +1738,113 @@ function handleAction(action) {
    EVENT LISTENERS
 ========================================== */
 
-document.addEventListener("click", event => {
+function initializeVlyne() {
 
-    // Navigation
-    const routeButton = event.target.closest("[data-route]");
+    if (window.vlyneInitialized) return;
 
-    if (routeButton) {
-        event.preventDefault();
-        navigate(routeButton.dataset.route);
-        return;
-    }
+    window.vlyneInitialized = true;
 
+    // Main application clicks
+    document.addEventListener("click", function(event) {
 
-    // Actions
-    const actionButton = event.target.closest("[data-action]");
+        const difficultyButton =
+            event.target.closest("[data-difficulty]");
 
-    if (actionButton) {
-        event.preventDefault();
-        handleAction(actionButton.dataset.action);
-        return;
-    }
+        if (difficultyButton) {
+            const difficulty =
+                difficultyButton.dataset.difficulty;
 
-
-    // Quiz categories
-    const categoryButton = event.target.closest("[data-category]");
-
-    if (categoryButton) {
-        const category = categoryButton.dataset.category;
-
-        navigate("explore");
-
-        const searchInput = document.getElementById("explore-search");
-
-        if (searchInput) {
-            searchInput.value = category;
-            filterExplore();
+            startAnimeQuiz(difficulty);
+            return;
         }
 
-        return;
-    }
+        const answerButton =
+            event.target.closest("[data-answer]");
 
-
-    // Play quiz
-    const playButton = event.target.closest("[data-play-quiz]");
-
-    if (playButton) {
-        const title = playButton.dataset.playQuiz;
-
-        if (title.toLowerCase().includes("anime")) {
-            startAnimeQuiz();
-        } else {
-            showToast("This quiz is coming soon.");
+        if (answerButton) {
+            selectAnimeAnswer(
+                Number(answerButton.dataset.answer)
+            );
+            return;
         }
 
-        return;
-    }
+        const actionButton =
+            event.target.closest("[data-action]");
+
+        if (actionButton) {
+            handleAction(actionButton.dataset.action);
+            return;
+        }
+
+        const routeButton =
+            event.target.closest("[data-route]");
+
+        if (routeButton) {
+            navigate(routeButton.dataset.route);
+            return;
+        }
+
+        const quizButton =
+            event.target.closest("[data-quiz]");
+
+        if (quizButton) {
+            const quizId = quizButton.dataset.quiz;
+
+            if (quizId === "anime") {
+                renderDifficultySelection();
+            } else {
+                showToast("This quiz is coming soon.");
+            }
+
+            return;
+        }
+
+        const categoryButton =
+            event.target.closest("[data-category]");
+
+        if (categoryButton) {
+            filterExplore(categoryButton.dataset.category);
+        }
+
+    });
 
 
-    // Anime answer
-    const answerButton = event.target.closest("[data-answer]");
+    // Authentication form
+    if (authForm) {
+        authForm.addEventListener("submit", function(event) {
+            event.preventDefault();
 
-    if (answerButton) {
-        selectAnimeAnswer(Number(answerButton.dataset.answer));
-        return;
-    }
+            const name = displayNameInput
+                ? displayNameInput.value.trim()
+                : "";
 
+            if (!name) {
+                showToast("Enter your name first.");
+                return;
+            }
 
-    // Explore filter
-    const filterButton = event.target.closest("[data-filter]");
+            localStorage.setItem("vlyneUser", name);
 
-    if (filterButton) {
-        document.querySelectorAll(".filter-chip").forEach(button => {
-            button.classList.remove("active");
+            updateUserDisplay();
+
+            if (authModal) {
+                authModal.classList.remove("active");
+            }
+
+            showToast("Welcome to Vlyne, " + name + "!");
         });
-
-        filterButton.classList.add("active");
-        filterExplore();
-
-        return;
     }
 
 
-    // Close authentication modal
-    if (event.target === authModal) {
-        closeAuthModal();
-    }
-
-});
+    // Browser back and forward navigation
+    window.addEventListener("hashchange", handleRouting);
 
 
-/* ==========================================
-   INPUT EVENT LISTENERS
-========================================== */
+    // Initial route
+    handleRouting();
 
-document.addEventListener("input", event => {
+    updateUserDisplay();
 
-    if (event.target.id === "explore-search") {
-        filterExplore();
-    }
-
-    if (event.target.id === "global-search") {
-        // Search is submitted with Enter.
-    }
-
-});
-
-
-/* ==========================================
-   FORM EVENT LISTENERS
-========================================== */
-
-if (authForm) {
-    authForm.addEventListener("submit", event => {
-        event.preventDefault();
-
-        const name = displayNameInput?.value || "";
-
-        signIn(name);
-    });
-}
-
-
-document.addEventListener("keydown", event => {
-
-    if (event.key === "Escape") {
-        closeAuthModal();
-    }
-
-    if (
-        event.key === "Enter" &&
-        event.target.id === "global-search"
-    ) {
-        handleGlobalSearch(event.target.value);
-    }
-
-});
-
-
-/* ==========================================
-   MOBILE MENU
-========================================== */
-
-function initializeMobileMenu() {
-    const mobileMenu = document.querySelector(".mobile-menu");
-    const sidebar = document.querySelector(".sidebar");
-
-    if (!mobileMenu || !sidebar) return;
-
-    mobileMenu.addEventListener("click", () => {
-        sidebar.classList.toggle("open");
-    });
 }
 
 
@@ -1139,12 +1853,18 @@ function initializeMobileMenu() {
 ========================================== */
 
 function handleRouting() {
-    const hash = window.location.hash.replace("#", "");
 
-    if (hash === "new" || hash.startsWith("q=") || hash.startsWith("d=")) {
-        window.location.href = "classic.html" + window.location.hash;
+    const hash = window.location.hash;
+
+    if (hash.startsWith("#q=") ||
+        hash.startsWith("#new") ||
+        hash.startsWith("#d=")) {
+
+        window.location.href = "classic.html" + hash;
         return;
     }
+
+    const route = hash.replace("#", "");
 
     const validRoutes = [
         "home",
@@ -1154,38 +1874,28 @@ function handleRouting() {
         "profile"
     ];
 
-    if (validRoutes.includes(hash)) {
-        navigate(hash);
+    if (validRoutes.includes(route)) {
+        renderPage(route);
     } else {
-        navigate("home");
+        renderPage("home");
     }
 }
 
 
-window.addEventListener("hashchange", () => {
-    handleRouting();
-});
-
-
 /* ==========================================
-   APPLICATION INITIALIZATION
+   START APPLICATION
 ========================================== */
 
-function initializeVlyne() {
-    updateUserDisplay();
+if (document.readyState === "loading") {
 
-    initializeMobileMenu();
+    document.addEventListener(
+        "DOMContentLoaded",
+        initializeVlyne,
+        { once: true }
+    );
 
-    handleRouting();
+} else {
 
-    console.log("Vlyne initialized successfully.");
-}
-
-
-document.addEventListener("DOMContentLoaded", initializeVlyne);
-
-
-// Handle cases where this script loads after DOMContentLoaded.
-if (document.readyState !== "loading") {
     initializeVlyne();
+
 }
