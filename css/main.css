@@ -2619,3 +2619,18 @@ button:disabled.btn { opacity: .55; cursor: default; }
 .content .quiz-card-art .card-photo img.anime-character-image { display: block; width: 100% !important; height: 100% !important; max-width: none !important; max-height: none !important; object-fit: cover !important; object-position: center 25%; }
 .content .quiz-card-art .art-label, .content .quiz-card-art .art-caption { display: none; }
 .quiz-desc { margin: 6px 0 12px; opacity: .75; font-size: 14px; }
+
+/* Mockup theme: violet on near-black */
+body, .main-area, .topbar { background-color: #0b0418; }
+.sidebar { background: #100622; }
+.content .btn-primary { background: #7a00ff; border-radius: 99px; box-shadow: 0 8px 24px rgba(122,0,255,.45); }
+.content .btn-secondary { border: 1px solid #8b3dff; border-radius: 99px; background: transparent; }
+.content .welcome-section { flex-wrap: wrap; min-height: 460px; border: 1px solid #4a1d96; animation: none; background: linear-gradient(90deg,#0b0418 20%,rgba(11,4,24,.35)), radial-gradient(circle at 75% 35%,#7a1cff,#1a0840 55%,#0b0418); }
+.hero-badge { display: inline-block; padding: 7px 14px; border: 1px solid #8b3dff; border-radius: 99px; font-size: 13px; }
+.content .welcome-section h1 { font-size: clamp(42px,6vw,76px); line-height: 1.02; margin: 18px 0; }
+.hero-name { display: block; color: #8b2cff; }
+.hero-script { position: absolute; top: 24px; right: 30px; margin: 0; font: italic 24px "Segoe Script", cursive; rotate: -6deg; }
+.content .quiz-grid { grid-template-columns: repeat(auto-fit,minmax(185px,1fr)); gap: 14px; }
+.content .quiz-card { border: 1px solid #3d1a78; background: #140829; }
+.content .quiz-card-art { height: 170px; }
+@media (max-width: 720px) { .hero-script { position: static; width: 100%; } }

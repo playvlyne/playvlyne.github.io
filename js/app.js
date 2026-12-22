@@ -530,10 +530,10 @@ function renderHome() {
         <section class="welcome-section">
 
             <div>
-                <span class="eyebrow">YOUR WORLD. YOUR QUIZZES.</span>
+                <span class="hero-badge">The Ultimate Quiz Platform ★</span>
 
                 <h1>
-                    Welcome to Vlyne<span class="accent">.</span>
+                    Welcome to <span class="hero-name">Vlyne.</span>
                 </h1>
 
                 <p>
@@ -556,6 +556,8 @@ function renderHome() {
                 </div>
             </div>
 
+            <p class="hero-script">Test. Challenge. Discover.</p>
+
             <div class="hero-stack">
                 <figure><div data-wiki="Lionel Messi">⚽</div><figcaption><a href="https://en.wikipedia.org/wiki/Lionel_Messi" target="_blank" rel="noopener">Messi</a></figcaption></figure>
                 <figure><div data-art="Satoru Gojo|Jujutsu Kaisen">✦</div><figcaption>Gojo</figcaption></figure>
@@ -565,45 +567,16 @@ function renderHome() {
         </section>
 
 
-        <section class="stats-grid">
-
-            <div class="stat-card">
-                <span class="stat-icon">📝</span>
-                <span class="stat-number">0</span>
-                <span class="stat-label">Quizzes created</span>
-            </div>
-
-            <div class="stat-card">
-                <span class="stat-icon">🎮</span>
-                <span class="stat-number">0</span>
-                <span class="stat-label">Quizzes played</span>
-            </div>
-
-            <div class="stat-card">
-                <span class="stat-icon">👥</span>
-                <span class="stat-number">0</span>
-                <span class="stat-label">Friends</span>
-            </div>
-
-            <div class="stat-card">
-                <span class="stat-icon">🏆</span>
-                <span class="stat-number">0</span>
-                <span class="stat-label">Achievements</span>
-            </div>
-
-        </section>
-
-
         <section class="content-section">
 
             ${sectionHeading(
-                "Trending quizzes",
+                "🔥 Trending quizzes",
                 "See what people are playing right now.",
                 `<button class="text-button"
                     data-navigate="explore">Explore all →</button>`
             )}
 
-            ${quizGrid([quizzes[2], quizzes[3], quizzes[5]])}
+            ${quizGrid([quizzes[2], quizzes[3], quizzes[4], quizzes[5], quizzes[1]])}
 
         </section>
 
