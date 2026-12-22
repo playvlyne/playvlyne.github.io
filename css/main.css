@@ -2724,3 +2724,16 @@ canvas.cf { position: fixed; inset: 0; z-index: 999; pointer-events: none; }
   .sidebar.open { box-shadow: 0 0 0 100vmax rgba(0,0,0,.55); }
 }
 .nav-item > span:nth-child(2) { width: auto; white-space: nowrap; }
+/* PROFILE EDITING */
+.profile-box { max-height: 90vh; overflow-y: auto; }
+.profile-box label { display: grid; gap: 6px; text-align: left; }
+.profile-box textarea { width: 100%; padding: 12px; resize: vertical; font: inherit; color: inherit; background: #1f0f3d; border: 1px solid #3d1a78; border-radius: 12px; }
+.profile-box small { color: var(--muted); text-align: right; }
+.photo-row { display: flex; align-items: center; gap: 16px; }
+.photo-row .profile-avatar-large { flex: none; }
+.profile-details { min-width: 0; overflow-wrap: anywhere; }
+.profile-bio { white-space: pre-line; }
+.profile-links { display: flex; flex-wrap: wrap; gap: 14px; }
+.profile-links a { color: var(--purple-light); text-decoration: underline; }
+.auth-box { margin: auto; }
+.photo-row label.btn { text-align: center; cursor: pointer; }

@@ -752,7 +752,7 @@ function renderProfile() {
             </div>
 
             <button class="btn btn-secondary"
-                data-toast="Profile editing is coming soon.">
+                data-edit-profile>
                 Edit profile
             </button>
         </div>
@@ -769,6 +769,7 @@ function renderProfile() {
             <p class="tiny-note">Not signed in? These are saved only in this browser. Sign in to keep them on your account.</p>
         </section>
     `;
+    window.dispatchEvent(new Event("vlyne-profile"));
 }
 
 

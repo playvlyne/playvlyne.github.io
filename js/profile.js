@@ -1,0 +1,181 @@
+/* Profile: photo, name, username, bio and links */
+import { getApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged, updateProfile } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const auth = getAuth(getApp());
+const db = getFirestore(getApp());
+let data = null;      // the signed-in user's profile
+let photo = "";       // photo chosen in the editor
+
+const box = document.createElement("dialog");
+box.className = "auth-box profile-box";
+box.innerHTML = `
+  <form>
+    <button type="button" data-x aria-label="Close">✕</button>
+    <h2>Edit profile</h2>
+    <div class="photo-row">
+      <div class="profile-avatar-large" data-preview></div>
+      <div>
+        <label class="btn btn-secondary">Choose photo<input type="file" accept="image/*" hidden></label>
+        <button type="button" class="link" data-remove>Remove photo</button>
+      </div>
+    </div>
+    <label>Name<input name="fullName" maxlength="40" required autocomplete="name"></label>
+    <label>Username<input name="username" required pattern="[A-Za-z0-9_]{3,20}" title="3–20 letters, numbers or _" autocapitalize="none"></label>
+    <label>Bio<textarea name="bio" maxlength="160" rows="3" placeholder="Tell your friends about you"></textarea><small data-count></small></label>
+    <label>Location<input name="location" maxlength="40" placeholder="Lagos, Nigeria"></label>
+    <label>Instagram<input name="instagram" maxlength="30" pattern="@?[A-Za-z0-9._]+" placeholder="username"></label>
+    <label>TikTok<input name="tiktok" maxlength="30" pattern="@?[A-Za-z0-9._]+" placeholder="username"></label>
+    <label>Website<input name="website" type="url" maxlength="100" placeholder="https://"></label>
+    <p role="alert"></p>
+    <button class="btn btn-primary" data-save>Save profile</button>
+  </form>`;
+document.body.append(box);
+
+const $ = s => box.querySelector(s);
+const form = $("form");
+const say = t => { $("[role=alert]").textContent = t; };
+const initials = n => (n || "Player").split(" ").filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join("");
+const safePhoto = p => /^(data:image\/jpeg;base64,[A-Za-z0-9+/=]+|https:\/\/[^\s"')]+)$/.test(p || "") ? p : "";
+
+function avatar(el, url, name) {
+    if (!el) return;
+    el.style.backgroundImage = url ? `url("${url}")` : "";
+    el.style.backgroundSize = "cover";
+    el.style.backgroundPosition = "center";
+    el.textContent = url ? "" : initials(name);
+}
+
+function paint() {
+    const user = auth.currentUser;
+    const name = data?.name || user?.displayName || "Player";
+    const url = safePhoto(data?.photo);
+    if (user && data) {
+        avatar(document.getElementById("mini-avatar"), url, name);
+        avatar(document.getElementById("top-profile"), url, name);
+        document.getElementById("mini-name").textContent = name;
+    }
+    const card = document.querySelector("#view .profile-card");
+    if (!card || !user || !data) return;
+    avatar(card.querySelector(".profile-avatar-large"), url, name);
+    const info = card.querySelector(".profile-details");
+    info.replaceChildren();
+    const add = (tag, text, cls) => {
+        const el = document.createElement(tag);
+        el.textContent = text;
+        if (cls) el.className = cls;
+        info.append(el);
+        return el;
+    };
+    add("h2", name);
+    add("p", "@" + (data.username || ""));
+    if (data.bio) add("p", data.bio, "profile-bio");
+    if (data.location) add("p", "📍 " + data.location);
+    const links = add("div", "", "profile-links");
+    const link = (label, href) => {
+        const a = document.createElement("a");
+        a.textContent = label; a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer";
+        links.append(a);
+    };
+    if (data.instagram) link("Instagram", "https://instagram.com/" + encodeURIComponent(data.instagram));
+    if (data.tiktok) link("TikTok", "https://tiktok.com/@" + encodeURIComponent(data.tiktok));
+    if (/^https?:\/\//i.test(data.website || "")) link("Website", data.website);
+}
+
+async function load(user) {
+    data = null;
+    if (!user) {
+        for (const id of ["mini-avatar", "top-profile"]) document.getElementById(id).style.backgroundImage = "";
+        box.close();
+        return;
+    }
+    try {
+        const saved = (await getDoc(doc(db, "users", user.uid))).data() || {};
+        if (auth.currentUser?.uid !== user.uid) return;
+        data = { ...saved, name: saved.name || user.displayName || "Player",
+            username: saved.username || `player_${user.uid.slice(0, 6)}`.toLowerCase(),
+            photo: saved.photo ?? user.photoURL ?? "" };
+        paint();
+    } catch (error) { console.warn(error); }
+}
+
+function preview() { avatar($("[data-preview]"), safePhoto(photo), form.elements.fullName.value); }
+function count() { $("[data-count]").textContent = `${form.elements.bio.value.length}/160`; }
+
+// Square-crops and shrinks the picture so it fits in the profile record
+async function shrink(file) {
+    const img = await createImageBitmap(file);
+    const side = Math.min(img.width, img.height);
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 256;
+    canvas.getContext("2d").drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, 256, 256);
+    return canvas.toDataURL("image/jpeg", 0.82);
+}
+
+$("input[type=file]").onchange = async event => {
+    const file = event.target.files[0];
+    if (!file) return;
+    try { photo = await shrink(file); say(""); preview(); }
+    catch { say("That picture could not be opened. Try a JPG or PNG."); }
+    event.target.value = "";
+};
+$("[data-remove]").onclick = () => { photo = ""; preview(); };
+$("[data-x]").onclick = () => box.close();
+form.elements.bio.oninput = count;
+
+document.addEventListener("click", async event => {
+    if (!event.target.closest("[data-edit-profile]")) return;
+    if (!auth.currentUser) return document.querySelector(".top-actions .btn-primary")?.click();
+    await load(auth.currentUser);      // always edit the latest copy
+    if (!data) return;
+    for (const key of ["username", "bio", "location", "instagram", "tiktok", "website"]) form.elements[key].value = data[key] || "";
+    form.elements.fullName.value = data.name;
+    photo = data.photo || "";
+    say(""); count(); preview();
+    box.showModal();
+});
+
+form.addEventListener("submit", async event => {
+    event.preventDefault();
+    const user = auth.currentUser;
+    if (!user) return;
+    const value = key => form.elements[key].value.trim();
+    const next = {
+        name: value("fullName"), username: value("username").toLowerCase(), bio: value("bio"),
+        location: value("location"), instagram: value("instagram").replace(/^@/, ""),
+        tiktok: value("tiktok").replace(/^@/, ""), website: value("website"), photo
+    };
+    if (!next.name) return say("Add your name.");
+    if (next.website && !/^https?:\/\//i.test(next.website)) return say("Start the website with https://");
+    const button = $("[data-save]");
+    button.disabled = true; say("Saving...");
+    try {
+        // One transaction, so two people cannot take the same username
+        await runTransaction(db, async tx => {
+            const userRef = doc(db, "users", user.uid);
+            const nameRef = doc(db, "usernames", next.username);
+            const oldName = (await tx.get(userRef)).data()?.username;
+            const taken = await tx.get(nameRef);
+            const oldRef = oldName && oldName !== next.username ? doc(db, "usernames", oldName) : null;
+            const old = oldRef ? await tx.get(oldRef) : null;
+            if (taken.exists() && taken.data().uid !== user.uid) throw new Error("taken");
+            if (!taken.exists()) tx.set(nameRef, { uid: user.uid });
+            if (old?.exists() && old.data().uid === user.uid) tx.delete(oldRef);
+            tx.set(userRef, next, { merge: true });
+        });
+        data = { ...data, ...next };
+        await updateProfile(user, { displayName: next.name }).catch(console.warn);
+        try { localStorage.setItem("vlyne_name", next.name); } catch {}
+        paint();
+        box.close();
+    } catch (error) {
+        console.warn(error);
+        say(error.message === "taken" ? "That username is taken. Try another."
+            : error.code === "permission-denied" ? "Saving is blocked. The database rules need updating."
+            : "Could not save. Check your connection and try again.");
+    } finally { button.disabled = false; }
+});
+
+window.addEventListener("vlyne-profile", paint);
+onAuthStateChanged(auth, load);
