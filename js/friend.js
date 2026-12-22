@@ -17,7 +17,18 @@
       ["What is my toxic trait?", ["Leaving people on read", "Overthinking", "Always late", "Forgetting to reply"]],
       ["What is my secret talent?", ["Dancing", "Mimicking people", "Cooking", "Winning arguments"]],
       ["Where would I go for my dream holiday?", ["Dubai", "London", "Cape Town", "Zanzibar"]],
-      ["What kind of friend am I?", ["The planner", "The funny one", "The listener", "The one who is always late"]]] },
+      ["What kind of friend am I?", ["The planner", "The funny one", "The listener", "The one who is always late"]],
+      ["What would I do if you called me at 2am?", ["Pick immediately", "Pick and complain", "Text back \"what?\"", "Sleep through it"]],
+      ["How do I act when I am angry with a friend?", ["Go quiet", "Say it straight", "Act like nothing happened", "Post a subliminal status"]],
+      ["What do I borrow and forget to return?", ["Clothes", "Charger", "Money", "Books"]],
+      ["What is my role on a group outing?", ["I arrange everything", "I take the pictures", "I watch the bill", "I cancel last minute"]],
+      ["What can instantly cheer me up?", ["Food", "Good gist", "Music", "Money alert"]],
+      ["How do I keep secrets?", ["Like a vault", "I tell just one person", "It depends on the gist", "Please do not test me"]],
+      ["What do I complain about the most?", ["Money", "Stress", "Network", "The weather"]],
+      ["What would I choose for a hangout?", ["Eating out", "Watching films at home", "A party", "A long walk and gist"]],
+      ["How often do I check on my friends?", ["Every day", "Weekly", "When I remember", "You check on me"]],
+      ["What is my reaction to a surprise party?", ["Pure joy", "Tears", "Shy smile", "Who told you I wanted this?"]],
+      ["Which emoji do I use the most?", ["😂", "😭", "❤️", "🙄"]]] },
     { id: "fd", e: "🍛", n: "Food & Naija Life", c: "#ffe08a", q: [
       ["Which soup would I eat on my last day on earth?", ["Egusi", "Ogbono", "Oha", "Efo riro"]],
       ["Jollof: party or home?", ["Party jollof, no contest", "Home jollof, always", "Any jollof is good jollof", "I prefer fried rice"]],
@@ -27,7 +38,18 @@
       ["What do I order when I am treating myself?", ["Pizza", "Rice and chicken", "Pepper soup", "Ice cream"]],
       ["How much pepper can I take?", ["None, I am a baby", "A little", "Normal", "Bring more, I am a champion"]],
       ["What is my favourite drink?", ["Chapman", "Zobo", "Malt", "Just cold water"]],
-      ["What is my usual Sunday plan?", ["Church then rice", "Sleep all day", "Visit family", "Hang out with friends"]]] },
+      ["What is my usual Sunday plan?", ["Church then rice", "Sleep all day", "Visit family", "Hang out with friends"]],
+      ["Which breakfast would I pick?", ["Bread and egg", "Yam and egg sauce", "Akara and pap", "Just tea"]],
+      ["Which swallow is my favourite?", ["Pounded yam", "Amala", "Eba", "Fufu"]],
+      ["What is the first thing I pick at an owambe?", ["Jollof rice", "Small chops", "Meat", "A cold drink"]],
+      ["How do I like my plantain?", ["Fried and soft", "Fried and crispy", "Roasted", "Boiled"]],
+      ["Which protein would I fight for?", ["Chicken", "Beef", "Fish", "Goat meat"]],
+      ["What do I drink in the morning?", ["Tea", "Coffee", "Water", "Nothing at all"]],
+      ["How good am I in the kitchen?", ["Chef level", "I can survive", "Noodles only", "I burn water"]],
+      ["How do I like my noodles?", ["With egg", "With lots of pepper", "Plain", "Jollof style"]],
+      ["Which snack would I buy in traffic?", ["Gala", "Plantain chips", "Groundnut", "Popcorn"]],
+      ["What would I do if someone took my meat?", ["Declare war", "Take theirs", "Complain for a week", "Let it go"]],
+      ["Which rice wins for me?", ["Jollof", "Fried rice", "White rice and stew", "Coconut rice"]]] },
     { id: "lv", e: "💘", n: "Love & Crush", c: "#ffb3c7", q: [
       ["What is my love language?", ["Words", "Gifts", "Time together", "Touch"]],
       ["How fast do I reply to a crush?", ["Instantly", "After 10 minutes to look cool", "The next day", "I leave on read"]],
@@ -37,7 +59,18 @@
       ["What would I never forgive?", ["Betrayal", "Forgetting my birthday", "Ghosting", "Lying to my face"]],
       ["What is my relationship red flag?", ["Jealousy", "Overthinking", "Always busy", "Hot and cold"]],
       ["Which one describes me in love?", ["Very romantic", "Quietly loyal", "Playful and teasing", "Scared of commitment"]],
-      ["What is the most romantic thing someone can do for me?", ["Surprise me with food", "Write me a message", "Plan a trip", "Remember the small things"]]] },
+      ["What is the most romantic thing someone can do for me?", ["Surprise me with food", "Write me a message", "Plan a trip", "Remember the small things"]],
+      ["What catches my attention first?", ["Smile", "Voice", "Dressing", "Intelligence"]],
+      ["How do I act around someone I like?", ["Very shy", "Extra funny", "I act like I do not care", "I tell them straight"]],
+      ["How often should a partner call?", ["Many times a day", "Once a day", "A few times a week", "Text is enough"]],
+      ["What gift would melt my heart?", ["Flowers", "A gadget", "A handwritten letter", "Money"]],
+      ["How do I apologise?", ["I say sorry at once", "I send food", "I act extra nice", "What apology?"]],
+      ["How long would it take me to say \"I love you\"?", ["A few weeks", "A few months", "A year or more", "You say it first"]],
+      ["What do I do when I am jealous?", ["Say it", "Go cold", "Pretend I am fine", "Start investigating"]],
+      ["Which would I choose?", ["Love without money", "Money without love", "Both or nothing", "Peace and my own company"]],
+      ["What is my idea of a perfect weekend with a partner?", ["Going out", "Cooking together", "Watching series", "Travelling"]],
+      ["Who should make the first move?", ["Me", "The other person", "Anyone", "We stare until one gives up"]],
+      ["What would ruin a first date for me?", ["Phone pressing", "Lateness", "Bragging", "Bad manners"]]] },
     { id: "fm", e: "🏠", n: "Family & Home", c: "#c9f7d4", q: [
       ["Who am I closest to at home?", ["Mum", "Dad", "My sibling", "A grandparent"]],
       ["What do I do first when I get home?", ["Eat", "Sleep", "Charge my phone", "Greet everyone and escape"]],
@@ -47,7 +80,18 @@
       ["Which festive season do I love most?", ["Christmas", "Eid", "Easter", "New Year"]],
       ["What family tradition do I enjoy most?", ["Sunday lunch", "Holiday gatherings", "The family WhatsApp group", "Visiting the village"]],
       ["What is my family nickname?", ["Baby", "Chief", "Oga", "I have none"]],
-      ["What is my dream house?", ["A big mansion", "A cozy flat", "A beach house", "Wherever my family is"]]] },
+      ["What is my dream house?", ["A big mansion", "A cozy flat", "A beach house", "Wherever my family is"]],
+      ["Who do I call first when I have good news?", ["Mum", "Dad", "My sibling", "A friend"]],
+      ["Who am I most like at home?", ["Mum", "Dad", "My sibling", "Nobody at all"]],
+      ["What was I like as a child?", ["Stubborn", "Quiet", "Very talkative", "The cry baby"]],
+      ["What do I do when visitors come?", ["Greet and stay", "Greet and vanish", "Serve them", "Pretend to be asleep"]],
+      ["What starts the most arguments at home?", ["TV remote", "Chores", "Food", "Phone charger"]],
+      ["Which home meal do I miss the most?", ["Rice and stew", "Soup and swallow", "Beans and plantain", "Yam porridge"]],
+      ["What would I do if NEPA brought light at night?", ["Charge everything", "Iron clothes", "Pump water", "Keep sleeping"]],
+      ["How do I behave as a sibling?", ["The peacemaker", "The troublemaker", "The boss", "The quiet one"]],
+      ["What errand do I dodge the most?", ["Going to the market", "Buying something nearby", "Fetching water", "Picking someone up"]],
+      ["How often do I call home?", ["Every day", "Weekly", "When I need something", "They call me first"]],
+      ["What did my parents warn me about the most?", ["My friends", "My phone", "Sleeping late", "Spending money"]]] },
     { id: "hs", e: "🎓", n: "Campus & Hustle", c: "#bde7ff", q: [
       ["How do I really study?", ["The night before", "A little every day", "In a group", "Only after a test is announced"]],
       ["What do I do when the lecturer says \u201cclass dismissed\u201d?", ["Run out", "Walk out calmly", "Stay and ask questions", "Check my phone first"]],
@@ -57,7 +101,18 @@
       ["Where do I read best?", ["The library", "My hostel", "An empty classroom", "Under a tree"]],
       ["What time do I sleep?", ["Before 10pm", "Around midnight", "After 2am", "Whenever the night allows"]],
       ["What is my dream career?", ["Doctor", "Engineer", "Business owner", "Content creator"]],
-      ["What is my hidden talent?", ["Singing", "Drawing", "Cooking", "Coding"]]] },
+      ["What is my hidden talent?", ["Singing", "Drawing", "Cooking", "Coding"]],
+      ["How do I feel on the first day of a new term?", ["Excited", "Tired already", "Nervous", "I resume in week two"]],
+      ["Where do I sit in class?", ["Front", "Middle", "Back", "By the door"]],
+      ["What do I do in a group assignment?", ["Lead it", "Do my part", "Show up at the end", "Just add my name"]],
+      ["How do I feel before results come out?", ["Confident", "Praying hard", "I refuse to check", "Already planning my excuse"]],
+      ["What gets me through a long day?", ["Food", "Music", "A nap", "Friends"]],
+      ["How do I manage money till month end?", ["Budget well", "Spend then soak garri", "Call home", "I always have a plan B"]],
+      ["What kind of job would I love?", ["Remote job", "Office job", "My own business", "Creative work"]],
+      ["What do I do when my data finishes?", ["Buy at once", "Look for hotspot", "Wait for a bonus", "Disappear"]],
+      ["How do I wake up for an early class or shift?", ["First alarm", "Fifth alarm", "Someone wakes me", "I do not sleep"]],
+      ["What would I do with a free weekday?", ["Sleep", "Work on a side hustle", "Hang out", "Binge a series"]],
+      ["What matters most to me in a job?", ["Pay", "Peace of mind", "Growth", "Free time"]]] },
     { id: "fn", e: "🎲", n: "Random Fun", c: "#e3d4ff", q: [
       ["If I were an animal, I would be...", ["A lion", "A cat", "A monkey", "A sloth"]],
       ["Which superpower would I choose?", ["Flying", "Invisibility", "Reading minds", "Free data forever"]],
@@ -67,7 +122,396 @@
       ["What is my most embarrassing moment type?", ["Waving at a stranger", "Falling in public", "Texting the wrong person", "Forgetting someone's name"]],
       ["How do I handle a bad day?", ["Eat", "Sleep", "Vent to a friend", "Pretend I am fine"]],
       ["What is my biggest guilty pleasure?", ["Reality TV", "Late-night snacks", "Online shopping", "Scrolling for hours"]],
-      ["What is my dream car?", ["A Range Rover", "A Toyota Camry", "A Lexus", "Any car at all"]]] }
+      ["What is my dream car?", ["A Range Rover", "A Toyota Camry", "A Lexus", "Any car at all"]],
+      ["What would I save first in a fire?", ["My phone", "My documents", "My laptop", "My money"]],
+      ["How do I react to a cockroach?", ["Kill it", "Scream and run", "Call someone", "Move out"]],
+      ["What would I do with a free day and no data?", ["Sleep", "Clean", "Visit someone", "Stare at the ceiling"]],
+      ["Which would I rather be?", ["Rich", "Famous", "Very smart", "Very peaceful"]],
+      ["What am I most likely to lose?", ["Keys", "Phone", "Money", "My patience"]],
+      ["What time of day am I at my best?", ["Morning", "Afternoon", "Evening", "Late night"]],
+      ["How do I sing in public?", ["Loudly", "Under my breath", "Only with a crowd", "Never"]],
+      ["What is my biggest fear?", ["Heights", "Snakes", "Deep water", "Being broke"]],
+      ["Which weather do I love?", ["Rainy and cold", "Sunny", "Cool and cloudy", "Harmattan"]],
+      ["What would I do if I found ₦5,000?", ["Look for the owner", "Keep it", "Buy food", "Share it"]],
+      ["How do I take pictures?", ["Selfies always", "Only when I look good", "I am the photographer", "I avoid cameras"]]] },
+    { id: "sc", e: "🔬", n: "Science", c: "#ffe08a", z: 1, q: [
+      ["What is the chemical symbol for water?", ["NaCl", "CO2", "H2O", "O2"], 2],
+      ["Which planet is known as the Red Planet?", ["Venus", "Jupiter", "Mercury", "Mars"], 3],
+      ["What gas do plants take in from the air?", ["Oxygen", "Carbon dioxide", "Helium", "Nitrogen"], 1],
+      ["What is the powerhouse of the cell?", ["Vacuole", "Ribosome", "Mitochondrion", "Nucleus"], 2],
+      ["At sea level, water boils at what temperature?", ["120°C", "100°C", "90°C", "80°C"], 1],
+      ["What is the largest organ of the human body?", ["Brain", "Lungs", "Skin", "Liver"], 2],
+      ["What force pulls objects towards the Earth?", ["Friction", "Tension", "Magnetism", "Gravity"], 3],
+      ["What is the chemical symbol for gold?", ["Go", "Au", "Gd", "Ag"], 1],
+      ["How many bones does a typical adult human have?", ["106", "306", "206", "256"], 2],
+      ["Which blood cells help fight infection?", ["Red blood cells", "Plasma cells only", "Platelets", "White blood cells"], 3],
+      ["What is the closest star to Earth?", ["Proxima Centauri", "The Sun", "Sirius", "Polaris"], 1],
+      ["Which gas makes up most of Earth's air?", ["Argon", "Oxygen", "Carbon dioxide", "Nitrogen"], 3],
+      ["What is the SI unit of force?", ["Pascal", "Watt", "Newton", "Joule"], 2],
+      ["What is the process plants use to make food?", ["Respiration", "Fermentation", "Photosynthesis", "Digestion"], 2],
+      ["What is the hardest natural substance?", ["Iron", "Granite", "Quartz", "Diamond"], 3],
+      ["Which organ pumps blood around the body?", ["Heart", "Kidney", "Liver", "Stomach"], 0],
+      ["What is the centre of an atom called?", ["Nucleus", "Orbit", "Electron", "Shell"], 0],
+      ["Which is the largest planet in our solar system?", ["Earth", "Jupiter", "Saturn", "Neptune"], 1],
+      ["What travels fastest?", ["A rocket", "Light", "A jet", "Sound"], 1],
+      ["Which vitamin does skin make from sunlight?", ["Vitamin K", "Vitamin A", "Vitamin C", "Vitamin D"], 3]] },
+    { id: "hi", e: "🏛️", n: "History", c: "#bde7ff", z: 1, q: [
+      ["In which year did Nigeria gain independence?", ["1960", "1963", "1957", "1970"], 0],
+      ["Who was the first President of the United States?", ["Abraham Lincoln", "George Washington", "John Adams", "Thomas Jefferson"], 1],
+      ["In which year did the Second World War end?", ["1950", "1939", "1918", "1945"], 3],
+      ["Which ancient people built the pyramids of Giza?", ["Greeks", "Egyptians", "Persians", "Romans"], 1],
+      ["Who was South Africa's first Black president?", ["Desmond Tutu", "Nelson Mandela", "Thabo Mbeki", "Jacob Zuma"], 1],
+      ["In which year did the First World War begin?", ["1939", "1905", "1920", "1914"], 3],
+      ["The Great Wall is found in which country?", ["China", "India", "Mongolia", "Japan"], 0],
+      ["Who was the first person to walk on the Moon?", ["Neil Armstrong", "Buzz Aldrin", "Yuri Gagarin", "John Glenn"], 0],
+      ["Which West African country gained independence from Britain in 1957?", ["Ghana", "Nigeria", "Sierra Leone", "The Gambia"], 0],
+      ["In which year did the Berlin Wall fall?", ["1979", "1989", "1991", "1961"], 1],
+      ["Which empire was ruled by Mansa Musa?", ["Benin", "Songhai", "Ghana", "Mali"], 3],
+      ["Which city was famous for bronze artworks in West Africa?", ["Benin City", "Accra", "Timbuktu", "Dakar"], 0],
+      ["Who was Nigeria's first Prime Minister?", ["Ahmadu Bello", "Nnamdi Azikiwe", "Abubakar Tafawa Balewa", "Obafemi Awolowo"], 2],
+      ["In which year did the Nigerian Civil War end?", ["1967", "1966", "1970", "1975"], 2],
+      ["Which ship sank on its first voyage in 1912?", ["Lusitania", "Britannic", "Titanic", "Mayflower"], 2],
+      ["Who led India's non-violent independence movement?", ["Jawaharlal Nehru", "B. R. Ambedkar", "Mahatma Gandhi", "Subhas Bose"], 2],
+      ["Which empire was ruled from Rome?", ["Roman Empire", "Ottoman Empire", "Mongol Empire", "Aztec Empire"], 0],
+      ["In which year did Lagos stop being Nigeria's capital?", ["1999", "1976", "1960", "1991"], 3],
+      ["Who sailed to the Americas in 1492?", ["Christopher Columbus", "Vasco da Gama", "Ferdinand Magellan", "James Cook"], 0],
+      ["In which country did the Industrial Revolution begin?", ["Britain", "Germany", "United States", "France"], 0]] },
+    { id: "ge", e: "🌍", n: "Geography", c: "#ffc2e0", z: 1, q: [
+      ["What is the capital of Nigeria?", ["Abuja", "Kano", "Lagos", "Ibadan"], 0],
+      ["Which is the largest ocean?", ["Arctic", "Indian", "Pacific", "Atlantic"], 2],
+      ["What is the capital of Ghana?", ["Abidjan", "Lomé", "Accra", "Kumasi"], 2],
+      ["Which is the largest hot desert?", ["Gobi", "Namib", "Sahara", "Kalahari"], 2],
+      ["How many continents are usually counted?", ["7", "6", "8", "5"], 0],
+      ["What is the capital of Japan?", ["Osaka", "Kyoto", "Seoul", "Tokyo"], 3],
+      ["Which mountain is the highest above sea level?", ["Everest", "Kilimanjaro", "Denali", "K2"], 0],
+      ["Which is the largest country by area?", ["United States", "Russia", "China", "Canada"], 1],
+      ["Which river flows through Egypt?", ["Nile", "Niger", "Congo", "Zambezi"], 0],
+      ["The River Niger meets which river at Lokoja?", ["Benue", "Cross River", "Kaduna", "Ogun"], 0],
+      ["What is the capital of Kenya?", ["Kigali", "Kampala", "Mombasa", "Nairobi"], 3],
+      ["Which country is shaped like a boot?", ["Greece", "Spain", "Portugal", "Italy"], 3],
+      ["What is the capital of Australia?", ["Melbourne", "Canberra", "Perth", "Sydney"], 1],
+      ["Which is the smallest country in the world?", ["San Marino", "Malta", "Monaco", "Vatican City"], 3],
+      ["Mount Kilimanjaro is in which country?", ["Kenya", "Uganda", "Ethiopia", "Tanzania"], 3],
+      ["What is the capital of Canada?", ["Vancouver", "Montreal", "Toronto", "Ottawa"], 3],
+      ["Which continent has the most countries?", ["Europe", "Asia", "South America", "Africa"], 3],
+      ["Which country has the city of Cairo?", ["Egypt", "Morocco", "Libya", "Sudan"], 0],
+      ["What imaginary line divides north from south?", ["Equator", "Prime Meridian", "Date Line", "Tropic of Cancer"], 0],
+      ["What is the capital of France?", ["Lyon", "Marseille", "Paris", "Nice"], 2]] },
+    { id: "ed", e: "📚", n: "Education", c: "#c9f7d4", z: 1, q: [
+      ["How many letters are in the English alphabet?", ["26", "25", "24", "28"], 0],
+      ["What does a thesaurus mainly give you?", ["Dates", "Synonyms", "Maps", "Formulas"], 1],
+      ["What is the first university degree usually called?", ["Doctorate", "Diploma", "Bachelor's", "Master's"], 2],
+      ["What does PhD stand for?", ["Public Health Degree", "Doctor of Philosophy", "Professor of History", "Doctor of Physics"], 1],
+      ["What does WAEC stand for?", ["World Academic Exam Council", "West African Education Centre", "West African Entry College", "West African Examinations Council"], 3],
+      ["What does JAMB mainly handle in Nigeria?", ["Teacher salaries", "University admission exams", "Primary school fees", "Passports"], 1],
+      ["What is a book of maps called?", ["Almanac", "Atlas", "Index", "Anthology"], 1],
+      ["Which part of a book lists topics with page numbers at the back?", ["Index", "Preface", "Cover", "Glossary"], 0],
+      ["What is a life story written by the person called?", ["Novel", "Autobiography", "Memoir of another", "Biography"], 1],
+      ["Which instrument measures angles?", ["Compass", "Protractor", "Thermometer", "Ruler"], 1],
+      ["What is the study of living things called?", ["Physics", "Sociology", "Biology", "Geology"], 2],
+      ["What is the study of money, goods and choices called?", ["Ethics", "Statistics", "Economics", "Ecology"], 2],
+      ["What does a glossary contain?", ["Author photos", "Word meanings", "Page numbers only", "Exam answers"], 1],
+      ["How many sides does a hexagon have?", ["8", "7", "5", "6"], 3],
+      ["What do you call the head of a university faculty?", ["Porter", "Bursar", "Dean", "Registrar"], 2],
+      ["What is a final-year research paper often called?", ["Project or thesis", "Syllabus", "Transcript", "Prospectus"], 0],
+      ["Which document lists what a course will cover?", ["Transcript", "Receipt", "Syllabus", "Certificate"], 2],
+      ["Which document shows your grades?", ["Prospectus", "Syllabus", "Timetable", "Transcript"], 3],
+      ["What does ICT stand for?", ["International Code of Teaching", "Information and Communication Technology", "Integrated Class Test", "Internet and Computer Training"], 1],
+      ["How many years are in a century?", ["10", "100", "50", "1000"], 1]] },
+    { id: "po", e: "🗳️", n: "Politics", c: "#e3d4ff", z: 1, q: [
+      ["What is rule by the people called?", ["Democracy", "Monarchy", "Autocracy", "Theocracy"], 0],
+      ["Which arm of government makes laws?", ["Executive", "Police", "Judiciary", "Legislature"], 3],
+      ["Which arm of government interprets laws?", ["Legislature", "Judiciary", "Executive", "Cabinet"], 1],
+      ["How many states does Nigeria have?", ["32", "30", "36", "40"], 2],
+      ["How many senators are in Nigeria's Senate?", ["120", "100", "109", "360"], 2],
+      ["How many seats does Nigeria's House of Representatives have?", ["435", "360", "109", "306"], 1],
+      ["How many permanent members has the UN Security Council?", ["15", "10", "5", "7"], 2],
+      ["What is a country's basic law called?", ["Budget", "Manifesto", "Treaty", "Constitution"], 3],
+      ["Which body conducts national elections in Nigeria?", ["INEC", "NCC", "NAFDAC", "EFCC"], 0],
+      ["How many stars are on the US flag?", ["48", "13", "50", "52"], 2],
+      ["What is a country ruled by a king or queen called?", ["Republic", "Federation", "Oligarchy", "Monarchy"], 3],
+      ["What is a party's published set of promises called?", ["Gazette", "Manifesto", "Charter", "Constitution"], 1],
+      ["Where are the UN headquarters?", ["London", "Paris", "New York", "Geneva"], 2],
+      ["Who usually presides over Nigeria's Senate?", ["Chief Justice", "Senate President", "Vice President of the party", "Speaker"], 1],
+      ["Who leads the Nigerian House of Representatives?", ["Speaker", "Chief Whip only", "Senate President", "Governor"], 0],
+      ["What is a direct public vote on one question called?", ["Census", "Caucus", "Referendum", "Primary"], 2],
+      ["Where is the African Union's headquarters?", ["Addis Ababa", "Abuja", "Nairobi", "Cairo"], 0],
+      ["Who is the head of a Nigerian state government?", ["Chairman", "Governor", "Minister", "Senator"], 1],
+      ["What does a budget set out?", ["Election results", "Voting districts", "Court rulings", "Planned income and spending"], 3],
+      ["What is a system with national and state governments called?", ["Unitarism", "Feudalism", "Anarchy", "Federalism"], 3]] },
+    { id: "fb", e: "⚽", n: "Football", c: "#ffe08a", z: 1, q: [
+      ["How many players does a team start with?", ["9", "11", "12", "10"], 1],
+      ["How long is a standard match before stoppage time?", ["60 minutes", "100 minutes", "80 minutes", "90 minutes"], 3],
+      ["Which country won the 2022 World Cup?", ["France", "Croatia", "Brazil", "Argentina"], 3],
+      ["Which country has won the most men's World Cups?", ["Italy", "Argentina", "Brazil", "Germany"], 2],
+      ["What are Nigeria's men's team called?", ["Indomitable Lions", "Black Stars", "Bafana Bafana", "Super Eagles"], 3],
+      ["Which card sends a player off?", ["Blue", "Yellow", "Green", "Red"], 3],
+      ["How far is a penalty spot from goal?", ["10 yards", "12 yards", "6 yards", "18 yards"], 1],
+      ["Who may handle the ball inside their own box?", ["Goalkeeper", "Striker", "Defender", "Captain"], 0],
+      ["Which club plays at Old Trafford?", ["Manchester United", "Arsenal", "Chelsea", "Liverpool"], 0],
+      ["Which club plays at the Camp Nou?", ["Valencia", "Barcelona", "Sevilla", "Real Madrid"], 1],
+      ["Which country hosted the 2010 World Cup?", ["Brazil", "Germany", "South Africa", "Russia"], 2],
+      ["What is three goals by one player called?", ["Treble chance", "Hat-trick", "Brace", "Clean sheet"], 1],
+      ["Where is the Premier League played?", ["Italy", "England", "Scotland", "Spain"], 1],
+      ["Which club plays at Anfield?", ["Liverpool", "Newcastle", "Leeds", "Everton"], 0],
+      ["In which year did Nigeria win Olympic football gold?", ["2000", "1994", "2008", "1996"], 3],
+      ["What is it called when a team concedes no goals?", ["Own goal", "Clean sheet", "Walkover", "Hat-trick"], 1],
+      ["Which player is nicknamed CR7?", ["Lionel Messi", "Neymar", "Cristiano Ronaldo", "Kylian Mbappé"], 2],
+      ["How does play restart after the ball crosses the touchline?", ["Goal kick", "Throw-in", "Corner", "Drop ball"], 1],
+      ["How often is the World Cup held?", ["Every 3 years", "Every 5 years", "Every 4 years", "Every 2 years"], 2],
+      ["Which club plays at the Santiago Bernabéu?", ["Real Madrid", "Barcelona", "Atlético Madrid", "Porto"], 0]] },
+    { id: "bb", e: "🏀", n: "Basketball", c: "#bde7ff", z: 1, q: [
+      ["How many players per team are on court?", ["5", "7", "4", "6"], 0],
+      ["How many points is a shot beyond the arc worth?", ["4", "2", "1", "3"], 3],
+      ["How many points is a free throw worth?", ["0", "3", "2", "1"], 3],
+      ["What does NBA stand for?", ["National Ball Alliance", "National Basketball Association", "North Basketball Agency", "New Basketball Association"], 1],
+      ["How long is an NBA quarter?", ["12 minutes", "15 minutes", "10 minutes", "20 minutes"], 0],
+      ["How high is a regulation rim?", ["9 feet", "11 feet", "12 feet", "10 feet"], 3],
+      ["Which team did Michael Jordan win six titles with?", ["Celtics", "Lakers", "Wizards", "Chicago Bulls"], 3],
+      ["How long is the NBA shot clock?", ["30 seconds", "20 seconds", "24 seconds", "35 seconds"], 2],
+      ["Moving without dribbling is called what?", ["Screening", "Carrying", "Travelling", "Charging"], 2],
+      ["Which player is nicknamed King James?", ["James Harden", "LeBron James", "Stephen Curry", "Kevin Durant"], 1],
+      ["Which team does Stephen Curry famously play for?", ["Golden State Warriors", "Miami Heat", "Bulls", "Knicks"], 0],
+      ["Which Nigerian-born centre was nicknamed The Dream?", ["Joel Embiid", "Al-Farouq Aminu", "Dikembe Mutombo", "Hakeem Olajuwon"], 3],
+      ["What is grabbing a missed shot called?", ["Steal", "Rebound", "Block", "Assist"], 1],
+      ["A pass leading directly to a score is a what?", ["Rebound", "Screen", "Assist", "Dunk"], 2],
+      ["Who is credited with inventing basketball?", ["William Morgan", "Walter Camp", "James Naismith", "Abner Doubleday"], 2],
+      ["Which team plays home games in Boston?", ["Bucks", "Suns", "Nets", "Celtics"], 3],
+      ["Which player was known as the Black Mamba?", ["Allen Iverson", "Shaquille O'Neal", "Kobe Bryant", "Dwyane Wade"], 2],
+      ["What is slamming the ball through the rim called?", ["Hook", "Dunk", "Layup", "Floater"], 1],
+      ["How many fouls disqualify an NBA player?", ["5", "7", "4", "6"], 3],
+      ["Which country is Giannis Antetokounmpo's birthplace?", ["Serbia", "Nigeria", "Spain", "Greece"], 3]] },
+    { id: "bs", e: "⚾", n: "Baseball", c: "#ffc2e0", z: 1, q: [
+      ["How many players does a team field on defence?", ["10", "11", "8", "9"], 3],
+      ["How many strikes make an out?", ["3", "2", "5", "4"], 0],
+      ["How many balls give a batter a walk?", ["4", "5", "6", "3"], 0],
+      ["How many outs end a half-inning?", ["3", "4", "6", "2"], 0],
+      ["How many innings are in a standard pro game?", ["10", "12", "7", "9"], 3],
+      ["How many bases are there, counting home plate?", ["3", "5", "2", "4"], 3],
+      ["What is a hit that lets the batter score on it called?", ["Bunt", "Double", "Home run", "Walk"], 2],
+      ["What is a home run with all bases loaded called?", ["Cycle", "Triple play", "Perfect game", "Grand slam"], 3],
+      ["Who throws the ball to the batter?", ["Pitcher", "Catcher", "Shortstop", "Umpire"], 0],
+      ["Who crouches behind home plate to receive pitches?", ["Pitcher", "Catcher", "Coach", "First baseman"], 1],
+      ["Who calls balls and strikes?", ["Manager", "Umpire", "Scorer", "Referee"], 1],
+      ["What is the MLB championship called?", ["World Series", "Stanley Cup", "Grand Final", "Super Bowl"], 0],
+      ["Which team is based in the Bronx?", ["Mets", "Red Sox", "Cubs", "New York Yankees"], 3],
+      ["Which player was nicknamed the Bambino?", ["Hank Aaron", "Joe DiMaggio", "Willie Mays", "Babe Ruth"], 3],
+      ["Who broke MLB's colour barrier in 1947?", ["Satchel Paige", "Willie Mays", "Jackie Robinson", "Larry Doby"], 2],
+      ["Where do the Red Sox play?", ["Yankee Stadium", "Wrigley Field", "Dodger Stadium", "Fenway Park"], 3],
+      ["Which Japanese star both pitches and hits?", ["Ichiro Suzuki", "Shohei Ohtani", "Hideki Matsui", "Yu Darvish"], 1],
+      ["What is taking a base while the pitcher is throwing called?", ["Error", "Sacrifice", "Stolen base", "Balk"], 2],
+      ["Which position plays between second and third base?", ["Right fielder", "First baseman", "Shortstop", "Catcher"], 2],
+      ["What does a batter swing?", ["Club", "Racket", "Bat", "Stick"], 2]] },
+    { id: "tn", e: "🎾", n: "Tennis", c: "#c9f7d4", z: 1, q: [
+      ["What is a score of zero called?", ["Love", "Blank", "Nil", "Duck"], 0],
+      ["Which Grand Slam is played on grass?", ["US Open", "Australian Open", "Wimbledon", "French Open"], 2],
+      ["Which Grand Slam is played on clay?", ["US Open", "French Open", "Australian Open", "Wimbledon"], 1],
+      ["How many Grand Slam events are held each year?", ["6", "5", "3", "4"], 3],
+      ["What is the score 40-40 called?", ["Let", "Tie", "Match point", "Deuce"], 3],
+      ["What is an unreturned legal serve called?", ["Volley", "Let", "Ace", "Fault"], 2],
+      ["What follows 15 in a game's scoring?", ["25", "40", "20", "30"], 3],
+      ["What are two missed serves in a row called?", ["Let", "Double fault", "Deuce", "Break"], 1],
+      ["Which city hosts the French Open?", ["Melbourne", "London", "Paris", "New York"], 2],
+      ["Which city hosts the Australian Open?", ["Sydney", "Melbourne", "Brisbane", "Perth"], 1],
+      ["Which player is from Switzerland?", ["Rafael Nadal", "Andy Murray", "Novak Djokovic", "Roger Federer"], 3],
+      ["Which player is known as the King of Clay?", ["Rafael Nadal", "Sampras", "Federer", "Agassi"], 0],
+      ["Novak Djokovic represents which country?", ["Switzerland", "Serbia", "Austria", "Croatia"], 1],
+      ["Serena Williams represented which country?", ["Australia", "Britain", "Jamaica", "United States"], 3],
+      ["What is hitting the ball before it bounces called?", ["Drop shot", "Volley", "Slice", "Lob"], 1],
+      ["How many players are in a doubles match?", ["3", "6", "4", "2"], 2],
+      ["What do you hit the ball with?", ["Club", "Bat", "Paddle board", "Racket"], 3],
+      ["Winning your opponent's service game is called a what?", ["Rally", "Ace", "Hold", "Break"], 3],
+      ["What is a high ball hit over an opponent called?", ["Smash", "Chip", "Serve", "Lob"], 3],
+      ["What is a serve that clips the net and lands in called?", ["Let", "Ace", "Point", "Fault"], 0]] },
+    { id: "mu", e: "🎵", n: "Music", c: "#e3d4ff", z: 1, q: [
+      ["How many strings does a standard guitar have?", ["5", "8", "4", "6"], 3],
+      ["How many keys does a full-size piano have?", ["76", "100", "66", "88"], 3],
+      ["Who is known as the King of Pop?", ["Elvis Presley", "Michael Jackson", "Prince", "Usher"], 1],
+      ["Who pioneered Afrobeat?", ["King Sunny Ade", "Burna Boy", "Fela Kuti", "2Baba"], 2],
+      ["Which Nigerian artist is nicknamed Starboy?", ["Wizkid", "Olamide", "Rema", "Davido"], 0],
+      ["Which artist calls himself the African Giant?", ["Phyno", "Burna Boy", "Timaya", "Asake"], 1],
+      ["Which singer released the song \"Calm Down\"?", ["Rema", "Omah Lay", "Fireboy", "Joeboy"], 0],
+      ["Which band was John Lennon in?", ["Queen", "ABBA", "The Rolling Stones", "The Beatles"], 3],
+      ["Who was Queen's famous lead singer?", ["David Bowie", "Mick Jagger", "Elton John", "Freddie Mercury"], 3],
+      ["Which instrument has black and white keys?", ["Piano", "Trumpet", "Violin", "Flute"], 0],
+      ["Which instrument is played with a bow?", ["Harp", "Clarinet", "Violin", "Banjo"], 2],
+      ["The talking drum is strongly linked to which people?", ["Berber", "Maasai", "Zulu", "Yoruba"], 3],
+      ["Which country is reggae from?", ["Cuba", "Brazil", "Ghana", "Jamaica"], 3],
+      ["Which music style started in the Bronx in the 1970s?", ["Hip hop", "Country", "Jazz", "Salsa"], 0],
+      ["How many notes are in a major scale before it repeats?", ["7", "8", "5", "12"], 0],
+      ["A group of four performers is called a what?", ["Trio", "Quintet", "Duo", "Quartet"], 3],
+      ["Who is nicknamed Queen Bey?", ["Shakira", "Rihanna", "Beyoncé", "Adele"], 2],
+      ["Which singer is from Barbados?", ["SZA", "Nicki Minaj", "Tems", "Rihanna"], 3],
+      ["What does a conductor lead?", ["Recording label", "Rap battle", "Radio show", "Orchestra"], 3],
+      ["Singing without instruments is called what?", ["Falsetto", "A cappella", "Karaoke", "Remix"], 1]] },
+    { id: "mv", e: "🎬", n: "Movies & TV", c: "#ffe08a", z: 1, q: [
+      ["What is Nigeria's film industry called?", ["Ghallywood", "Lollywood", "Nollywood", "Naijawood"], 2],
+      ["Which city is the home of Hollywood?", ["Los Angeles", "Chicago", "Miami", "New York"], 0],
+      ["Which film features the country of Wakanda?", ["Avatar", "Aquaman", "Black Panther", "Dune"], 2],
+      ["In which film does Simba appear?", ["Zootopia", "Madagascar", "Tarzan", "The Lion King"], 3],
+      ["Who directed Titanic?", ["James Cameron", "Christopher Nolan", "Peter Jackson", "Steven Spielberg"], 0],
+      ["Which school does Harry Potter attend?", ["Xavier's", "Nevermore", "Hogwarts", "Brakebills"], 2],
+      ["What is Spider-Man's real name?", ["Tony Stark", "Clark Kent", "Bruce Wayne", "Peter Parker"], 3],
+      ["Which film series features Darth Vader?", ["Alien", "Star Wars", "Star Trek", "The Matrix"], 1],
+      ["What are the main awards in film called?", ["Oscars", "Emmys", "Grammys", "Tonys"], 0],
+      ["Which toy cowboy stars in Toy Story?", ["Andy", "Buzz", "Woody", "Rex"], 2],
+      ["Who played Iron Man in the Marvel films?", ["Mark Ruffalo", "Chris Hemsworth", "Chris Evans", "Robert Downey Jr."], 3],
+      ["Which sisters star in Frozen?", ["Moana and Tala", "Tiana and Lottie", "Elsa and Anna", "Merida and Elinor"], 2],
+      ["Which series is set around the Iron Throne?", ["Merlin", "Vikings", "The Witcher", "Game of Thrones"], 3],
+      ["What colour pill does Neo take in The Matrix?", ["White", "Red", "Blue", "Green"], 1],
+      ["Which animated ogre lives in a swamp?", ["Hulk", "Shrek", "Sulley", "Grinch"], 1],
+      ["Which country are K-dramas from?", ["South Korea", "Thailand", "China", "Japan"], 0],
+      ["What is Batman's city?", ["Central City", "Star City", "Metropolis", "Gotham"], 3],
+      ["Which fish is Nemo?", ["Pufferfish", "Goldfish", "Blue tang", "Clownfish"], 3],
+      ["Who is the villain in The Lion King?", ["Hades", "Ursula", "Scar", "Jafar"], 2],
+      ["What do you call the person who leads the filming?", ["Director", "Producer's driver", "Editor", "Extra"], 0]] },
+    { id: "gm", e: "🎮", n: "Gaming", c: "#bde7ff", z: 1, q: [
+      ["Which company makes the PlayStation?", ["Sony", "Nintendo", "Sega", "Microsoft"], 0],
+      ["Which company makes the Xbox?", ["Atari", "Sony", "Apple", "Microsoft"], 3],
+      ["Who is Nintendo's famous plumber?", ["Crash", "Mario", "Link", "Sonic"], 1],
+      ["What colour is Sonic the Hedgehog?", ["Yellow", "Red", "Green", "Blue"], 3],
+      ["In which game do you build with blocks and fight Creepers?", ["Roblox Tycoon", "Minecraft", "Terraria", "Fortnite"], 1],
+      ["Which puzzle game uses falling blocks?", ["Pac-Man", "Tetris", "Snake", "Pong"], 1],
+      ["Which character eats dots while avoiding ghosts?", ["Mario", "Frogger", "Pac-Man", "Kirby"], 2],
+      ["Who is the hero of The Legend of Zelda?", ["Link", "Ganon", "Zelda", "Epona"], 0],
+      ["Which series was formerly called FIFA by EA?", ["EA Sports FC", "Football Manager", "PES", "eFootball"], 0],
+      ["In chess, which piece moves in an L shape?", ["Bishop", "Knight", "Rook", "Queen"], 1],
+      ["How many squares are on a chessboard?", ["64", "100", "49", "81"], 0],
+      ["Which game has a battle bus?", ["PUBG", "Apex Legends", "Free Fire", "Fortnite"], 3],
+      ["Which is Pokémon's electric mascot?", ["Charmander", "Eevee", "Squirtle", "Pikachu"], 3],
+      ["What does NPC mean?", ["Non-player character", "Next play chance", "No points counted", "New player code"], 0],
+      ["Which series features Los Santos?", ["Mafia", "Grand Theft Auto", "Need for Speed", "Watch Dogs"], 1],
+      ["Who is the heroine of Tomb Raider?", ["Aloy", "Jill Valentine", "Lara Croft", "Samus Aran"], 2],
+      ["Which series features Kratos?", ["Doom", "God of War", "Diablo", "Halo"], 1],
+      ["What does a health bar show?", ["Score multiplier", "Battery level", "Remaining life", "Internet speed"], 2],
+      ["Which app game asks you to match sweets?", ["Angry Birds", "Candy Crush", "Subway Surfers", "Temple Run"], 1],
+      ["Master Chief is the hero of which series?", ["Titanfall", "Destiny", "Gears of War", "Halo"], 3]] },
+    { id: "an", e: "🎌", n: "Anime", c: "#ffc2e0", z: 1, q: [
+      ["What is Naruto's dream?", ["Become a Samurai", "Become a Kazekage", "Become Hokage", "Become a Jonin"], 2],
+      ["What is Goku's Saiyan birth name?", ["Raditz", "Kakarot", "Bardock", "Vegeta"], 1],
+      ["What does Luffy want to become?", ["Fleet Admiral", "God of the Sea", "King of the Pirates", "World's Strongest Swordsman"], 2],
+      ["What is the name of Eren's hometown?", ["Shiganshina", "Trost", "Mitras", "Liberio"], 0],
+      ["What object does Light discover?", ["A Death Note", "A mysterious watch", "A magic ring", "A cursed sword"], 0],
+      ["What happens to Tanjiro's sister Nezuko?", ["She becomes a Hashira", "She disappears", "She becomes a demon slayer", "She becomes a demon"], 3],
+      ["What is Izuku Midoriya commonly called?", ["Deku", "Dynamight", "Shoto", "Eraser"], 0],
+      ["What kind of supernatural being does Ichigo become?", ["Quincy Emperor", "Demon Lord", "Hollow King", "Soul Reaper"], 3],
+      ["Whose finger does Yuji swallow?", ["Gojo's", "Sukuna's", "Megumi's", "Geto's"], 1],
+      ["How many punches does Saitama usually need to defeat an ordinary opponent?", ["Ten", "One thousand", "One hundred", "One"], 3],
+      ["What does Kaneki become after his operation?", ["A ghoul", "A vampire", "A demon slayer", "A titan"], 0],
+      ["What is Edward Elric's profession?", ["State Alchemist", "Homunculus", "Military General", "Doctor"], 0],
+      ["Who is Gon searching for?", ["His teacher", "His brother", "His father", "His grandfather"], 2],
+      ["What position does Asta dream of obtaining?", ["Wizard King", "Captain of the Bulls", "Magic Emperor's Guard", "King of Spades"], 0],
+      ["Which sport does Hinata play?", ["Football", "Tennis", "Basketball", "Volleyball"], 3],
+      ["What special ability does Anya possess?", ["Telepathy", "Teleportation", "Invisibility", "Time travel"], 0],
+      ["What devil is Denji merged with?", ["Fox Devil", "Control Devil", "Chainsaw Devil", "Gun Devil"], 2],
+      ["What type of magic does Natsu use?", ["Celestial Spirit Magic", "Fire Dragon Slayer Magic", "Take Over Magic", "Ice Make Magic"], 1],
+      ["What is Kirito's real first name?", ["Nobuyuki", "Klein", "Akihiko", "Kazuto"], 3],
+      ["What is Senku passionate about?", ["Magic", "Swordsmanship", "Science", "Music"], 2]] },
+    { id: "tc", e: "💻", n: "Technology", c: "#c9f7d4", z: 1, q: [
+      ["What does CPU stand for?", ["Central Program Utility", "Central Processing Unit", "Computer Power Unit", "Core Printing Unit"], 1],
+      ["Who co-founded Microsoft?", ["Bill Gates", "Elon Musk", "Steve Jobs", "Larry Page"], 0],
+      ["Who co-founded Apple with Steve Wozniak?", ["Tim Cook", "Jeff Bezos", "Bill Gates", "Steve Jobs"], 3],
+      ["What does WWW stand for?", ["World Web Window", "Web Without Wires", "World Wide Web", "Wide World Wire"], 2],
+      ["Which company makes the Android system?", ["Nokia", "Intel", "Apple", "Google"], 3],
+      ["What does RAM mainly do?", ["Holds data in use", "Prints files", "Cools the device", "Charges the battery"], 0],
+      ["What is a program that harms a computer called?", ["Freeware", "Malware", "Firmware", "Hardware"], 1],
+      ["What does USB stand for?", ["Universal Signal Box", "User Storage Bank", "Universal Serial Bus", "United System Board"], 2],
+      ["Which of these is an input device?", ["Keyboard", "Monitor", "Speaker", "Printer"], 0],
+      ["Which of these is a web browser?", ["Excel", "Windows", "Photoshop", "Chrome"], 3],
+      ["How many bits are in a byte?", ["10", "8", "4", "16"], 1],
+      ["What does Wi-Fi provide?", ["Wired power", "Screen light", "File printing", "Wireless networking"], 3],
+      ["What does AI stand for?", ["Active interface", "Artificial intelligence", "Applied index", "Automatic internet"], 1],
+      ["Which language mainly structures web pages?", ["SQL", "C", "HTML", "Assembly"], 2],
+      ["Which company makes the iPhone?", ["Samsung", "Tecno", "Huawei", "Apple"], 3],
+      ["What should a strong password be?", ["123456", "Your birthday", "Your name", "Long and unique"], 3],
+      ["What is a fake message that steals login details called?", ["Phishing", "Booting", "Caching", "Streaming"], 0],
+      ["What does GPS help you find?", ["Your password", "Your location", "Your age", "Your battery"], 1],
+      ["Where are files saved when you use \"the cloud\"?", ["Your charger", "Rain clouds", "The keyboard", "Remote servers"], 3],
+      ["Which key combination usually copies on Windows?", ["Ctrl+C", "Ctrl+Z", "Ctrl+P", "Ctrl+V"], 0]] },
+    { id: "ma", e: "➗", n: "Maths", c: "#e3d4ff", z: 1, q: [
+      ["What is 7 × 8?", ["48", "56", "64", "54"], 1],
+      ["What is 15% of 200?", ["20", "15", "35", "30"], 3],
+      ["What is the square root of 144?", ["12", "11", "14", "16"], 0],
+      ["What do the angles of a triangle add up to?", ["270°", "180°", "360°", "90°"], 1],
+      ["Which of these is a prime number?", ["21", "27", "17", "15"], 2],
+      ["What is 9 squared?", ["18", "99", "81", "72"], 2],
+      ["What is 100 ÷ 4?", ["25", "40", "24", "20"], 0],
+      ["What is Pi to two decimal places?", ["3.12", "3.16", "3.41", "3.14"], 3],
+      ["What is half of 3/4?", ["3/2", "3/8", "1/4", "2/3"], 1],
+      ["What is 2 to the power of 5?", ["25", "10", "32", "64"], 2],
+      ["How many degrees are in a full turn?", ["360", "90", "180", "270"], 0],
+      ["What is 6 + 4 × 3?", ["13", "22", "18", "30"], 2],
+      ["How many sides does a pentagon have?", ["6", "4", "8", "5"], 3],
+      ["What is the average of 4, 8 and 12?", ["10", "8", "12", "6"], 1],
+      ["If x + 9 = 20, what is x?", ["29", "11", "12", "9"], 1],
+      ["What is the perimeter of a square with side 6?", ["18", "24", "36", "12"], 1],
+      ["What is 0.5 as a percentage?", ["5%", "50%", "0.5%", "500%"], 1],
+      ["What is the next number: 2, 4, 8, 16?", ["32", "24", "30", "20"], 0],
+      ["What does the Roman numeral X mean?", ["5", "100", "50", "10"], 3],
+      ["How many minutes are in 3 hours?", ["120", "200", "180", "300"], 2]] },
+    { id: "en", e: "✍️", n: "English", c: "#ffe08a", z: 1, q: [
+      ["What is the plural of \"child\"?", ["Childs", "Childes", "Childrens", "Children"], 3],
+      ["Which word is a verb?", ["Blue", "Table", "Run", "Quickly"], 2],
+      ["What is the opposite of \"ancient\"?", ["Modern", "Historic", "Antique", "Old"], 0],
+      ["Which word means the same as \"happy\"?", ["Angry", "Joyful", "Gloomy", "Tired"], 1],
+      ["What is the past tense of \"go\"?", ["Gone", "Goed", "Going", "Went"], 3],
+      ["Which is spelled correctly?", ["Receeve", "Recive", "Receive", "Recieve"], 2],
+      ["What describes a noun?", ["Conjunction", "Verb", "Adverb", "Adjective"], 3],
+      ["Which punctuation ends a question?", ["Question mark", "Full stop", "Comma", "Colon"], 0],
+      ["What is the plural of \"mouse\" (the animal)?", ["Mices", "Mousies", "Mice", "Mouses"], 2],
+      ["Who wrote \"Romeo and Juliet\"?", ["Jane Austen", "Mark Twain", "Charles Dickens", "William Shakespeare"], 3],
+      ["Who wrote \"Things Fall Apart\"?", ["Buchi Emecheta", "Chinua Achebe", "Wole Soyinka", "Ben Okri"], 1],
+      ["Which Nigerian won the 1986 Nobel Prize in Literature?", ["Wole Soyinka", "J. P. Clark", "Chimamanda Adichie", "Chinua Achebe"], 0],
+      ["Which word joins clauses?", ["Jump", "And", "Slowly", "Green"], 1],
+      ["Which is a proper noun?", ["Teacher", "City", "River", "Lagos"], 3],
+      ["\"As brave as a lion\" is an example of what?", ["Simile", "Irony", "Pun", "Metaphor"], 0],
+      ["What is the past tense of \"eat\"?", ["Ate", "Eaten", "Eating", "Eated"], 0],
+      ["Which article goes before \"hour\"?", ["Some", "A", "An", "Many"], 2],
+      ["What is a word that sounds like another called?", ["Homophone", "Acronym", "Antonym", "Synonym"], 0],
+      ["Which word is an adverb?", ["Softness", "Soften", "Soft", "Softly"], 3],
+      ["Who wrote \"Half of a Yellow Sun\"?", ["Sefi Atta", "Flora Nwapa", "Chimamanda Ngozi Adichie", "Ayobami Adebayo"], 2]] },
+    { id: "na", e: "🦁", n: "Animals & Nature", c: "#bde7ff", z: 1, q: [
+      ["What is the largest animal alive?", ["Elephant", "Whale shark", "Blue whale", "Giraffe"], 2],
+      ["Which is the fastest land animal?", ["Cheetah", "Gazelle", "Lion", "Horse"], 0],
+      ["Which is the tallest land animal?", ["Elephant", "Giraffe", "Ostrich", "Camel"], 1],
+      ["What is a baby frog called?", ["Tadpole", "Cub", "Kid", "Larva fish"], 0],
+      ["Which mammal can truly fly?", ["Penguin", "Bat", "Flying squirrel", "Ostrich"], 1],
+      ["How many legs does a spider have?", ["6", "10", "12", "8"], 3],
+      ["How many legs does an insect have?", ["10", "4", "8", "6"], 3],
+      ["What is a group of lions called?", ["Pride", "Herd", "Pack", "School"], 0],
+      ["Which bird is the largest alive?", ["Emu", "Eagle", "Ostrich", "Albatross"], 2],
+      ["What do bees make?", ["Milk", "Latex", "Honey", "Silk"], 2],
+      ["Which animal is known for changing colour?", ["Tortoise", "Chameleon", "Goat", "Rabbit"], 1],
+      ["What is an animal that eats only plants called?", ["Herbivore", "Parasite", "Carnivore", "Omnivore"], 0],
+      ["Which part of a plant takes in water from soil?", ["Leaf", "Root", "Fruit", "Flower"], 1],
+      ["What does a caterpillar become?", ["Bee", "Butterfly", "Dragonfly", "Beetle"], 1],
+      ["What is a baby goat called?", ["Foal", "Kid", "Cub", "Calf"], 1],
+      ["Which of these is a reptile?", ["Dolphin", "Salamander", "Frog", "Crocodile"], 3],
+      ["Which of these is a mammal?", ["Tuna", "Dolphin", "Octopus", "Shark"], 1],
+      ["Which animal carries its baby in a pouch?", ["Zebra", "Bear", "Monkey", "Kangaroo"], 3],
+      ["How many hearts does an octopus have?", ["2", "4", "3", "1"], 2],
+      ["Which tree is famous for a huge water-storing trunk?", ["Baobab", "Palm", "Pine", "Bamboo"], 0]] },
+    { id: "ng", e: "🇳🇬", n: "Nigeria", c: "#ffc2e0", z: 1, q: [
+      ["What are the colours of Nigeria's flag?", ["Blue and white", "Red and white", "Green and white", "Green and gold"], 2],
+      ["What is Nigeria's currency?", ["Shilling", "Naira", "Cedi", "Rand"], 1],
+      ["How many geopolitical zones does Nigeria have?", ["8", "5", "4", "6"], 3],
+      ["What is the capital of Lagos State?", ["Ikeja", "Ibadan", "Abeokuta", "Akure"], 0],
+      ["Which rock is a famous landmark near Abuja?", ["Zuma Rock", "Idanre Hill", "Olumo Rock", "Aso Stool"], 0],
+      ["Olumo Rock is in which city?", ["Ilorin", "Abeokuta", "Jos", "Ibadan"], 1],
+      ["Which city is famous as the Coal City?", ["Uyo", "Owerri", "Enugu", "Jos"], 2],
+      ["Which state capital is Port Harcourt?", ["Delta", "Rivers", "Cross River", "Bayelsa"], 1],
+      ["What is the capital of Oyo State?", ["Osogbo", "Oyo", "Ibadan", "Ogbomoso"], 2],
+      ["What is the capital of Cross River State?", ["Uyo", "Yenagoa", "Calabar", "Asaba"], 2],
+      ["Yankari is best known as what?", ["Refinery", "Stadium", "Seaport", "Game reserve"], 3],
+      ["The Argungu festival is famous for what?", ["Masquerades", "Wrestling only", "Horse racing", "Fishing"], 3],
+      ["The Osun-Osogbo festival is held in which state?", ["Ondo", "Ogun", "Osun", "Ekiti"], 2],
+      ["Which food is made from cassava?", ["Moi moi", "Amala from yam", "Garri", "Tuwo shinkafa"], 2],
+      ["What is moi moi mainly made from?", ["Corn flour", "Yam", "Beans", "Rice"], 2],
+      ["What is the international dialling code for Nigeria?", ["+227", "+234", "+254", "+233"], 1],
+      ["What is Nigeria's most populous city?", ["Kano", "Port Harcourt", "Abuja", "Lagos"], 3],
+      ["The Obudu resort is in which state?", ["Cross River", "Plateau", "Taraba", "Benue"], 0],
+      ["Which city is famous for its ancient dye pits?", ["Maiduguri", "Sokoto", "Zaria", "Kano"], 3],
+      ["Which colour in the flag stands for peace?", ["Red", "Yellow", "White", "Green"], 2]] }
   ];
   var DEMO = { n: "Ada", k: "bf", demo: 1, q: [
     { t: "What does Ada do first when she wakes up?", o: ["Check WhatsApp", "Scroll TikTok", "Check her bank alert", "Go back to sleep"], c: 3 },
@@ -99,6 +543,10 @@
       var t = VT[i][2][Math.floor(Math.random() * 3)];
       return { e: VT[i][1], t: t.replace(/\{f\}/g, f).replace(/\{c\}/g, c) };
     }
+  }
+  function score(p, f) {
+    var v = p === 100 ? ["🏆", "Perfect score, " + f + "! 👑"] : p >= 80 ? ["😎", "Brilliant, " + f + "! You really know your stuff."] : p >= 60 ? ["🙂", "Nice one, " + f + "!"] : p >= 40 ? ["😬", "Not bad, " + f + ". Room to grow."] : ["📚", "Time to read up, " + f + "!"];
+    return { e: v[0], t: v[1] };
   }
   function valid(d) {
     return d && typeof d.n === "string" && d.n.length <= 40 && Array.isArray(d.q) && d.q.length >= 3 && d.q.length <= 100 &&
@@ -188,10 +636,15 @@
     return d;
   }
   function catGrid() {
-    var g = h("div", "cats");
-    CATS.forEach(function (k) { var b = h("button", "cat"); b.style.background = k.c; b.append(h("span", "", k.e), document.createTextNode(k.n), h("small", "", k.q.length + " questions")); b.onclick = function () { location.hash = "new/" + k.id; }; g.append(b); });
-    var cu = h("button", "cat"); cu.style.background = "#fff"; cu.append(h("span", "", "✏️"), document.createTextNode("Write my own"), h("small", "", "Start blank")); cu.onclick = function () { location.hash = "new/cu"; };
-    g.append(cu); return g;
+    var w = h("div");
+    function tile(e, n, sub, c, to) { var b = h("button", "cat"); b.style.background = c; b.append(h("span", "", e), document.createTextNode(n), h("small", "", sub)); b.onclick = function () { location.hash = "new/" + to; }; return b; }
+    [["🧠 Knowledge quizzes", true], ["💜 About you", false]].forEach(function (s) {
+      var g = h("div", "cats");
+      CATS.forEach(function (k) { if (!!k.z === s[1]) g.append(tile(k.e, k.n, k.q.length + " questions", k.c, k.id)); });
+      if (!s[1]) g.append(tile("✏️", "Write my own", "Start blank", "#fff", "cu"));
+      w.append(h("h3", "s", s[0]), g);
+    });
+    return w;
   }
 
   // ---- screens ----
@@ -244,7 +697,7 @@
 
   function edit(k) {
     wipe();
-    app.append(bk("\u2190 Change category", function () { location.hash = "new"; }), h("h1", "", k ? k.e + " " + k.n : "Your questions ✏️"), h("p", "", "Edit anything. Tick the circle beside the true answer."));
+    app.append(bk("\u2190 Change category", function () { location.hash = "new"; }), h("h1", "", k ? k.e + " " + k.n : "Your questions ✏️"), h("p", "", k && k.z ? "The correct answers are already ticked. Edit, delete or add any question." : "Edit anything. Tick the circle beside the true answer."));
     var nm = h("input"); nm.type = "text"; nm.maxLength = 30; nm.placeholder = "Your first name";
     try { nm.value = localStorage.getItem("vlyne_name") || ""; } catch (e) {}
     var top = h("div", "card"); top.append(h("label", "", "Your name"), nm);
@@ -260,33 +713,33 @@
     var list = h("div", "card"); list.append(h("h2", "", "Your questions"));
     var more = h("div", "card"), msg = h("p", "msg"), qs = k ? k.q : [];
     function num() { list.querySelectorAll(".qb").forEach(function (b, i) { b.querySelector("label").textContent = "Question " + (i + 1); }); }
-    function fill(b, t, o) {
+    function fill(b, t, o, c) {
       b.querySelector("input[type=text]").value = t || "";
-      b.querySelectorAll(".row").forEach(function (r, j) { r.children[0].checked = false; r.children[1].value = (o && o[j]) || ""; });
+      b.querySelectorAll(".row").forEach(function (r, j) { r.children[0].checked = j === c; r.children[1].value = (o && o[j]) || ""; });
     }
-    function add(t, o) {
+    function add(t, o, c) {
       if (list.querySelectorAll(".qb").length >= 100) return;
       var n = ++uid, b = h("div", "qb"), q = h("input"), hd = h("div", "qh"), x = h("button", "x", "\u2715"), s = h("button", "x sw", "\u21bb");
       x.title = "Remove"; x.onclick = function () { b.remove(); num(); };
       s.title = "Swap for another question"; s.onclick = function () {
         var cur = []; list.querySelectorAll(".qb").forEach(function (z) { cur.push(z.querySelector("input[type=text]").value.trim()); });
         var u = qs.filter(function (z) { return cur.indexOf(z[0]) < 0; });
-        if (u.length) { var p = u[Math.floor(Math.random() * u.length)]; fill(b, p[0], p[1]); }
+        if (u.length) { var p = u[Math.floor(Math.random() * u.length)]; fill(b, p[0], p[1], p[2]); }
       };
-      q.type = "text"; q.maxLength = 120; q.placeholder = "Question about you";
-      hd.append(h("label", "", ""), k ? s : document.createTextNode(""), x); b.append(hd, q);
+      q.type = "text"; q.maxLength = 120; q.placeholder = k && k.z ? "Your question" : "Question about you";
+      hd.append(h("label", "", ""), k && !k.z ? s : document.createTextNode(""), x); b.append(hd, q);
       for (var j = 0; j < 4; j++) {
         var r = h("div", "row"), a = h("input"), p = h("input");
         a.type = "radio"; a.name = "c" + n; a.title = "True answer";
         p.type = "text"; p.maxLength = 60; p.placeholder = "Answer option " + (j + 1);
         r.append(a, p); b.append(r);
       }
-      fill(b, t, o); list.append(b); num();
+      fill(b, t, o, c); list.append(b); num();
     }
-    qs.slice(0, 6).forEach(function (x) { add(x[0], x[1]); });
+    (k && k.z ? qs : qs.slice(0, 6)).forEach(function (x) { add(x[0], x[1], x[2]); });
     if (!k) { add(""); add(""); add(""); }
     app.append(top, list);
-    if (qs.length > 6) {
+    if (!(k && k.z) && qs.length > 6) {
       more.append(h("h2", "", "💡 More ideas"), h("p", "note", "Tap to add a question."));
       qs.slice(6).forEach(function (x) { var c = h("button", "chip", x[0]); c.onclick = function () { add(x[0], x[1]); c.remove(); }; more.append(c); });
       app.append(more);
@@ -309,7 +762,7 @@
       if (bad) { msg.textContent = "Check question " + bad + ": add the question, at least two answers, and tick the true one."; return; }
       if (out.length < 3) { msg.textContent = "Add at least 3 complete questions."; return; }
       try { localStorage.setItem("vlyne_name", name); } catch (e) {}
-      var d = { n: name, q: out }; if (k) d.k = k.id;
+      var d = { n: name, q: out }; if (k) d.k = k.id; if (k && k.z) d.z = 1;
       if (!confirm("Are you 18 or older, or do you have a parent or guardian\u2019s permission to make a quiz?")) return; go.textContent = "Making your link..."; go.disabled = true;
       if (!live) return share(d, null);
       save(d, function (id) { if (id) remember(id, name); share(d, id); });
@@ -320,9 +773,10 @@
   function share(d, id) {
     wipe();
     var link = id ? base() + "#" + id : base() + "#q=" + enc(d);
-    var text = chal ? "Hey " + chal.to + ", I scored " + chal.s + "/" + chal.n + " on your Vlyne! Now see if YOU know ME: " + link
+    var text = chal && !d.z ? "Hey " + chal.to + ", I scored " + chal.s + "/" + chal.n + " on your Vlyne! Now see if YOU know ME: " + link
+      : d.z ? "🧠 " + d.n + " made a " + cat(d.k).n + " quiz on Vlyne. Can you beat them? " + link
       : "💜 " + d.n + " made a Vlyne quiz about themselves. Think you know them? Take it here: " + link;
-    app.append(h("div", "big", "🎉"), h("h1", "", "Your Vlyne is ready!"), h("p", "", "Send this link to your friends. Whoever scores highest knows you best."));
+    app.append(h("div", "big", "🎉"), h("h1", "", "Your Vlyne is ready!"), h("p", "", d.z ? "Send this link to your friends and see who scores highest." : "Send this link to your friends. Whoever scores highest knows you best."));
     var c = h("div", "card"), i = h("input"); i.type = "text"; i.readOnly = true; i.value = link; c.append(i);
     var cp = B("Copy link", function () {
       i.select(); if (navigator.clipboard) navigator.clipboard.writeText(link); else document.execCommand("copy");
@@ -342,7 +796,7 @@
     wipe();
     var k = cat(quiz.k), n = h("input"), av = h("div", "av", quiz.n.charAt(0).toUpperCase()), cnt = h("p", "note ctr");
     av.style.background = k ? k.c : "#ffe08a"; n.type = "text"; n.maxLength = 20; n.placeholder = "Your first name";
-    app.append(bk("\u2190 Home", toHome), av, h("p", "inv", "💌 " + quiz.n + " invited you"), h("h1", "ctr", "How well do you know " + quiz.n + "?"));
+    app.append(bk("\u2190 Home", toHome), av, h("p", "inv", "💌 " + quiz.n + " invited you"), h("h1", "ctr", quiz.z && k ? "Can you ace " + quiz.n + "\u2019s " + k.n + " quiz?" : "How well do you know " + quiz.n + "?"));
     var t = h("div", "ctr"); if (k) t.append(h("span", "tag", k.e + " " + k.n + " \u00b7 " + quiz.q.length + " questions")); app.append(t, cnt);
     if (quiz.demo) cnt.textContent = "This is a demo quiz so you can see how it feels.";
     if (qid && live) results(qid, function (L) { if (L && L.length) cnt.textContent = "👥 " + L.length + (L.length > 1 ? " friends have" : " friend has") + " tried this \u00b7 top score " + L[0].s + "/" + L[0].t; });
@@ -371,7 +825,7 @@
     }
     function end() {
       wipe();
-      var n = quiz.q.length, p = Math.round(s / n * 100), v = verdict(p, you, quiz.n), id = qid, cn = quiz.n, demo = quiz.demo;
+      var n = quiz.q.length, p = Math.round(s / n * 100), v = quiz.z ? score(p, you) : verdict(p, you, quiz.n), id = qid, cn = quiz.n, demo = quiz.demo;
       if (!demo) try { localStorage.setItem("vlyne_played", (Number(localStorage.getItem("vlyne_played")) || 0) + 1); } catch (e) {}
       var sc = h("div", "score", "0 / " + n), k = 0;
       app.append(h("p", "note ctr", you + ", you scored"), sc, h("div", "big", v.e), h("p", "v", v.t));
@@ -420,7 +874,7 @@
         app.append(bk("\u2190 Home", toHome), h("div", "big", "📊"), h("h1", "", "Your dashboard"), h("p", "", (k ? k.e + " " : "") + q.n + "\u2019s Vlyne \u00b7 " + q.q.length + " questions"));
         function actions() {
           var wa = h("a", "btn wa", "Share quiz again");
-          wa.href = "https://wa.me/?text=" + encodeURIComponent("Think you know me? Try my Vlyne quiz and see if you can top the leaderboard! " + link);
+          wa.href = "https://wa.me/?text=" + encodeURIComponent((q.z ? "Try my Vlyne quiz and see if you can top the leaderboard! " : "Think you know me? Try my Vlyne quiz and see if you can top the leaderboard! ") + link);
           wa.target = "_blank"; wa.rel = "noopener";
           app.append(wa, B("🔄 Refresh", function () { dash(id); }, "ghost"), B("Home", toHome, "ghost"));
         }
@@ -436,7 +890,7 @@
          ["🏆", top.n, "top scorer: " + top.s + "/" + top.t, "#ffe08a"], ["😅", "Q" + (wi + 1), "most missed question", "#c9f7d4"]].forEach(function (x) {
           var d = h("div", "st"); d.style.background = x[3]; d.append(h("div", "", x[0]), h("b", "", x[1]), h("span", "", x[2])); st.append(d);
         });
-        var lb = h("div", "card"); lb.append(h("h2", "", "🏅 Who knows you best"), h("p", "note", "Tap a friend to see their answers."));
+        var lb = h("div", "card"); lb.append(h("h2", "", q.z ? "🏅 Top scores" : "🏅 Who knows you best"), h("p", "note", "Tap a friend to see their answers."));
         L.forEach(function (r, i) { lb.append(row(r, i, q)); });
         var hq = h("div", "card"); hq.append(h("h2", "", "😅 Most missed: Q" + (wi + 1)), h("p", "", q.q[wi].t));
         app.append(st, lb, hq); actions();
