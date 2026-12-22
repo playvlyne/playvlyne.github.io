@@ -1991,3 +1991,21 @@ handleRouting();
 
 console.log("Vlyne application initialized.");
 console.log("Anime question bank:", validAnimeQuestions.length);
+
+/* Close the mobile menu: ✕ button, tap outside, or Escape */
+const sidebar = document.getElementById("sidebar");
+const closeMenu = () => sidebar?.classList.remove("open");
+
+document.addEventListener("click", event => {
+    if (!sidebar?.classList.contains("open") || event.target.closest("#mobile-menu")) return;
+    const outside = !sidebar.contains(event.target);
+    if (outside || event.target.closest("#sidebar-close")) {
+        event.preventDefault();
+        event.stopPropagation();
+        closeMenu();
+    }
+}, true);
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeMenu();
+});
