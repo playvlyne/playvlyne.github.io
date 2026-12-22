@@ -5,6 +5,7 @@
   var live = FB.key.indexOf("YOUR_") !== 0;
   var API = "https://firestore.googleapis.com/v1/projects/" + FB.project + "/databases/(default)/documents/quizzes";
   var app = null, quiz = null, qid = null, chal = null, uid = 0;
+  var TIMES = [30, 60, 120, 300, 600, 900, 1200, 1800, 2700, 3600];
   var COL = ["#ffe08a", "#bde7ff", "#ffc2e0", "#c9f7d4"];
 
   var CATS = [
@@ -544,7 +545,9 @@
       return { e: VT[i][1], t: t.replace(/\{f\}/g, f).replace(/\{c\}/g, c) };
     }
   }
-  function secs(d) { return [10, 20, 30].indexOf(d.s) > -1 ? d.s : 0; }
+  function secs(d) { return TIMES.indexOf(d.tt) > -1 ? d.tt : 0; }
+  function span(n) { return n < 60 ? n + " seconds" : n === 3600 ? "1 hour" : n / 60 + (n === 60 ? " minute" : " minutes"); }
+  function clock(n) { var m = Math.floor(n / 60), x = n % 60; return m + ":" + (x < 10 ? "0" : "") + x; }
   function score(p, f) {
     var v = p === 100 ? ["🏆", "Perfect score, " + f + "! 👑"] : p >= 80 ? ["😎", "Brilliant, " + f + "! You really know your stuff."] : p >= 60 ? ["🙂", "Nice one, " + f + "!"] : p >= 40 ? ["😬", "Not bad, " + f + ". Room to grow."] : ["📚", "Time to read up, " + f + "!"];
     return { e: v[0], t: v[1] };
@@ -726,9 +729,9 @@
     });
     var list = h("div", "card"); list.append(h("h2", "", "Your questions"));
     var tm = h("select"), tc = h("div", "card");
-    [[0, "No timer"], [10, "10 seconds"], [20, "20 seconds"], [30, "30 seconds"]].forEach(function (x) { var o = h("option", "", x[1]); o.value = x[0]; tm.append(o); });
-    tm.value = k && k.z ? "20" : "0"; tm.setAttribute("aria-label", "Time per question");
-    tc.append(h("h2", "", "⏱ Time per question"), tm);
+    [0].concat(TIMES).forEach(function (x) { var o = h("option", "", x ? span(x) : "No timer"); o.value = x; tm.append(o); });
+    tm.value = k && k.z ? "600" : "0"; tm.setAttribute("aria-label", "Time limit for the whole quiz");
+    tc.append(h("h2", "", "⏱ Time limit for the whole quiz"), tm);
     var more = h("div", "card"), msg = h("p", "msg"), qs = k ? k.q : [];
     function num() { list.querySelectorAll(".qb").forEach(function (b, i) { b.querySelector("label").textContent = "Question " + (i + 1); }); }
     function fill(b, t, o, c) {
@@ -780,7 +783,7 @@
       if (bad) { msg.textContent = "Check question " + bad + ": add the question, at least two answers, and tick the true one."; return; }
       if (out.length < 3) { msg.textContent = "Add at least 3 complete questions."; return; }
       try { localStorage.setItem("vlyne_name", name); } catch (e) {}
-      var d = { n: name, q: out }; if (k) d.k = k.id; if (k && k.z) d.z = 1; if (Number(tm.value)) d.s = Number(tm.value);
+      var d = { n: name, q: out }; if (k) d.k = k.id; if (k && k.z) d.z = 1; if (Number(tm.value)) d.tt = Number(tm.value);
       if (!confirm("Are you 18 or older, or do you have a parent or guardian\u2019s permission to make a quiz?")) return; go.textContent = "Making your link..."; go.disabled = true;
       if (!live) return share(d, null);
       save(d, function (id) { if (id) remember(id, name); share(d, id); });
@@ -815,7 +818,7 @@
     var k = cat(quiz.k), n = h("input"), av = h("div", "av", quiz.n.charAt(0).toUpperCase()), cnt = h("p", "note ctr");
     av.style.background = k ? k.c : "#ffe08a"; n.type = "text"; n.maxLength = 20; n.placeholder = "Your first name";
     app.append(bk("\u2190 Home", toHome), av, h("p", "inv", "💌 " + quiz.n + " invited you"), h("h1", "ctr", quiz.z && k ? "Can you ace " + quiz.n + "\u2019s " + k.n + " quiz?" : "How well do you know " + quiz.n + "?"));
-    var t = h("div", "ctr"); if (k) t.append(h("span", "tag", label(k) + " \u00b7 " + quiz.q.length + " questions" + (secs(quiz) ? " \u00b7 \u23f1 " + secs(quiz) + "s each" : ""))); app.append(t, cnt);
+    var t = h("div", "ctr"); if (k) t.append(h("span", "tag", label(k) + " \u00b7 " + quiz.q.length + " questions" + (secs(quiz) ? " \u00b7 \u23f1 " + span(secs(quiz)) : ""))); app.append(t, cnt);
     if (quiz.demo) cnt.textContent = "This is a demo quiz so you can see how it feels.";
     if (qid && live) results(qid, function (L) { if (L && L.length) cnt.textContent = "👥 " + L.length + (L.length > 1 ? " friends have" : " friend has") + " tried this \u00b7 top score " + L[0].s + "/" + L[0].t; });
     var c = h("div", "card"); c.append(h("label", "", "Your name"), n);
@@ -824,10 +827,10 @@
   }
 
   function play(you) {
-    var i = 0, s = 0, ans = [], tick = null;
+    var i = 0, s = 0, ans = [], tick = null, left = null, limit = secs(quiz), stopAt = Date.now() + limit * 1000, root = app;
     function next() { i++; if (i < quiz.q.length) show(); else end(); }
     function show() {
-      clearInterval(tick); wipe();
+      wipe();
       var q = quiz.q[i], bar = h("div", "bar"), f = h("i"), c = h("div", "card q"), box = h("div", "opts");
       f.style.width = (i / quiz.q.length * 100) + "%"; bar.append(f);
       setTimeout(function () { f.style.width = ((i + .35) / quiz.q.length * 100) + "%"; }, 60);
@@ -835,26 +838,16 @@
       q.o.forEach(function (o, k) {
         var b = h("button", "opt"); b.style.background = COL[k]; b.append(h("b", "", "ABCD"[k]), document.createTextNode(o));
         b.onclick = function () {
-          if (box.classList.contains("done")) return; clearInterval(tick); box.classList.add("done"); b.classList.add("sel"); ans.push(k); if (k === q.c) s++;
+          if (box.classList.contains("done")) return; box.classList.add("done"); b.classList.add("sel"); ans.push(k); if (k === q.c) s++;
           setTimeout(function () { if (box.isConnected) next(); }, 550);
         };
         box.append(b);
       });
       c.append(box); app.append(bk("\u2715 Quit", toHome), bar, h("p", "note", "Question " + (i + 1) + " of " + quiz.q.length), c);
-      var limit = secs(quiz);
-      if (limit) {
-        var left = h("p", "timer", "\u23f1 " + limit + "s"), stopAt = Date.now() + limit * 1000;
-        app.insertBefore(left, c);
-        tick = setInterval(function () {
-          if (!box.isConnected) return clearInterval(tick);
-          var n = Math.max(0, Math.ceil((stopAt - Date.now()) / 1000));
-          left.textContent = "\u23f1 " + n + "s"; left.classList.toggle("low", n <= 5);
-          if (!n) { clearInterval(tick); box.classList.add("done"); ans.push(-1); setTimeout(function () { if (box.isConnected) next(); }, 550); }
-        }, 200);
-      }
+      if (limit) { app.insertBefore(left, c); count(); }
     }
     function end() {
-      wipe();
+      clearInterval(tick); wipe();
       var n = quiz.q.length, p = Math.round(s / n * 100), v = quiz.z ? score(p, you) : verdict(p, you, quiz.n), id = qid, cn = quiz.n, demo = quiz.demo;
       if (!demo) try { localStorage.setItem("vlyne_played", (Number(localStorage.getItem("vlyne_played")) || 0) + 1); } catch (e) {}
       var sc = h("div", "score", "0 / " + n), k = 0;
@@ -890,6 +883,18 @@
         c.append(r);
       });
       app.append(c, B("Make my own Vlyne ✨", function () { chal = null; location.hash = "new"; }, "ghost"), B("Home", toHome, "ghost"));
+    }
+    function count() {
+      var n = Math.max(0, Math.ceil((stopAt - Date.now()) / 1000));
+      left.textContent = "\u23f1 " + clock(n) + " left"; left.classList.toggle("low", n <= 10);
+      return n;
+    }
+    if (limit) {
+      left = h("p", "timer");
+      tick = setInterval(function () {
+        if (!root.isConnected) return clearInterval(tick);
+        if (!count()) { while (ans.length < quiz.q.length) ans.push(-1); end(); }
+      }, 250);
     }
     show();
   }
