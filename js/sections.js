@@ -67,6 +67,59 @@ const HOME_INFO = `
     </div>
   </section>`;
 
+// Category tour. Put your own picture at images/<name>.jpg to replace any card photo.
+// [name, link, emoji, title, text, Wikipedia article for the stand-in picture]
+const TOPICS = [
+    ["football", "#new/fb", "⚽", "Football", "Clubs, legends and big nights.", "Football (ball)"],
+    ["music", "#new/mu", "🎵", "Music", "Artists, hits and lyrics people argue about.", "Microphone"],
+    ["movies", "#new/mv", "🎬", "Movies & TV", "Blockbusters, Nollywood and binge nights.", "Clapperboard"],
+    ["gaming", "#new/gm", "🎮", "Gaming", "For the one who never drops the pad.", "Game controller"],
+    ["science", "#new/sc", "🔬", "Science", "From atoms to planets.", "Laboratory glassware"],
+    ["geography", "#new/ge", "🌍", "Geography", "Capitals, rivers and countries.", "Globe"],
+    ["food", "#new/fd", "🍛", "Food & Naija Life", "Jollof, gist and everyday Naija.", "Jollof rice"],
+    ["friends", "#new/bf", "👯", "Best Friends", "Find out who really knows you.", "High five"]
+];
+
+function topicCard([name, href, emoji, title, text, article]) {
+    const card = el("a", "topic");
+    card.href = href;
+    const art = el("div", "topic-art", emoji);
+    const own = new Image();
+    own.onload = () => {
+        art.style.setProperty("--photo", `url("${own.src}")`);
+        art.classList.add("has-photo");
+    };
+    own.onerror = () => photo(art, article);
+    own.src = `images/${name}.jpg`;
+    const body = el("div", "topic-body");
+    body.append(el("strong", "", title), el("span", "", text), el("em", "", "Make this quiz →"));
+    card.append(art, body);
+    return card;
+}
+
+const ANIME_BAND = `
+  <section class="spotlight">
+    <div class="spotlight-text">
+      <p class="eyebrow">ANIME UNIVERSE</p>
+      <h2>1,000+ anime questions</h2>
+      <p>Pick your level, from Easy to Legendary, and play on your own.</p>
+      <a class="btn btn-primary" href="#quiz">Play the anime quiz</a>
+    </div>
+    <div class="spotlight-art" data-art="Satoru Gojo|Jujutsu Kaisen"><span>🎌</span></div>
+  </section>`;
+
+const FIND = `
+  <section class="home-block">
+    <p class="eyebrow">FIND YOUR WAY</p>
+    <h2>Looking for something?</h2>
+    <p class="lead">Open the menu (☰ on your phone) and pick a spot.</p>
+    <div class="find">
+      <a href="#hub"><b>📚 Quiz Hub</b><span>Browse quizzes and categories.</span></a>
+      <a href="#new"><b>＋ Create Quiz</b><span>24 categories, or write your own questions.</span></a>
+      <a href="#profile"><b>◉ My Profile</b><span>Your quizzes and who answered them.</span></a>
+    </div>
+  </section>`;
+
 export function renderHomePage(view) {
     const hero = el("section", "home-hero lively");
     const make = el("a", "btn btn-primary", "Create a quiz");
@@ -80,7 +133,14 @@ export function renderHomePage(view) {
         return slide;
     }));
     view.replaceChildren(hero);
-    view.insertAdjacentHTML("beforeend", HOME_INFO);
+    const tour = el("section", "home-block");
+    const grid = el("div", "topics");
+    grid.append(...TOPICS.map(topicCard));
+    tour.append(el("p", "eyebrow", "WHAT'S INSIDE"), el("h2", "", "Pick your thing"),
+        el("p", "lead", "A taste of the categories. There are more when you create a quiz."), grid);
+    view.insertAdjacentHTML("beforeend", ANIME_BAND);
+    view.append(tour);
+    view.insertAdjacentHTML("beforeend", FIND + HOME_INFO);
 }
 
 export function renderSection(view, key) {

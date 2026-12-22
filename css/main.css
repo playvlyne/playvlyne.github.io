@@ -282,3 +282,23 @@ img.brand-mark { background: none; object-fit: cover; }
 .company p:not(.eyebrow) { color: var(--muted); }
 .company-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .app-footer > div { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+
+/* HOME CATEGORY TOUR */
+.lead { margin-top: 6px; color: var(--muted); }
+.spotlight { display: flex; flex-wrap: wrap; align-items: stretch; margin-top: 28px; overflow: hidden; border-radius: 26px; background: linear-gradient(120deg, #1b0f45, #3a1778); border: 1px solid var(--border); }
+.spotlight-text { flex: 1 1 300px; display: grid; align-content: center; justify-items: start; gap: 10px; padding: 26px; }
+.spotlight-art { flex: 1 1 260px; position: relative; height: 340px; display: grid; place-items: center; font-size: 5rem; }
+.spotlight-art img { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; border-radius: 0; object-fit: cover; object-position: center 15%; }
+.topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; margin-top: 16px; }
+.topic { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); transition: translate .15s; }
+.topic:hover { translate: 0 -5px; border-color: var(--purple-light); }
+.topic-art { height: 160px; display: grid; place-items: center; font-size: 3.5rem; background: linear-gradient(160deg, #6a30c2, #e0529c); }
+.topic-art.has-photo { font-size: 0; background: var(--photo) center / cover; }
+.topic-body { display: grid; gap: 4px; padding: 14px; }
+.topic-body strong { font: 700 1.1rem var(--heading); }
+.topic-body span { color: var(--muted); font-size: .9rem; }
+.topic-body em { font-style: normal; font-weight: 700; color: var(--gold); }
+.find { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 16px; }
+.find a { display: grid; gap: 4px; padding: 18px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface-2); }
+.find span { color: var(--muted); font-size: .9rem; }
+@media (max-width: 560px) { .topics { grid-template-columns: 1fr 1fr; } .topic-art { height: 110px; } }
