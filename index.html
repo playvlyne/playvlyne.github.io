@@ -189,7 +189,7 @@
         <!-- DYNAMIC PAGE CONTENT -->
         <main class="content" id="view">
 
-            <div class="welcome-section">
+            <div class="welcome-section" data-placeholder>
                 <p class="eyebrow">WELCOME TO VLYNE</p>
                 <h1>Your world of quizzes.</h1>
                 <p>Discover, create and challenge your friends.</p>
@@ -217,6 +217,27 @@
 <!-- TOAST NOTIFICATIONS -->
 <div class="toast" id="toast"></div>
 
+
+<!-- If the app has not started after 5 seconds, say why on screen -->
+<script>
+let scriptError = "";
+addEventListener("error", e => { if (e.message) scriptError = e.message + " (" + e.filename.split("/").pop() + ":" + e.lineno + ")"; });
+setTimeout(async () => {
+    const box = document.querySelector("#view [data-placeholder]");
+    if (!box) return;
+    const report = ["Vlyne did not start. Send a screenshot of this."];
+    for (const file of ["app.js", "sections.js", "content.js", "anime-questions.js"]) {
+        try {
+            const reply = await fetch("./js/" + file, { cache: "no-store" });
+            report.push("js/" + file + ": " + (reply.ok ? "found" : "MISSING (" + reply.status + ")"));
+        } catch { report.push("js/" + file + ": could not be checked"); }
+    }
+    try { await import("./js/app.js?v=13"); } catch (e) { report.push("Error: " + e.message); }
+    if (scriptError) report.push("Error: " + scriptError);
+    box.style.whiteSpace = "pre-line";
+    box.textContent = report.join("\n");
+}, 5000);
+</script>
 
 <!-- APPLICATION JAVASCRIPT -->
 <script type="module" src="js/app.js?v=13"></script>
