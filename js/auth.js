@@ -79,12 +79,12 @@ async function run(task) {
 // Creates the profile once; never stores the password or email
 async function saveProfile(user, fullName, username) {
     const ref = doc(db, "users", user.uid);
-    if (!username && (await getDoc(ref)).exists()) return;
+    if (!username && (await getDoc(ref)).data()?.username) return;
     await setDoc(ref, {
         name: fullName || user.displayName || "Player",
         username: (username || `player_${user.uid.slice(0, 6)}`).toLowerCase(),
         createdAt: serverTimestamp()
-    });
+    }, { merge: true });
 }
 
 form.addEventListener("submit", event => {
@@ -120,7 +120,14 @@ $("[data-swap]").onclick = () => setMode(!creating);
 $("[data-x]").onclick = () => box.close();
 
 button.onclick = () => {
-    if (auth.currentUser) return signOut(auth);
+    if (auth.currentUser) {
+        // Clear this device only once the account has a copy
+        return syncQuizzes(auth.currentUser)
+            .then(() => localStorage.removeItem("vlyne"))
+            .catch(console.warn)
+            .then(() => signOut(auth))
+            .then(() => window.dispatchEvent(new HashChangeEvent("hashchange")));
+    }
     setMode(false);
     box.showModal();
 };
@@ -136,4 +143,17 @@ function showUser(user) {
     button.textContent = user ? "Sign out" : "Sign in";
     if (location.hash === "#profile") window.dispatchEvent(new HashChangeEvent("hashchange"));
 }
-onAuthStateChanged(auth, showUser);
+// Keeps the list of quizzes on the account
+async function syncQuizzes(user) {
+    const ref = doc(db, "users", user.uid);
+    const saved = (await getDoc(ref)).data()?.quizzes || [];
+    let local = [];
+    try { local = JSON.parse(localStorage.getItem("vlyne")) || []; } catch {}
+    const all = [...new Map([...local, ...saved].map(q => [q.id, q])).values()].slice(0, 50);
+    await setDoc(ref, { quizzes: all }, { merge: true });
+    localStorage.setItem("vlyne", JSON.stringify(all));
+    if (location.hash === "#profile") window.dispatchEvent(new HashChangeEvent("hashchange"));
+}
+const sync = () => auth.currentUser && syncQuizzes(auth.currentUser).catch(console.warn);
+window.addEventListener("vlyne-quizzes", sync);
+onAuthStateChanged(auth, user => { showUser(user); sync(); });

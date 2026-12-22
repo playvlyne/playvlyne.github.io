@@ -2676,3 +2676,5 @@ body, .main-area, .topbar { background-color: #0b0418; }
 #fq .av { width: 72px; height: 72px; margin: auto; display: grid; place-items: center; border-radius: 50%; font-size: 32px; color: #140829; }
 #fq .ok { color: #35d07f; } #fq .no, #fq .msg { color: #ff7d95; }
 canvas.cf { position: fixed; inset: 0; z-index: 999; pointer-events: none; }
+
+.my-quiz { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 10px 0; padding: 14px 18px; border: 1px solid #3d1a78; border-radius: 16px; background: #140829; }

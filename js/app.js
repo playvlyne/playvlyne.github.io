@@ -762,6 +762,8 @@ function renderNotifications() {
 
 function renderProfile() {
     const name = getName();
+    let mine = [];
+    try { mine = JSON.parse(localStorage.getItem("vlyne")) || []; } catch {}
     const username = name.toLowerCase().replace(/\s+/g, "");
 
     view.innerHTML = `
@@ -789,27 +791,15 @@ function renderProfile() {
         </div>
 
         <section class="content-section">
-            ${sectionHeading(
-                "Your activity",
-                "Your quizzes and achievements will appear here."
-            )}
-
+            ${sectionHeading("Your quizzes", "Open a dashboard to see who answered.")}
             <div class="stats-grid">
-                <div class="stat-card">
-                    <span class="stat-number">0</span>
-                    <span class="stat-label">Created</span>
-                </div>
-
-                <div class="stat-card">
-                    <span class="stat-number">0</span>
-                    <span class="stat-label">Played</span>
-                </div>
-
-                <div class="stat-card">
-                    <span class="stat-number">0</span>
-                    <span class="stat-label">Friends</span>
-                </div>
+                <div class="stat-card"><span class="stat-number">${mine.length}</span><span class="stat-label">Created</span></div>
+                <div class="stat-card"><span class="stat-number">${Number(localStorage.getItem("vlyne_played")) || 0}</span><span class="stat-label">Played on this device</span></div>
             </div>
+            ${mine.map(q => `<div class="my-quiz"><strong>${escapeHTML(q.n)}’s Vlyne</strong>
+                <a class="btn btn-primary" href="#d=${escapeHTML(q.id)}">Dashboard</a></div>`).join("")
+                || `<p>No quizzes yet. <a href="#new">Create your first one</a>.</p>`}
+            <p class="tiny-note">Not signed in? These are saved only in this browser. Sign in to keep them on your account.</p>
         </section>
     `;
 }

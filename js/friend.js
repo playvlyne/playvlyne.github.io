@@ -108,7 +108,7 @@
       });
   }
   function mine() { try { return JSON.parse(localStorage.getItem("vlyne") || "[]"); } catch (e) { return []; } }
-  function remember(id, n) { try { var l = mine().filter(function (x) { return x.id !== id; }); l.unshift({ id: id, n: n }); localStorage.setItem("vlyne", JSON.stringify(l.slice(0, 15))); } catch (e) {} }
+  function remember(id, n) { try { var l = mine().filter(function (x) { return x.id !== id; }); l.unshift({ id: id, n: n }); localStorage.setItem("vlyne", JSON.stringify(l.slice(0, 50))); window.dispatchEvent(new Event("vlyne-quizzes")); } catch (e) {} }
 
   // ---- database (Firestore REST) ----
   function post(path, obj, cb) {
@@ -332,6 +332,7 @@
     wa.href = "https://wa.me/?text=" + encodeURIComponent(text); wa.target = "_blank"; wa.rel = "noopener";
     c.append(cp, wa); app.append(c);
     if (id) app.append(B("📊 Open my dashboard", function () { location.hash = "d=" + id; }, "gold"));
+    if (id) { var keep = B("🔖 Copy my dashboard link (save it!)", function () { navigator.clipboard.writeText(base() + "#d=" + id); keep.textContent = "Copied! Paste it somewhere safe"; }, "ghost"); app.append(keep); }
     app.append(B("Preview", function () { location.hash = id ? id : "q=" + enc(d); }, "ghost"), B("Home", toHome, "ghost"));
     if (!id) app.append(h("p", "note", "Short links, the leaderboard and the dashboard are switched off, so this link is long. It still works fine."));
     chal = null;
@@ -371,6 +372,7 @@
     function end() {
       wipe();
       var n = quiz.q.length, p = Math.round(s / n * 100), v = verdict(p, you, quiz.n), id = qid, cn = quiz.n, demo = quiz.demo;
+      if (!demo) try { localStorage.setItem("vlyne_played", (Number(localStorage.getItem("vlyne_played")) || 0) + 1); } catch (e) {}
       var sc = h("div", "score", "0 / " + n), k = 0;
       app.append(h("p", "note ctr", you + ", you scored"), sc, h("div", "big", v.e), h("p", "v", v.t));
       var t = setInterval(function () { sc.textContent = (k++) + " / " + n; if (k > s) { clearInterval(t); sc.textContent = s + " / " + n; } }, 120);
