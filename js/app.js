@@ -429,7 +429,7 @@ function drawnArtwork(quiz) {
         return `
             <div class="quiz-card-art art-naija">
                 <span class="art-label">NAIJA CULTURE</span>
-                <div class="art-symbol">🇳🇬</div>
+                <div class="art-symbol"><i class="ng"></i></div>
                 <span class="art-caption">HOW WELL DO YOU KNOW NAIJA?</span>
             </div>
         `;
@@ -594,7 +594,7 @@ function renderHome() {
                 ${categoryCard("⚽", "Sports")}
                 ${categoryCard("🎮", "Gaming")}
                 ${categoryCard("❤️", "Love")}
-                ${categoryCard("🇳🇬", "Naija Life")}
+                ${categoryCard('<i class="ng"></i>', "Naija Life")}
             </div>
 
         </section>
@@ -636,7 +636,7 @@ function renderExplore() {
                 ${categoryCard("🧠", "Science")}
                 ${categoryCard("🌍", "General Knowledge")}
                 ${categoryCard("❤️", "Love")}
-                ${categoryCard("🇳🇬", "Naija Life")}
+                ${categoryCard('<i class="ng"></i>', "Naija Life")}
             </div>
         </section>
 

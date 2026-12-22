@@ -544,6 +544,7 @@
       return { e: VT[i][1], t: t.replace(/\{f\}/g, f).replace(/\{c\}/g, c) };
     }
   }
+  function secs(d) { return [10, 20, 30].indexOf(d.s) > -1 ? d.s : 0; }
   function score(p, f) {
     var v = p === 100 ? ["🏆", "Perfect score, " + f + "! 👑"] : p >= 80 ? ["😎", "Brilliant, " + f + "! You really know your stuff."] : p >= 60 ? ["🙂", "Nice one, " + f + "!"] : p >= 40 ? ["😬", "Not bad, " + f + ". Room to grow."] : ["📚", "Time to read up, " + f + "!"];
     return { e: v[0], t: v[1] };
@@ -635,16 +636,27 @@
     }
     return d;
   }
+  function flag() { return h("i", "ng"); }
+  function label(k) { return (k.id === "ng" ? "" : k.e + " ") + k.n; }
   function catGrid() {
-    var w = h("div");
-    function tile(e, n, sub, c, to) { var b = h("button", "cat"); b.style.background = c; b.append(h("span", "", e), document.createTextNode(n), h("small", "", sub)); b.onclick = function () { location.hash = "new/" + to; }; return b; }
-    [["🧠 Knowledge quizzes", true], ["💜 About you", false]].forEach(function (s) {
-      var g = h("div", "cats");
-      CATS.forEach(function (k) { if (!!k.z === s[1]) g.append(tile(k.e, k.n, k.q.length + " questions", k.c, k.id)); });
-      if (!s[1]) g.append(tile("✏️", "Write my own", "Start blank", "#fff", "cu"));
-      w.append(h("h3", "s", s[0]), g);
-    });
-    return w;
+    var w = h("div", "picker"), find = h("input"), tabs = h("div", "tabs"), g = h("div", "cats"), none = h("p", "note", "No category matches that."), items = [], know = false;
+    function tile(e, n, sub, c, to, z) {
+      var b = h("button", "cat"), ic = h("span", "", e); b.style.background = c;
+      if (to === "ng") { ic.textContent = ""; ic.append(flag()); }
+      b.append(ic, document.createTextNode(n), h("small", "", sub)); b.onclick = function () { location.hash = "new/" + to; };
+      items.push({ b: b, n: n.toLowerCase(), z: z }); g.append(b);
+    }
+    CATS.forEach(function (k) { tile(k.e, k.n, k.q.length + " questions", k.c, k.id, !!k.z); });
+    tile("✏️", "Write my own", "Start blank", "#fff", "cu", false);
+    function show() {
+      var t = find.value.trim().toLowerCase(), found = 0;
+      items.forEach(function (x) { x.b.hidden = t ? x.n.indexOf(t) < 0 : x.z !== know; if (!x.b.hidden) found++; });
+      tabs.hidden = !!t; none.hidden = found > 0;
+      Array.prototype.forEach.call(tabs.children, function (b, i) { b.classList.toggle("on", (i === 1) === know); b.setAttribute("aria-pressed", String((i === 1) === know)); });
+    }
+    ["💜 About you", "🧠 Knowledge"].forEach(function (name, i) { var b = h("button", "chip", name); b.onclick = function () { know = i === 1; show(); }; tabs.append(b); });
+    find.type = "text"; find.placeholder = "Search categories..."; find.setAttribute("aria-label", "Search categories"); find.oninput = show;
+    w.append(find, tabs, g, none); show(); return w;
   }
 
   // ---- screens ----
@@ -680,30 +692,32 @@
 
   function pick() {
     wipe();
-    app.append(bk("\u2190 Home", toHome), h("h1", "", chal ? "Challenge " + chal.to + " back 🔥" : "Pick your vibe 🎨"), h("p", "", "Choose a category for ready-made questions. You can edit every one."), catGrid());
-    var m = live ? mine().slice(0, 6) : [];
+    app.append(bk("\u2190 Home", toHome), h("h1", "", chal ? "Challenge " + chal.to + " back 🔥" : "Pick your vibe 🎨"), h("p", "", "Choose a category for ready-made questions. You can edit every one."));
+    var m = live ? mine() : [];
     if (m.length) {
       var y = h("div", "card"); y.append(h("h2", "", "📊 Your quizzes"));
-      m.forEach(function (x) {
+      var add = function (x) {
         var r = h("div", "stp"), t = h("div", "", x.n + "\u2019s Vlyne"), c = h("small", "", " ...");
         t.append(c); t.style.flex = "1";
         r.append(t, B("Dashboard", function () { location.hash = "d=" + x.id; }, "ghost")); y.append(r);
         results(x.id, function (L) { c.textContent = L ? " \u00b7 " + L.length + " answered" : ""; });
-      });
+      };
+      m.slice(0, 2).forEach(add);
+      if (m.length > 2) { var all = B("Show all " + m.length, function () { all.remove(); m.slice(2).forEach(add); }, "ghost"); y.append(all); }
       app.append(y);
     }
-    
+    app.append(catGrid());
   }
 
   function edit(k) {
     wipe();
-    app.append(bk("\u2190 Change category", function () { location.hash = "new"; }), h("h1", "", k ? k.e + " " + k.n : "Your questions ✏️"), h("p", "", k && k.z ? "The correct answers are already ticked. Edit, delete or add any question." : "Edit anything. Tick the circle beside the true answer."));
+    app.append(bk("\u2190 Change category", function () { location.hash = "new"; }), h("h1", "", k ? label(k) : "Your questions ✏️"), h("p", "", k && k.z ? "The correct answers are already ticked. Edit, delete or add any question." : "Edit anything. Tick the circle beside the true answer."));
     var nm = h("input"); nm.type = "text"; nm.maxLength = 30; nm.placeholder = "Your first name";
     try { nm.value = localStorage.getItem("vlyne_name") || ""; } catch (e) {}
     var top = h("div", "card"); top.append(h("label", "", "Your name"), nm);
     var sw = h("div", "card"); sw.append(h("h2", "", "🔀 Switch category"));
     CATS.concat([{ id: "cu", e: "✏️", n: "Blank" }]).forEach(function (c) {
-      var b = h("button", "chip" + ((k ? k.id : "cu") === c.id ? " on" : ""), c.e + " " + c.n);
+      var b = h("button", "chip" + ((k ? k.id : "cu") === c.id ? " on" : ""), label(c));
       b.onclick = function () {
         if ((k ? k.id : "cu") === c.id) return;
         if (confirm("Switch to " + c.n + "? Your current questions will be replaced.")) { try { localStorage.setItem("vlyne_name", nm.value.trim()); } catch (e) {} location.hash = "new/" + c.id; }
@@ -711,6 +725,10 @@
       sw.append(b);
     });
     var list = h("div", "card"); list.append(h("h2", "", "Your questions"));
+    var tm = h("select"), tc = h("div", "card");
+    [[0, "No timer"], [10, "10 seconds"], [20, "20 seconds"], [30, "30 seconds"]].forEach(function (x) { var o = h("option", "", x[1]); o.value = x[0]; tm.append(o); });
+    tm.value = k && k.z ? "20" : "0"; tm.setAttribute("aria-label", "Time per question");
+    tc.append(h("h2", "", "⏱ Time per question"), tm);
     var more = h("div", "card"), msg = h("p", "msg"), qs = k ? k.q : [];
     function num() { list.querySelectorAll(".qb").forEach(function (b, i) { b.querySelector("label").textContent = "Question " + (i + 1); }); }
     function fill(b, t, o, c) {
@@ -738,7 +756,7 @@
     }
     (k && k.z ? qs : qs.slice(0, 6)).forEach(function (x) { add(x[0], x[1], x[2]); });
     if (!k) { add(""); add(""); add(""); }
-    app.append(top, list);
+    app.append(top, tc, list);
     if (!(k && k.z) && qs.length > 6) {
       more.append(h("h2", "", "💡 More ideas"), h("p", "note", "Tap to add a question."));
       qs.slice(6).forEach(function (x) { var c = h("button", "chip", x[0]); c.onclick = function () { add(x[0], x[1]); c.remove(); }; more.append(c); });
@@ -762,7 +780,7 @@
       if (bad) { msg.textContent = "Check question " + bad + ": add the question, at least two answers, and tick the true one."; return; }
       if (out.length < 3) { msg.textContent = "Add at least 3 complete questions."; return; }
       try { localStorage.setItem("vlyne_name", name); } catch (e) {}
-      var d = { n: name, q: out }; if (k) d.k = k.id; if (k && k.z) d.z = 1;
+      var d = { n: name, q: out }; if (k) d.k = k.id; if (k && k.z) d.z = 1; if (Number(tm.value)) d.s = Number(tm.value);
       if (!confirm("Are you 18 or older, or do you have a parent or guardian\u2019s permission to make a quiz?")) return; go.textContent = "Making your link..."; go.disabled = true;
       if (!live) return share(d, null);
       save(d, function (id) { if (id) remember(id, name); share(d, id); });
@@ -797,7 +815,7 @@
     var k = cat(quiz.k), n = h("input"), av = h("div", "av", quiz.n.charAt(0).toUpperCase()), cnt = h("p", "note ctr");
     av.style.background = k ? k.c : "#ffe08a"; n.type = "text"; n.maxLength = 20; n.placeholder = "Your first name";
     app.append(bk("\u2190 Home", toHome), av, h("p", "inv", "💌 " + quiz.n + " invited you"), h("h1", "ctr", quiz.z && k ? "Can you ace " + quiz.n + "\u2019s " + k.n + " quiz?" : "How well do you know " + quiz.n + "?"));
-    var t = h("div", "ctr"); if (k) t.append(h("span", "tag", k.e + " " + k.n + " \u00b7 " + quiz.q.length + " questions")); app.append(t, cnt);
+    var t = h("div", "ctr"); if (k) t.append(h("span", "tag", label(k) + " \u00b7 " + quiz.q.length + " questions" + (secs(quiz) ? " \u00b7 \u23f1 " + secs(quiz) + "s each" : ""))); app.append(t, cnt);
     if (quiz.demo) cnt.textContent = "This is a demo quiz so you can see how it feels.";
     if (qid && live) results(qid, function (L) { if (L && L.length) cnt.textContent = "👥 " + L.length + (L.length > 1 ? " friends have" : " friend has") + " tried this \u00b7 top score " + L[0].s + "/" + L[0].t; });
     var c = h("div", "card"); c.append(h("label", "", "Your name"), n);
@@ -806,9 +824,10 @@
   }
 
   function play(you) {
-    var i = 0, s = 0, ans = [];
+    var i = 0, s = 0, ans = [], tick = null;
+    function next() { i++; if (i < quiz.q.length) show(); else end(); }
     function show() {
-      wipe();
+      clearInterval(tick); wipe();
       var q = quiz.q[i], bar = h("div", "bar"), f = h("i"), c = h("div", "card q"), box = h("div", "opts");
       f.style.width = (i / quiz.q.length * 100) + "%"; bar.append(f);
       setTimeout(function () { f.style.width = ((i + .35) / quiz.q.length * 100) + "%"; }, 60);
@@ -816,12 +835,23 @@
       q.o.forEach(function (o, k) {
         var b = h("button", "opt"); b.style.background = COL[k]; b.append(h("b", "", "ABCD"[k]), document.createTextNode(o));
         b.onclick = function () {
-          box.classList.add("done"); b.classList.add("sel"); ans.push(k); if (k === q.c) s++;
-          setTimeout(function () { i++; if (i < quiz.q.length) show(); else end(); }, 550);
+          if (box.classList.contains("done")) return; clearInterval(tick); box.classList.add("done"); b.classList.add("sel"); ans.push(k); if (k === q.c) s++;
+          setTimeout(function () { if (box.isConnected) next(); }, 550);
         };
         box.append(b);
       });
       c.append(box); app.append(bk("\u2715 Quit", toHome), bar, h("p", "note", "Question " + (i + 1) + " of " + quiz.q.length), c);
+      var limit = secs(quiz);
+      if (limit) {
+        var left = h("p", "timer", "\u23f1 " + limit + "s"), stopAt = Date.now() + limit * 1000;
+        app.insertBefore(left, c);
+        tick = setInterval(function () {
+          if (!box.isConnected) return clearInterval(tick);
+          var n = Math.max(0, Math.ceil((stopAt - Date.now()) / 1000));
+          left.textContent = "\u23f1 " + n + "s"; left.classList.toggle("low", n <= 5);
+          if (!n) { clearInterval(tick); box.classList.add("done"); ans.push(-1); setTimeout(function () { if (box.isConnected) next(); }, 550); }
+        }, 200);
+      }
     }
     function end() {
       wipe();
@@ -856,7 +886,7 @@
       var c = h("div", "card"); c.append(h("h2", "", "How it went"));
       quiz.q.forEach(function (q, j) {
         var good = ans[j] === q.c, r = h("p", "rev");
-        r.append(h("span", good ? "ok" : "no", good ? "\u2713 " : "\u2717 "), document.createTextNode(q.t + (good ? "" : " You said " + q.o[ans[j]] + ". Answer: " + q.o[q.c] + ".")));
+        r.append(h("span", good ? "ok" : "no", good ? "\u2713 " : "\u2717 "), document.createTextNode(q.t + (good ? "" : (ans[j] < 0 ? " Time ran out." : " You said " + q.o[ans[j]] + ".") + " Answer: " + q.o[q.c] + ".")));
         c.append(r);
       });
       app.append(c, B("Make my own Vlyne ✨", function () { chal = null; location.hash = "new"; }, "ghost"), B("Home", toHome, "ghost"));
@@ -871,7 +901,7 @@
       results(id, function (L, err) {
         wipe();
         var link = base() + "#" + id, k = cat(q.k);
-        app.append(bk("\u2190 Home", toHome), h("div", "big", "📊"), h("h1", "", "Your dashboard"), h("p", "", (k ? k.e + " " : "") + q.n + "\u2019s Vlyne \u00b7 " + q.q.length + " questions"));
+        app.append(bk("\u2190 Home", toHome), h("div", "big", "📊"), h("h1", "", "Your dashboard"), h("p", "", (k && k.id !== "ng" ? k.e + " " : "") + q.n + "\u2019s Vlyne \u00b7 " + q.q.length + " questions"));
         function actions() {
           var wa = h("a", "btn wa", "Share quiz again");
           wa.href = "https://wa.me/?text=" + encodeURIComponent((q.z ? "Try my Vlyne quiz and see if you can top the leaderboard! " : "Think you know me? Try my Vlyne quiz and see if you can top the leaderboard! ") + link);
