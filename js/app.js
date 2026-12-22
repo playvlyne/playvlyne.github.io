@@ -459,6 +459,15 @@ function quizCard(quiz) {
 
                 <h3>${escapeHTML(quiz.title)}</h3>
 
+                <p class="quiz-desc">${({
+                    "Anime": "Enter another world and prove your anime knowledge.",
+                    "Sports": "How well do you know the beautiful game?",
+                    "Love & Relationships": "Know each other better.",
+                    "Movies & TV": "How much of a movie fan are you?",
+                    "Naija Life": "How well do you know Naija?",
+                    "Best Friends": "Find out who really knows you."
+                })[quiz.category] || "See what you know."}</p>
+
                 <div class="quiz-card-meta">
                     <span>By ${escapeHTML(quiz.creator)}</span>
                     <span>${quiz.questions.toLocaleString()} questions</span>
@@ -854,15 +863,7 @@ function getDifficultyPool() {
 
 
 function getSelectedPool() {
-    const { difficulties: chosen, sections } = animeQuizState.settings;
-
-    return chosen.flatMap(difficulty => {
-        const all = validAnimeQuestions.filter(q => q.difficulty === difficulty);
-        const picked = sections[difficulty] || [];
-        if (!picked.length) return all; // no section ticked = whole level
-        const last = getSectionCounts(difficulty);
-        return picked.flatMap(n => all.slice((n - 1) * 50, n === last ? all.length : n * 50));
-    });
+    return getDifficultyPool();
 }
 
 
@@ -934,14 +935,8 @@ function renderAnimeSetup() {
                 </div>
 
                 <div class="anime-setup-heading">
-                    <h2>Sections</h2>
-                    <p><strong>Step 2 (optional):</strong> tap the sections you want. Leave them unticked to use the whole level.</p>
-                </div>
-                <div id="anime-section-options">${renderAnimeSectionOptions()}</div>
-
-                <div class="anime-setup-heading">
                     <h2>Number of questions</h2>
-                    <p><strong>Step 3:</strong> tap how many questions you want.</p>
+                    <p><strong>Step 2:</strong> tap how many questions you want.</p>
                 </div>
 
                 <div class="anime-attempt-grid">
@@ -1045,7 +1040,7 @@ function renderAnimeStartSummary() {
             </strong>
 
             ${pool.length === 0
-                ? `<p>Select at least one difficulty and section.</p>`
+                ? `<p>Tick at least one level.</p>`
                 : amount > pool.length
                     ? `<p>Your attempt will use all ${pool.length} available questions.</p>`
                     : `<p>Your questions will be randomized.</p>`

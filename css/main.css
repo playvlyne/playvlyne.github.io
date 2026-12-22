@@ -2612,3 +2612,10 @@ button:disabled.btn { opacity: .55; cursor: default; }
 .content .category-card:nth-child(even) { background: linear-gradient(135deg,#7a1766,#1b0f33); }
 @keyframes bob { 50% { translate: 0 -14px; } }
 @media (max-width: 720px) { .hero-stack figure { width: 30%; } .hero-stack div { height: 130px; } .hero-stack { width: 100%; flex-basis: auto; } }
+
+/* Full-size quiz pictures */
+.content .quiz-card-art { margin: 0; height: 230px; border-radius: 16px 16px 0 0; }
+.content .quiz-card-art .card-photo { position: absolute !important; inset: 0 !important; width: 100%; height: 100%; margin: 0; z-index: 3; }
+.content .quiz-card-art .card-photo img.anime-character-image { display: block; width: 100% !important; height: 100% !important; max-width: none !important; max-height: none !important; object-fit: cover !important; object-position: center 25%; }
+.content .quiz-card-art .art-label, .content .quiz-card-art .art-caption { display: none; }
+.quiz-desc { margin: 6px 0 12px; opacity: .75; font-size: 14px; }
