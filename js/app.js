@@ -116,9 +116,9 @@ let animeQuizState = {
     timerInterval: null,
     startedAt: null,
     settings: {
-        difficulties: ["easy", "medium", "hard", "expert", "legendary"],
+        difficulties: [],
         sections: {},
-        amount: 50
+        amount: 0
     }
 };
 
@@ -333,7 +333,23 @@ function sectionHeading(title, subtitle, action = "") {
 }
 
 
+const cardPhotos = {
+    "Sports": "Lionel Messi",
+    "Love & Relationships": "The Kiss (Klimt)",
+    "Movies & TV": "Clapperboard",
+    "Naija Life": "Lagos",
+    "Best Friends": "High five"
+};
+
 function quizArtwork(quiz) {
+    const title = cardPhotos[quiz.category];
+    const html = drawnArtwork(quiz);
+    return title
+        ? html.replace('<span class="art-label">', `<div class="card-photo" data-wiki="${escapeHTML(title)}"></div><span class="art-label">`)
+        : html;
+}
+
+function drawnArtwork(quiz) {
     const type = `${quiz.category} ${quiz.title}`.toLowerCase();
 
     if (/anime|manga|naruto|character/.test(type)) {
@@ -531,25 +547,12 @@ function renderHome() {
                 </div>
             </div>
 
-            <div class="hero-art" aria-hidden="true">
-                <svg viewBox="0 0 320 300">
-                    <defs><radialGradient id="aura">
-                        <stop offset="0" stop-color="#d77bff"/>
-                        <stop offset="1" stop-color="#6b20d8" stop-opacity="0"/>
-                    </radialGradient></defs>
-                    <circle class="aura" cx="170" cy="140" r="140" fill="url(#aura)"/>
-                    <path fill="#150a2e" d="M50 300Q70 215 135 200L138 175Q105 150 112 100L90 105L120 70L110 40L150 55L175 20L190 55L235 40L220 75L250 95L222 100Q225 155 195 178L198 200Q270 215 290 300Z"/>
-                    <path class="eye" fill="#f0b3ff" d="M135 118l24 5-18 7zM204 118l-24 5 18 7z"/>
-                </svg>
-                <span class="spark s1">✦</span><span class="spark s2">?</span><span class="spark s3">★</span>
+            <div class="hero-stack">
+                <figure><div data-wiki="Lionel Messi">⚽</div><figcaption><a href="https://en.wikipedia.org/wiki/Lionel_Messi" target="_blank" rel="noopener">Messi</a></figcaption></figure>
+                <figure><div data-art="Satoru Gojo|Jujutsu Kaisen">✦</div><figcaption>Gojo</figcaption></figure>
+                <figure><div data-wiki="Zendaya">🎬</div><figcaption><a href="https://en.wikipedia.org/wiki/Zendaya" target="_blank" rel="noopener">Zendaya</a></figcaption></figure>
             </div>
 
-        </section>
-
-
-        <section class="star-strip">
-            ${["Monkey D. Luffy|One Piece", "Satoru Gojo|Jujutsu Kaisen", "Levi Ackerman|Attack on Titan"].map(pair =>
-                `<figure><div data-art="${pair}">✦</div><figcaption>${pair.split("|")[0]}</figcaption></figure>`).join("")}
         </section>
 
 
@@ -692,6 +695,7 @@ function filterExplore(query) {
         )}
         ${quizGrid(results)}
     `;
+    loadCardArt();
 }
 
 
@@ -850,46 +854,21 @@ function getDifficultyPool() {
 
 
 function getSelectedPool() {
-    let pool = getDifficultyPool();
+    const { difficulties: chosen, sections } = animeQuizState.settings;
 
-    const selectedSections = animeQuizState.settings.sections;
-
-    const activeSections = Object.entries(selectedSections)
-        .filter(([difficulty, sections]) =>
-            animeQuizState.settings.difficulties.includes(difficulty) &&
-            Array.isArray(sections) &&
-            sections.length > 0
-        );
-
-    if (Object.keys(selectedSections).length > 0) {
-        const allowedQuestions = [];
-
-        activeSections.forEach(([difficulty, sections]) => {
-            const difficultyQuestions = validAnimeQuestions.filter(
-                question => question.difficulty === difficulty
-            );
-
-            sections.forEach(section => {
-                const start = (section - 1) * 50;
-                const end = start + 50;
-
-                allowedQuestions.push(
-                    ...difficultyQuestions.slice(start, end)
-                );
-            });
-        });
-
-        pool = allowedQuestions;
-    }
-
-    return pool;
+    return chosen.flatMap(difficulty => {
+        const all = validAnimeQuestions.filter(q => q.difficulty === difficulty);
+        const picked = sections[difficulty] || [];
+        if (!picked.length) return all; // no section ticked = whole level
+        const last = getSectionCounts(difficulty);
+        return picked.flatMap(n => all.slice((n - 1) * 50, n === last ? all.length : n * 50));
+    });
 }
 
 
 function getSectionCounts(difficulty) {
-    const count = getDifficultyCount(difficulty);
-
-    return Math.ceil(count / 50);
+    // A small remainder joins the last section
+    return Math.max(1, Math.round(getDifficultyCount(difficulty) / 50));
 }
 
 
@@ -933,7 +912,7 @@ function renderAnimeSetup() {
 
                 <div class="anime-setup-heading">
                     <h2>Select difficulty</h2>
-                    <p>You can select more than one.</p>
+                    <p><strong>Step 1:</strong> tap a level to tick it. Tap again to untick. You can pick several.</p>
                 </div>
 
                 <div class="anime-difficulty-grid">
@@ -956,13 +935,13 @@ function renderAnimeSetup() {
 
                 <div class="anime-setup-heading">
                     <h2>Sections</h2>
-                    <p>50 questions each. Tap to include or remove.</p>
+                    <p><strong>Step 2 (optional):</strong> tap the sections you want. Leave them unticked to use the whole level.</p>
                 </div>
                 <div id="anime-section-options">${renderAnimeSectionOptions()}</div>
 
                 <div class="anime-setup-heading">
                     <h2>Number of questions</h2>
-                    <p>Choose how long your challenge should be.</p>
+                    <p><strong>Step 3:</strong> tap how many questions you want.</p>
                 </div>
 
                 <div class="anime-attempt-grid">
@@ -1008,12 +987,7 @@ function renderAnimeSectionOptions() {
 
         let selected = animeQuizState.settings.sections[difficulty];
 
-        if (!selected) {
-            selected = Array.from(
-                { length: sectionCount },
-                (_, index) => index + 1
-            );
-        }
+        if (!selected) selected = [];
 
         animeQuizState.settings.sections[difficulty] = selected;
 
@@ -1028,7 +1002,7 @@ function renderAnimeSectionOptions() {
                         const section = index + 1;
                         const active = selected.includes(section);
                         const start = (section - 1) * 50 + 1;
-                        const end = Math.min(section * 50, count);
+                        const end = section === sectionCount ? count : section * 50;
 
                         return `
                             <button
@@ -1055,6 +1029,9 @@ function renderAnimeStartSummary() {
     const amount = animeQuizState.settings.amount;
 
     const possible = Math.min(amount, pool.length);
+    if (!pool.length || !amount) {
+        return `<div class="anime-start-summary"><strong>${!pool.length ? "Tick at least one level to begin." : "Now choose how many questions."}</strong></div>`;
+    }
 
     return `
         <div class="anime-start-summary">
@@ -1120,7 +1097,11 @@ function startAnimeQuiz() {
     const pool = getSelectedPool();
 
     if (!pool.length) {
-        showToast("Select at least one difficulty and section.");
+        showToast("Tick at least one level first.");
+        return;
+    }
+    if (!animeQuizState.settings.amount) {
+        showToast("Choose how many questions.");
         return;
     }
 
@@ -1484,7 +1465,24 @@ function loadAnimeCharacterArtwork(question) {
     if (area && question.character) fillArt(area, question.character, question.anime || "");
 }
 
+async function fillPhoto(area, title) {
+    try {
+        const response = await fetch(
+            `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`);
+        const url = (await response.json()).thumbnail?.source;
+        if (!url || !area.isConnected) return;
+        const img = new Image();
+        img.className = "anime-character-image";
+        img.alt = title;
+        img.onload = () => { if (area.isConnected) area.replaceChildren(img); };
+        img.src = url;
+    } catch (error) {
+        console.warn(`Could not load ${title}:`, error);
+    }
+}
+
 function loadCardArt() {
+    view.querySelectorAll("[data-wiki]").forEach(area => fillPhoto(area, area.dataset.wiki));
     view.querySelectorAll("[data-art]").forEach(area => {
         const [character, anime] = area.dataset.art.split("|");
         fillArt(area, character, anime);
@@ -1801,11 +1799,6 @@ document.addEventListener("click", event => {
         const index = selected.indexOf(difficulty);
 
         if (index >= 0) {
-            if (selected.length === 1) {
-                showToast("Select at least one difficulty.");
-                return;
-            }
-
             selected.splice(index, 1);
         } else {
             selected.push(difficulty);

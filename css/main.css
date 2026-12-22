@@ -2598,3 +2598,17 @@ button:disabled.btn { opacity: .55; cursor: default; }
   .content .anime-options { grid-template-columns: 1fr; }
   .content .anime-character-area { height: 230px; }
 }
+
+/* Hero collage and photos */
+.hero-stack { display: flex; justify-content: center; align-items: center; flex: 0 1 420px; }
+.hero-stack figure { width: 140px; margin: 0 -8px; padding: 6px; border-radius: 18px; background: rgba(255,255,255,.14); text-align: center; font-size: 12px; font-weight: 700; rotate: -8deg; animation: bob 5s ease-in-out infinite; }
+.hero-stack figure:nth-child(2) { rotate: 0deg; scale: 1.15; z-index: 2; animation-delay: -1.6s; }
+.hero-stack figure:nth-child(3) { rotate: 8deg; animation-delay: -3.2s; }
+.hero-stack div { height: 190px; display: grid; place-items: center; overflow: hidden; border-radius: 13px; background: #1b0b3d; font-size: 32px; }
+.hero-stack img.anime-character-image { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; object-position: top; }
+.hero-stack a { color: #fff; }
+.art-label, .art-caption { text-shadow: 0 2px 8px #000; }
+.content .category-card { background: linear-gradient(135deg,#3b1580,#1b0f33); }
+.content .category-card:nth-child(even) { background: linear-gradient(135deg,#7a1766,#1b0f33); }
+@keyframes bob { 50% { translate: 0 -14px; } }
+@media (max-width: 720px) { .hero-stack figure { width: 30%; } .hero-stack div { height: 130px; } .hero-stack { width: 100%; flex-basis: auto; } }
