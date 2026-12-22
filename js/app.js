@@ -543,7 +543,7 @@ function renderHome() {
 
                 <div class="welcome-actions">
 
-                    <a href="classic.html#new"
+                    <a href="#new"
                         class="btn btn-primary">
                         + Create a quiz
                     </a>
@@ -1963,14 +1963,8 @@ document.addEventListener("click", event => {
 function handleRouting() {
     const hash = window.location.hash.replace("#", "").trim();
 
-    if (
-        hash === "new" ||
-        hash.startsWith("q=") ||
-        hash.startsWith("d=")
-    ) {
-        window.location.href = "classic.html" + window.location.hash;
-        return;
-    }
+    // friend.js shows these
+    if (/^(new(\/[a-z]{2})?|q=[\w-]+|(d=)?[a-z0-9]{8})$/.test(hash)) return;
 
     const validRoutes = [
         "home",
