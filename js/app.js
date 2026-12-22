@@ -124,7 +124,7 @@ let animeQuizState = {
 
 let animeImageCache = {};
 try {
-    animeImageCache = JSON.parse(localStorage.getItem("vlyne_art_v1")) || {};
+    animeImageCache = JSON.parse(localStorage.getItem("vlyne_art_v2")) || {};
 } catch { animeImageCache = {}; }
 
 // Same words in any order: "Uzumaki, Naruto" matches "Naruto Uzumaki"
@@ -283,6 +283,7 @@ function navigate(route) {
 
 
 function renderPage(route) {
+    queueMicrotask(loadCardArt);
     switch (route) {
         case "home":
             renderHome();
@@ -339,6 +340,7 @@ function quizArtwork(quiz) {
         return `
             <div class="quiz-card-art art-anime">
                 <span class="art-label">ANIME UNIVERSE</span>
+                <div class="card-photo" data-art="Naruto Uzumaki|Naruto"></div>
 
                 <svg viewBox="0 0 600 270" aria-hidden="true">
                     <circle cx="460" cy="90" r="66"
@@ -381,7 +383,7 @@ function quizArtwork(quiz) {
         return `
             <div class="quiz-card-art art-football">
                 <span class="art-label">THE BEAUTIFUL GAME</span>
-                <div class="art-symbol">⚽</div>
+                <svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="#123d2a"/><path d="M0 130h320v50H0z" fill="#1f7a43"/><circle cx="160" cy="130" r="45" fill="none" stroke="#fff" opacity=".4"/><g stroke="#fff" stroke-width="13" stroke-linecap="round" fill="none"><path d="M140 65l-5 45M135 110l-25 45M135 110l35 15 5 30M140 72l-30 20M140 72l35 12"/></g><circle cx="145" cy="42" r="15" fill="#fff"/><circle cx="220" cy="148" r="17" fill="#fff"/><path d="M220 139l9 7-4 11h-10l-4-11z" fill="#111"/></svg>
                 <span class="art-caption">PROVE YOUR KNOWLEDGE</span>
             </div>
         `;
@@ -401,7 +403,7 @@ function quizArtwork(quiz) {
         return `
             <div class="quiz-card-art art-love">
                 <span class="art-label">LOVE & CONNECTION</span>
-                <div class="art-symbol">♥</div>
+                <svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="#5a1d63"/><circle cx="160" cy="115" r="75" fill="#ff8f7a" opacity=".75"/><g fill="#170a26" stroke="#170a26" stroke-linecap="round"><circle cx="115" cy="62" r="17"/><circle cx="205" cy="68" r="16"/><path d="M98 85h34l-4 55h-26zM205 86l26 62h-52z" stroke-width="6"/><path d="M108 140l-6 35M122 140l8 35M196 148v27M214 148v27M130 92l30 28M195 94l-35 26" stroke-width="9" fill="none"/></g><path d="M160 52c-30-18-14-40 0-24 14-16 30 6 0 24z" fill="#ff5c9a"/></svg>
                 <span class="art-caption">KNOW EACH OTHER BETTER</span>
             </div>
         `;
@@ -545,6 +547,12 @@ function renderHome() {
         </section>
 
 
+        <section class="star-strip">
+            ${["Monkey D. Luffy|One Piece", "Satoru Gojo|Jujutsu Kaisen", "Levi Ackerman|Attack on Titan"].map(pair =>
+                `<figure><div data-art="${pair}">✦</div><figcaption>${pair.split("|")[0]}</figcaption></figure>`).join("")}
+        </section>
+
+
         <section class="stats-grid">
 
             <div class="stat-card">
@@ -583,7 +591,7 @@ function renderHome() {
                     data-navigate="explore">Explore all →</button>`
             )}
 
-            ${quizGrid(quizzes.slice(0, 3))}
+            ${quizGrid([quizzes[2], quizzes[3], quizzes[5]])}
 
         </section>
 
@@ -853,7 +861,7 @@ function getSelectedPool() {
             sections.length > 0
         );
 
-    if (activeSections.length > 0) {
+    if (Object.keys(selectedSections).length > 0) {
         const allowedQuestions = [];
 
         activeSections.forEach(([difficulty, sections]) => {
@@ -903,6 +911,7 @@ function renderAnimeSetup() {
         <section class="anime-setup">
 
             <div class="anime-setup-hero">
+                <div class="hero-face" data-art="Satoru Gojo|Jujutsu Kaisen"></div>
                 <span class="anime-eyebrow">VLYNE ORIGINAL</span>
 
                 <h1>
@@ -944,6 +953,12 @@ function renderAnimeSetup() {
                         `;
                     }).join("")}
                 </div>
+
+                <div class="anime-setup-heading">
+                    <h2>Sections</h2>
+                    <p>50 questions each. Tap to include or remove.</p>
+                </div>
+                <div id="anime-section-options">${renderAnimeSectionOptions()}</div>
 
                 <div class="anime-setup-heading">
                     <h2>Number of questions</h2>
@@ -1403,101 +1418,79 @@ function renderAnimeQuiz() {
 /* ==========================================
    ANIME CHARACTER ARTWORK
 ========================================== */
-async function loadAnimeCharacterArtwork(question) {
-    const character = question.character || "";
-    const anime = question.anime || "";
+// Jikan closed on 1 Oct 2026, so artwork now comes from AniList
+async function findCharacterImage(character, anime) {
+    const key = `${anime}-${character}`.toLowerCase();
+    if (animeImageCache[key]) return animeImageCache[key];
 
-    const area = document.getElementById("anime-character-area");
+    const query = `query ($s: String) { Page(perPage: 15) {
+        characters(search: $s, sort: FAVOURITES_DESC) {
+            name { full alternative } image { large }
+            media(perPage: 8, sort: POPULARITY_DESC) { nodes { title { romaji english } } }
+        } } }`;
+    const ask = () => fetch("https://graphql.anilist.co", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ query, variables: { s: character } })
+    });
 
-    if (!area || !character) return;
-
-    const requestId = ++animeImageRequestId;
-    const cacheKey = `${anime}-${character}`.toLowerCase();
-
-    function showImage(imageURL) {
-        if (requestId !== animeImageRequestId) return;
-
-        const currentArea = document.getElementById("anime-character-area");
-
-        if (!currentArea) return;
-
-        currentArea.innerHTML = `
-            <img
-                src="${escapeHTML(imageURL)}"
-                alt="${escapeHTML(character)}"
-                class="anime-character-image"
-                loading="eager"
-            >
-            <span class="anime-character-name">
-                ${escapeHTML(character)}
-            </span>
-        `;
-
-        const img = currentArea.querySelector("img");
-
-        img.onerror = () => {
-            currentArea.innerHTML = `
-                <div class="anime-character-placeholder">
-                    <span>✦</span>
-                    <strong>${escapeHTML(character)}</strong>
-                    <small>${escapeHTML(anime)}</small>
-                </div>
-            `;
-        };
+    let response = await ask();
+    for (let tries = 0; response.status === 429 && tries < 2; tries++) {
+        await new Promise(done => setTimeout(done, 4000));
+        response = await ask();
     }
+    if (!response.ok) throw new Error(`Image API returned ${response.status}`);
 
-    if (animeImageCache[cacheKey]) {
-        showImage(animeImageCache[cacheKey]);
-        return;
-    }
+    const found = (await response.json()).data?.Page?.characters || [];
+    const words = text => nameKey(String(text || "").replace(/ou|uu/gi, m => m[0])).split(" ");
+    const wanted = words(character);
+    const names = item => [item.name.full, ...(item.name.alternative || [])];
+    const plain = text => String(text || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+    const show = plain(anime.split(":")[0]);
+    const sameShow = item => show && item.media.nodes.some(node =>
+        plain(node.title.english).includes(show) || plain(node.title.romaji).includes(show));
+    const exact = item => names(item).some(n => words(n).join() === wanted.join());
+    const partial = item => names(item).some(n => wanted.every(w => words(n).includes(w)));
 
+    // Prefer the right show; never accept a different name
+    const match = found.find(i => exact(i) && sameShow(i))
+        || found.find(i => partial(i) && sameShow(i))
+        || found.find(exact);
+
+    const url = match?.image?.large;
+    if (!url || url.endsWith("default.jpg")) return null;
+
+    animeImageCache[key] = url;
+    try { localStorage.setItem("vlyne_art_v2", JSON.stringify(animeImageCache)); } catch {}
+    return url;
+}
+
+async function fillArt(area, character, anime) {
     try {
-        const searchURL =
-            `https://api.jikan.moe/v4/characters?q=${encodeURIComponent(character)}&order_by=favorites&sort=desc&limit=15`;
-
-        let response = await fetch(searchURL);
-
-        // The free image service limits how fast we can ask
-        for (let tries = 0; response.status === 429 && tries < 3; tries++) {
-            await new Promise(done => setTimeout(done, 1500));
-            if (requestId !== animeImageRequestId) return;
-            response = await fetch(searchURL);
-        }
-
-        if (!response.ok) {
-            throw new Error(`Image API returned ${response.status}`);
-        }
-
-        const result = await response.json();
-
-        if (requestId !== animeImageRequestId) return;
-
-        const matches = result.data || [];
-
-        // Exact name only, so we never show the wrong character
-        const match = matches.find(item =>
-            nameKey(item.name) === nameKey(character)
-        );
-
-        const imageURL =
-            match?.images?.webp?.image_url ||
-            match?.images?.jpg?.image_url;
-
-        if (!imageURL) {
-            throw new Error("No character image found.");
-        }
-
-        animeImageCache[cacheKey] = imageURL;
-        try {
-            localStorage.setItem("vlyne_art_v1", JSON.stringify(animeImageCache));
-        } catch {}
-
-        showImage(imageURL);
-
+        const url = await findCharacterImage(character, anime);
+        if (!url || !area.isConnected) return;
+        const img = new Image();
+        img.className = "anime-character-image";
+        img.alt = character;
+        img.onload = () => { if (area.isConnected) area.replaceChildren(img); };
+        img.src = url;
     } catch (error) {
         console.warn(`Could not load ${character}:`, error);
     }
 }
+
+function loadAnimeCharacterArtwork(question) {
+    const area = document.getElementById("anime-character-area");
+    if (area && question.character) fillArt(area, question.character, question.anime || "");
+}
+
+function loadCardArt() {
+    view.querySelectorAll("[data-art]").forEach(area => {
+        const [character, anime] = area.dataset.art.split("|");
+        fillArt(area, character, anime);
+    });
+}
+
 
 /* ==========================================
    ANIME QUIZ — ANSWER HANDLER

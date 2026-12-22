@@ -2547,3 +2547,54 @@ button:disabled.btn { opacity: .55; cursor: default; }
 @keyframes rise { from { opacity: 0; translate: 0 18px; } }
 @media (max-width: 720px) { .welcome-section { flex-direction: column; } .hero-art { flex-basis: auto; width: 100%; max-width: 260px; margin: auto; } }
 @media (prefers-reduced-motion: reduce) { .welcome-section, .welcome-section *, .content * { animation: none !important; } }
+
+/* Clear selected state */
+.anime-setup [data-anime-difficulty], .anime-setup [data-anime-amount], .anime-setup [data-anime-section] { border: 2px solid rgba(150,110,255,.35); cursor: pointer; }
+.anime-setup [data-anime-difficulty].active, .anime-setup [data-anime-amount].active, .anime-setup [data-anime-section].active { background: linear-gradient(135deg,#7c2cff,#c02cff) !important; border-color: #fff !important; color: #fff !important; box-shadow: 0 0 0 3px #a855f7; }
+.anime-setup [data-anime-difficulty].active *, .anime-setup [data-anime-section].active { color: #fff !important; }
+.anime-setup button.active::after { content: " ✓"; font-weight: 800; }
+.anime-section-group { margin: 0 0 14px; padding: 14px; border-radius: 16px; background: rgba(124,44,255,.1); }
+.anime-section-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.anime-section-buttons button { padding: 10px 14px; border-radius: 12px; }
+.anime-attempt-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+.anime-attempt-option { padding: 12px 20px; border-radius: 12px; font-weight: 700; }
+/* Pictures */
+.card-photo { position: absolute; inset: 0; z-index: 1; }
+.card-photo img.anime-character-image { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; object-position: top; }
+.art-label, .art-caption { z-index: 2; }
+.star-strip { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin: 20px 0; }
+.star-strip figure { margin: 0; text-align: center; font-weight: 700; }
+.star-strip div { aspect-ratio: 3/4; border-radius: 16px; overflow: hidden; display: grid; place-items: center; background: linear-gradient(160deg,#35147a,#12082a); color: #d9b8ff; }
+.star-strip img.anime-character-image { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; }
+
+/* Anime setup layout */
+.content .anime-setup { max-width: 1100px; margin: auto; }
+.content .anime-setup-hero { position: relative; overflow: hidden; min-height: 260px; padding: 36px 260px 36px 36px; border-radius: 24px; color: #fff; background: linear-gradient(120deg,#14072f,#4c1d95,#86198f); }
+.anime-setup-hero h1 { font-size: clamp(34px,5vw,60px); margin: 8px 0; }
+.anime-setup-hero h1 span { color: #d8a4ff; }
+.hero-face { position: absolute; right: 0; top: 0; bottom: 0; width: 230px; }
+.hero-face img.anime-character-image { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; }
+.anime-bank-count { display: inline-flex; gap: 8px; margin-top: 16px; padding: 10px 16px; border-radius: 99px; background: rgba(255,255,255,.14); }
+.content .anime-setup-content > .anime-setup-heading, .content .anime-setup-heading { margin: 28px 0 12px; }
+.anime-start-summary { display: grid; gap: 6px; margin: 22px 0 14px; padding: 16px 20px; border-left: 4px solid #a855f7; border-radius: 14px; background: #1b1230; }
+.anime-start-summary p { margin: 0; }
+.content .anime-start-button { width: 100%; min-height: 58px; font-size: 18px; }
+/* Quiz screen layout */
+.content .anime-game { max-width: 900px; margin: auto; }
+.anime-game-top, .anime-progress-info, .anime-game-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.anime-back { padding: 10px 16px; border: 1px solid #5b3a99; border-radius: 12px; background: #1b1230; color: #fff; cursor: pointer; }
+.anime-game-header { text-align: center; margin: 14px 0; }
+.content .anime-question-card { padding: 22px; border: 1px solid #6d3fc0; border-radius: 24px; box-shadow: 0 18px 50px rgba(124,44,255,.25); }
+.content .anime-character-area { height: 300px; }
+.content .anime-character-area img.anime-character-image { max-height: 290px; border-radius: 16px; }
+.content .anime-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; margin-top: 18px; }
+.content .anime-options .anime-option { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 66px; margin: 0; padding: 12px 16px; text-align: left; border-radius: 16px; color: #fff; }
+.content .anime-option:not([disabled]):hover { transform: translateY(-3px); border-color: #c084fc; }
+.anime-option-letter { display: grid; place-items: center; flex: 0 0 36px; height: 36px; border-radius: 10px; background: #7c2cff; font-weight: 800; }
+.anime-option-check { margin-left: auto; font-size: 20px; }
+@media (max-width: 720px) {
+  .content .anime-setup-hero { padding: 24px 130px 24px 20px; }
+  .hero-face { width: 115px; }
+  .content .anime-options { grid-template-columns: 1fr; }
+  .content .anime-character-area { height: 230px; }
+}
