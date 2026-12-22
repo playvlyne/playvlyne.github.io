@@ -5,6 +5,7 @@
 ========================================== */
 
 import { animeQuestions } from "./anime-questions.js?v=2";
+import { SECTIONS, renderHomePage, renderSection } from "./sections.js?v=1";
 
 
 /* ==========================================
@@ -248,6 +249,8 @@ function navigate(route) {
 
 function renderPage(route) {
     queueMicrotask(loadCardArt);
+    if (route === "hub") return renderExplore();
+    if (SECTIONS[route]) return renderSection(view, route);
     switch (route) {
         case "home":
             renderHome();
@@ -492,82 +495,10 @@ function categoryCard(icon, name) {
 ========================================== */
 
 function renderHome() {
-    view.innerHTML = `
-
-        <section class="welcome-section">
-
-            <div>
-                <span class="hero-badge">The Ultimate Quiz Platform ★</span>
-
-                <h1>
-                    Welcome to <span class="hero-name">Vlyne.</span>
-                </h1>
-
-                <p>
-                    Discover quizzes, challenge your friends
-                    and see how well you really know each other.
-                </p>
-
-                <div class="welcome-actions">
-
-                    <a href="#new"
-                        class="btn btn-primary">
-                        + Create a quiz
-                    </a>
-
-                    <button class="btn btn-secondary"
-                        data-navigate="explore">
-                        Explore quizzes
-                    </button>
-
-                </div>
-            </div>
-
-            <p class="hero-script">Test. Challenge. Discover.</p>
-
-            <div class="hero-stack">
-                <figure><div data-wiki="Lionel Messi">⚽</div><figcaption><a href="https://en.wikipedia.org/wiki/Lionel_Messi" target="_blank" rel="noopener">Messi</a></figcaption></figure>
-                <figure><div data-art="Satoru Gojo|Jujutsu Kaisen">✦</div><figcaption>Gojo</figcaption></figure>
-                <figure><div data-wiki="Zendaya">🎬</div><figcaption><a href="https://en.wikipedia.org/wiki/Zendaya" target="_blank" rel="noopener">Zendaya</a></figcaption></figure>
-            </div>
-
-        </section>
-
-
-        <section class="content-section">
-
-            ${sectionHeading(
-                "🔥 Featured quizzes",
-                "Pick one and get started.",
-                `<button class="text-button"
-                    data-navigate="explore">Explore all →</button>`
-            )}
-
-            ${quizGrid([quizzes[2], quizzes[3], quizzes[4], quizzes[5], quizzes[1]])}
-
-        </section>
-
-
-        <section class="content-section">
-
-            ${sectionHeading(
-                "Discover something new",
-                "Find quizzes that match your interests."
-            )}
-
-            <div class="category-grid">
-                ${categoryCard("🎌", "Anime")}
-                ${categoryCard("🎬", "Movies & TV")}
-                ${categoryCard("⚽", "Sports")}
-                ${categoryCard("🎮", "Gaming")}
-                ${categoryCard("❤️", "Love")}
-                ${categoryCard('<i class="ng"></i>', "Naija Life")}
-            </div>
-
-        </section>
-
-    `;
+    renderHomePage(view);
 }
+
+
 /* ==========================================
    EXPLORE PAGE
 ========================================== */
@@ -1888,12 +1819,16 @@ function handleRouting() {
         "friends",
         "notifications",
         "profile",
-        "quiz"
+        "quiz",
+        ...Object.keys(SECTIONS)
     ];
 
     const route = validRoutes.includes(hash) ? hash : "home";
 
     currentRoute = route;
+
+    document.querySelectorAll("[data-route]").forEach(link =>
+        link.classList.toggle("active", link.dataset.route === route));
 
     renderPage(route);
 }
