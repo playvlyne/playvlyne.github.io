@@ -1,5 +1,5 @@
 /* Home, the six sections and one player that runs every quiz in content.js */
-import { BANK } from "./content.js?v=1";
+import { BANK } from "./content.js?v=2";
 
 export const SECTIONS = {
     trend: ["🔥", "Trending", "What's popular"],
@@ -8,6 +8,24 @@ export const SECTIONS = {
     hub: ["📚", "Quiz Hub", "What you know"],
     challenge: ["🏆", "Challenge", "What you can achieve"]
 };
+
+// Wikipedia article whose picture each place uses. Change a name to change the photo.
+const PHOTOS = { home: "Friendship", trend: "Concert", subjective: "Conversation", fun: "Carnival", hub: "Library", challenge: "Trophy" };
+
+async function photo(node, title, width = 500) {
+    try {
+        const reply = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`);
+        const small = (await reply.json()).thumbnail?.source;
+        if (!small) return;
+        const img = new Image();
+        img.onload = () => {
+            node.style.setProperty("--photo", `url("${img.src}")`);
+            node.classList.add("has-photo");
+        };
+        img.onerror = () => { if (img.src !== small) img.src = small; };
+        img.src = small.replace(/\/\d+px-/, `/${width}px-`);
+    } catch (error) { console.warn(error); }
+}
 
 function el(tag, cls, text) {
     const node = document.createElement(tag);
@@ -35,7 +53,12 @@ export function renderHomePage(view) {
     hero.append(el("h1", "", "How well do your friends know you?"),
         el("p", "", "Make a quiz about yourself, share the link and see who scores highest."), make);
     const grid = el("div", "tile-grid");
-    for (const [key, [icon, title, text]] of Object.entries(SECTIONS)) grid.append(tile("#" + key, icon, title, text));
+    for (const [key, [icon, title, text]] of Object.entries(SECTIONS)) {
+        const card = tile("#" + key, icon, title, text);
+        photo(card, PHOTOS[key]);
+        grid.append(card);
+    }
+    photo(hero, PHOTOS.home, 960);
     view.replaceChildren(hero, grid);
 }
 
@@ -48,8 +71,10 @@ export function renderSection(view, key) {
     for (const quiz of list) {
         const card = button("tile", "", () => play(view, quiz, key));
         card.append(el("strong", "", quiz.title), el("small", "", `${quiz.questions.length} questions`));
+        photo(card, quiz.photo || PHOTOS[key]);
         grid.append(card);
     }
+    photo(head, PHOTOS[key], 960);
     view.replaceChildren(head, list.length ? grid : el("p", "empty", "New quizzes are on the way."));
 }
 
@@ -70,6 +95,9 @@ function play(view, quiz, key) {
     function ask() {
         const item = quiz.questions[index];
         box.replaceChildren(el("small", "", `${index + 1} of ${quiz.questions.length}`), el("h2", "", item.q));
+        const picture = el("div", "question-photo");
+        box.append(picture);
+        photo(picture, item.photo || quiz.photo || PHOTOS[key], 960);
         item.options.forEach((option, i) => box.append(button("btn btn-secondary", option, () => next(i))));
         if (!quiz.seconds) return;
         let left = quiz.seconds;
