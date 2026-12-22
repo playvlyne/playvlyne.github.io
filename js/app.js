@@ -136,6 +136,14 @@ const validAnimeQuestions = validateAnimeBank();
 
 
 /* ==========================================
+   UNIVERSAL QUIZ BANK REGISTRY
+========================================== */
+
+const quizBanks = {
+    anime: validAnimeQuestions
+};
+
+/* ==========================================
    UTILITIES
 ========================================== */
 
@@ -1016,7 +1024,7 @@ function refreshAnimeSetup() {
    ANIME QUIZ — START ATTEMPT
 ========================================== */
 
-function startAnimeQuiz() {
+ {function startAnimeQuiz()
     const pool = getSelectedPool();
 
     if (!pool.length) {
