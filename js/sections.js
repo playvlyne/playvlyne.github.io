@@ -10,7 +10,7 @@ export const SECTIONS = {
 };
 
 // Wikipedia article whose picture each place uses. Change a name to change the photo.
-const PHOTOS = { home: "Friendship", trend: "Concert", subjective: "Conversation", fun: "Carnival", hub: "Library", challenge: "Trophy" };
+const PHOTOS = { trend: "Concert", subjective: "Conversation", fun: "Carnival", hub: "Library", challenge: "Trophy" };
 
 async function photo(node, title, width = 500) {
     try {
@@ -39,33 +39,48 @@ function button(cls, text, run) {
     node.onclick = run;
     return node;
 }
-function tile(href, icon, title, text) {
-    const a = el("a", "tile");
-    a.href = href;
-    a.append(el("span", "tile-icon", icon), el("strong", "", title), el("small", "", text));
-    return a;
-}
+// Home: the header, how it works, and who makes Vlyne. The sidebar does the navigating.
+const HOME_INFO = `
+  <section class="home-block">
+    <p class="eyebrow">HOW IT WORKS</p>
+    <h2>Three steps. Plenty gist.</h2>
+    <ol class="steps">
+      <li><strong>Create</strong><span>Make a quiz about yourself or a topic you love.</span></li>
+      <li><strong>Share</strong><span>Drop the link on WhatsApp or your group chat.</span></li>
+      <li><strong>Compare</strong><span>Watch the leaderboard and see who really knows you.</span></li>
+    </ol>
+  </section>
+  <section class="home-shout">
+    <h2>Your friends say they know you.<br><em>Make them prove it.</em></h2>
+  </section>
+  <section class="company">
+    <img src="lordsgarden.png" alt="LORDSGARDEN logo" width="88" height="88">
+    <div>
+      <p class="eyebrow">THE COMPANY</p>
+      <h2>Vlyne is built by LORDSGARDEN</h2>
+      <p>We are the Nigerian company behind Vlyne. Got an idea, a problem or a project? Talk to us.</p>
+      <div class="company-links">
+        <a class="btn btn-primary" href="https://lordsgarden.github.io/contact.html" target="_blank" rel="noopener">Talk to LORDSGARDEN</a>
+        <a class="btn btn-secondary" href="https://wa.me/2347019072963" target="_blank" rel="noopener">WhatsApp us</a>
+        <a class="link" href="https://lordsgarden.github.io" target="_blank" rel="noopener">Visit our website →</a>
+      </div>
+    </div>
+  </section>`;
 
 export function renderHomePage(view) {
-    const hero = el("section", "home-hero");
+    const hero = el("section", "home-hero lively");
     const make = el("a", "btn btn-primary", "Create a quiz");
     make.href = "#new";
     hero.append(el("h1", "", "How well do your friends know you?"),
         el("p", "", "Make a quiz about yourself, share the link and see who scores highest."), make);
-    const grid = el("div", "tile-grid");
-    for (const [key, [icon, title, text]] of Object.entries(SECTIONS)) {
-        const card = tile("#" + key, icon, title, text);
-        photo(card, PHOTOS[key]);
-        grid.append(card);
-    }
     // Header slideshow: free Pexels photos (swap the numbers to change them)
-    hero.classList.add("lively");
     hero.prepend(...[13908956, 36752392, 12896324].map(id => {
         const slide = el("div", "slide");
         slide.style.backgroundImage = `url("https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1400")`;
         return slide;
     }));
-    view.replaceChildren(hero, grid);
+    view.replaceChildren(hero);
+    view.insertAdjacentHTML("beforeend", HOME_INFO);
 }
 
 export function renderSection(view, key) {

@@ -5,7 +5,7 @@
 ========================================== */
 
 import { animeQuestions } from "./anime-questions.js?v=2";
-import { SECTIONS, renderHomePage, renderSection } from "./sections.js?v=6";
+import { SECTIONS, renderHomePage, renderSection } from "./sections.js?v=7";
 
 
 /* ==========================================
@@ -496,8 +496,6 @@ function categoryCard(icon, name) {
 
 function renderHome() {
     renderHomePage(view);
-    view.insertAdjacentHTML("beforeend",
-        `<section class="content-section">${sectionHeading("Popular quizzes", "Pick one and challenge your friends")}${quizGrid(quizzes)}</section>`);
 }
 
 
