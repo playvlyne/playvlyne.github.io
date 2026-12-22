@@ -823,11 +823,11 @@
     if (qid && live) results(qid, function (L) { if (L && L.length) cnt.textContent = "👥 " + L.length + (L.length > 1 ? " friends have" : " friend has") + " tried this \u00b7 top score " + L[0].s + "/" + L[0].t; });
     var c = h("div", "card"); c.append(h("label", "", "Your name"), n);
     app.append(c, B("Start 🚀", function () { if (!confirm("Are you 18 or older, or do you have a parent or guardian\u2019s permission to play?")) return; play(n.value.trim() || "A friend"); }, "gold"),
-      h("p", "note", (qid ? "Anyone with this quiz link can see your name, score and answers. " : "") + "Just for fun. For ages 18 and up, or with a parent or guardian\u2019s permission."));
+      h("p", "note", (qid ? "Your name and score will show on the leaderboard. " : "") + "Just for fun. For ages 18 and up, or with a parent or guardian\u2019s permission."));
   }
 
   function play(you) {
-    var i = 0, s = 0, ans = [], tick = null, left = null, limit = secs(quiz), stopAt = Date.now() + limit * 1000, root = app;
+    var began = Date.now(), i = 0, s = 0, ans = [], tick = null, left = null, limit = secs(quiz), stopAt = Date.now() + limit * 1000, root = app;
     function next() { i++; if (i < quiz.q.length) show(); else end(); }
     function show() {
       wipe();
@@ -850,15 +850,21 @@
       clearInterval(tick); wipe();
       var n = quiz.q.length, p = Math.round(s / n * 100), v = quiz.z ? score(p, you) : verdict(p, you, quiz.n), id = qid, cn = quiz.n, demo = quiz.demo;
       if (!demo) try { localStorage.setItem("vlyne_played", (Number(localStorage.getItem("vlyne_played")) || 0) + 1); } catch (e) {}
-      var sc = h("div", "score", "0 / " + n), k = 0;
-      app.append(h("p", "note ctr", you + ", you scored"), sc, h("div", "big", v.e), h("p", "v", v.t));
-      var t = setInterval(function () { sc.textContent = (k++) + " / " + n; if (k > s) { clearInterval(t); sc.textContent = s + " / " + n; } }, 120);
+      var hero = h("div", "hero-result"), ring = h("div", "ring"), sc = h("b", "", "0"), k = 0;
+      var took = Math.round((Date.now() - began) / 1000); if (secs(quiz)) took = Math.min(took, secs(quiz));
+      var inner = h("div"); inner.append(sc, h("small", "", "out of " + n)); ring.append(inner);
+      var chips = h("div", "facts");
+      [["ok", "\u2713 " + s + " right"], ["no", "\u2717 " + (n - s) + " wrong"], ["", "\u23f1 " + clock(took)]].forEach(function (x) { chips.append(h("span", x[0], x[1])); });
+      hero.append(h("p", "who", you + ", you scored"), ring, h("div", "face", v.e), h("p", "v", v.t), chips);
+      app.append(hero);
+      function fill(x) { sc.textContent = x; ring.style.setProperty("--p", Math.round(x / n * 100)); }
+      var t = setInterval(function () { fill(k); if (++k > s) clearInterval(t); }, 120);
       if (p >= 60) confetti();
       var info = { f: you, c: cn, s: s, n: n, e: v.e, v: v.t };
       var wa = h("a", "btn wa", "Send my result");
       wa.href = "https://wa.me/?text=" + encodeURIComponent(you + " scored " + s + "/" + n + " on " + cn + "\u2019s Vlyne " + v.e + " " + v.t + " Think you can beat me? " + location.href);
       wa.target = "_blank"; wa.rel = "noopener";
-      var act = h("div", "ctr");
+      var act = h("div", "actions");
       act.append(B("📸 Result card", function () { shareCard(info, you + " scored " + s + "/" + n + " on " + cn + "\u2019s Vlyne! " + location.href); }, "gold"), wa,
         B("🔥 Challenge " + cn + " back", function () { chal = { to: cn, s: s, n: n }; location.hash = "new"; }, "pink"));
       app.append(act);
@@ -876,11 +882,13 @@
           });
         });
       } else lb.append(h("p", "note", "The leaderboard needs a short quiz link. Ask " + cn + " to share a new one."));
-      var c = h("div", "card"); c.append(h("h2", "", "How it went"));
+      var c = h("div", "card review"); c.append(h("h2", "", "How it went"));
       quiz.q.forEach(function (q, j) {
-        var good = ans[j] === q.c, r = h("p", "rev");
-        r.append(h("span", good ? "ok" : "no", good ? "\u2713 " : "\u2717 "), document.createTextNode(q.t + (good ? "" : (ans[j] < 0 ? " Time ran out." : " You said " + q.o[ans[j]] + ".") + " Answer: " + q.o[q.c] + ".")));
-        c.append(r);
+        var good = ans[j] === q.c, r = h("div", "ans " + (good ? "ok" : "no")), body = h("div");
+        body.append(h("p", "", q.t));
+        if (!good) body.append(h("span", "said", ans[j] < 0 ? "Time ran out" : "You said: " + q.o[ans[j]]));
+        body.append(h("span", "right", (good ? "You got it: " : "Answer: ") + q.o[q.c]));
+        r.append(h("i", "", good ? "\u2713" : "\u2717"), body); c.append(r);
       });
       app.append(c, B("Make my own Vlyne ✨", function () { chal = null; location.hash = "new"; }, "ghost"), B("Home", toHome, "ghost"));
     }
@@ -929,7 +937,7 @@
         L.forEach(function (r, i) { lb.append(row(r, i, q)); });
         var hq = h("div", "card"); hq.append(h("h2", "", "😅 Most missed: Q" + (wi + 1)), h("p", "", q.q[wi].t));
         app.append(st, lb, hq); actions();
-        app.append(h("p", "note", "Names, scores and answers are visible to anyone who has your quiz link, so friends should use first names or nicknames."));
+        app.append(h("p", "note", "Names and scores are visible to people who have your quiz link, so friends should use first names or nicknames."));
       });
     });
   }

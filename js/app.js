@@ -57,8 +57,10 @@ const difficultyLabels = {
 const attemptOptions = [
     50,
     100,
+    150,
     200,
     300,
+    400,
     500,
     750,
     1000
@@ -78,9 +80,9 @@ let animeQuizState = {
     timerInterval: null,
     startedAt: null,
     settings: {
-        difficulties: ["easy"],
+        difficulties: [],
         sections: {},
-        amount: 50
+        amount: 0
     }
 };
 
@@ -134,14 +136,6 @@ function validateAnimeBank() {
 
 const validAnimeQuestions = validateAnimeBank();
 
-
-/* ==========================================
-   UNIVERSAL QUIZ BANK REGISTRY
-========================================== */
-
-const quizBanks = {
-    anime: validAnimeQuestions
-};
 
 /* ==========================================
    UTILITIES
@@ -876,7 +870,7 @@ function renderAnimeSetup() {
                 </div>
 
                 <div class="anime-attempt-grid">
-                    ${attemptOptions.map(amount => `
+                    ${[50, 100, 200, 500, 1000].map(amount => `
                         <button
                             class="anime-attempt-option ${
                                 animeQuizState.settings.amount === amount ? "active" : ""
@@ -1024,7 +1018,7 @@ function refreshAnimeSetup() {
    ANIME QUIZ — START ATTEMPT
 ========================================== */
 
- {function startAnimeQuiz()
+function startAnimeQuiz() {
     const pool = getSelectedPool();
 
     if (!pool.length) {
@@ -1717,27 +1711,7 @@ document.addEventListener("click", event => {
     }
 
     /* Difficulty selection */
-    /* Single difficulty selection */
-/* Single difficulty selection */
-if (target.hasAttribute("data-anime-difficulty")) {
-    const difficulty = target.dataset.animeDifficulty;
-
-    if (!difficulties.includes(difficulty)) return;
-
-    animeQuizState.settings.difficulties = [difficulty];
-
-    refreshAnimeSetup();
-    return;
-}
-    const difficulty = target.dataset.animeDifficulty;
-
-    if (!difficulties.includes(difficulty)) return;
-
-    animeQuizState.settings.difficulties = [difficulty];
-
-    refreshAnimeSetup();
-    return;
-}
+    if (target.hasAttribute("data-anime-difficulty")) {
         const difficulty = target.dataset.animeDifficulty;
 
         if (!difficulties.includes(difficulty)) return;
