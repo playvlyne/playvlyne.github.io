@@ -60,7 +60,7 @@ export function renderHomePage(view) {
     }
     // Header slideshow: free Pexels photos (swap the numbers to change them)
     hero.classList.add("lively");
-    hero.prepend(...[6690659, 936048, 8910365].map(id => {
+    hero.prepend(...[13908956, 36752392, 12896324].map(id => {
         const slide = el("div", "slide");
         slide.style.backgroundImage = `url("https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1400")`;
         return slide;
