@@ -496,6 +496,8 @@ function categoryCard(icon, name) {
 
 function renderHome() {
     renderHomePage(view);
+    view.insertAdjacentHTML("beforeend",
+        `<section class="content-section">${sectionHeading("Popular quizzes", "Pick one and challenge your friends")}${quizGrid(quizzes)}</section>`);
 }
 
 

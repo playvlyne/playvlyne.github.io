@@ -25,7 +25,7 @@
 
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="css/main.css?v=13">
+    <link rel="stylesheet" href="css/main.css?v=14">
 </head>
 
 <body>
@@ -232,7 +232,7 @@ setTimeout(async () => {
             report.push("js/" + file + ": " + (reply.ok ? "found" : "MISSING (" + reply.status + ")"));
         } catch { report.push("js/" + file + ": could not be checked"); }
     }
-    try { await import("./js/app.js?v=13"); } catch (e) { report.push("Error: " + e.message); }
+    try { await import("./js/app.js?v=14"); } catch (e) { report.push("Error: " + e.message); }
     if (scriptError) report.push("Error: " + scriptError);
     box.style.whiteSpace = "pre-line";
     box.textContent = report.join("\n");
@@ -240,7 +240,7 @@ setTimeout(async () => {
 </script>
 
 <!-- APPLICATION JAVASCRIPT -->
-<script type="module" src="js/app.js?v=13"></script>
+<script type="module" src="js/app.js?v=14"></script>
 <script type="module" src="js/auth.js?v=7"></script>
 <script type="module" src="js/profile.js?v=1"></script>
 <script defer src="js/friend.js?v=9"></script>
