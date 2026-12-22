@@ -123,6 +123,16 @@ let animeQuizState = {
 };
 
 let animeImageCache = {};
+try {
+    animeImageCache = JSON.parse(localStorage.getItem("vlyne_art_v1")) || {};
+} catch { animeImageCache = {}; }
+
+// Same words in any order: "Uzumaki, Naruto" matches "Naruto Uzumaki"
+function nameKey(name) {
+    return String(name || "").toLowerCase()
+        .replace(/\(.*?\)/g, "")
+        .split(/[^a-z0-9]+/).filter(Boolean).sort().join(" ");
+}
 let animeImageRequestId = 0;
 
 
@@ -519,10 +529,17 @@ function renderHome() {
                 </div>
             </div>
 
-            <div class="welcome-decoration">
-                <div class="decoration-card decoration-one">🧠</div>
-                <div class="decoration-card decoration-two">⚡</div>
-                <div class="decoration-card decoration-three">🎯</div>
+            <div class="hero-art" aria-hidden="true">
+                <svg viewBox="0 0 320 300">
+                    <defs><radialGradient id="aura">
+                        <stop offset="0" stop-color="#d77bff"/>
+                        <stop offset="1" stop-color="#6b20d8" stop-opacity="0"/>
+                    </radialGradient></defs>
+                    <circle class="aura" cx="170" cy="140" r="140" fill="url(#aura)"/>
+                    <path fill="#150a2e" d="M50 300Q70 215 135 200L138 175Q105 150 112 100L90 105L120 70L110 40L150 55L175 20L190 55L235 40L220 75L250 95L222 100Q225 155 195 178L198 200Q270 215 290 300Z"/>
+                    <path class="eye" fill="#f0b3ff" d="M135 118l24 5-18 7zM204 118l-24 5 18 7z"/>
+                </svg>
+                <span class="spark s1">✦</span><span class="spark s2">?</span><span class="spark s3">★</span>
             </div>
 
         </section>
@@ -1436,9 +1453,16 @@ async function loadAnimeCharacterArtwork(question) {
 
     try {
         const searchURL =
-            `https://api.jikan.moe/v4/characters?q=${encodeURIComponent(character)}&limit=5`;
+            `https://api.jikan.moe/v4/characters?q=${encodeURIComponent(character)}&order_by=favorites&sort=desc&limit=15`;
 
-        const response = await fetch(searchURL);
+        let response = await fetch(searchURL);
+
+        // The free image service limits how fast we can ask
+        for (let tries = 0; response.status === 429 && tries < 3; tries++) {
+            await new Promise(done => setTimeout(done, 1500));
+            if (requestId !== animeImageRequestId) return;
+            response = await fetch(searchURL);
+        }
 
         if (!response.ok) {
             throw new Error(`Image API returned ${response.status}`);
@@ -1450,10 +1474,10 @@ async function loadAnimeCharacterArtwork(question) {
 
         const matches = result.data || [];
 
-        const match =
-            matches.find(item =>
-                item.name?.toLowerCase() === character.toLowerCase()
-            ) || matches[0];
+        // Exact name only, so we never show the wrong character
+        const match = matches.find(item =>
+            nameKey(item.name) === nameKey(character)
+        );
 
         const imageURL =
             match?.images?.webp?.image_url ||
@@ -1464,6 +1488,9 @@ async function loadAnimeCharacterArtwork(question) {
         }
 
         animeImageCache[cacheKey] = imageURL;
+        try {
+            localStorage.setItem("vlyne_art_v1", JSON.stringify(animeImageCache));
+        } catch {}
 
         showImage(imageURL);
 
