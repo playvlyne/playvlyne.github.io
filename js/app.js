@@ -439,12 +439,9 @@ function quizCard(quiz) {
                 <div class="quiz-card-footer">
                     <span>▶ ${quiz.plays.toLocaleString()} plays</span>
 
-                    <button
-                        class="btn btn-small btn-primary"
-                        data-play-quiz="${escapeHTML(quiz.title)}">
-
-                        Play
-                    </button>
+                    ${quiz.category === "Anime"
+                        ? `<button class="btn btn-small btn-primary" data-play-quiz="anime">Play</button>`
+                        : `<button class="btn btn-small btn-secondary" disabled>Coming soon</button>`}
                 </div>
 
             </div>
@@ -920,7 +917,7 @@ function renderAnimeSetup() {
 
                         return `
                             <button
-                                class="anime-difficulty-card ${active ? "selected" : ""}"
+                                class="anime-difficulty-card ${active ? "active" : ""}"
                                 data-anime-difficulty="${difficulty}">
 
                                 <strong>${difficultyLabels[difficulty]}</strong>
@@ -940,7 +937,7 @@ function renderAnimeSetup() {
                     ${[50, 100, 200, 500, 1000].map(amount => `
                         <button
                             class="anime-attempt-option ${
-                                animeQuizState.settings.amount === amount ? "selected" : ""
+                                animeQuizState.settings.amount === amount ? "active" : ""
                             }"
                             data-anime-amount="${amount}">
                             ${amount.toLocaleString()}
@@ -1003,7 +1000,7 @@ function renderAnimeSectionOptions() {
 
                         return `
                             <button
-                                class="anime-section-option ${active ? "selected" : ""}"
+                                class="anime-section-option ${active ? "active" : ""}"
                                 data-anime-section="${difficulty}:${section}">
 
                                 ${start}–${end}
@@ -1065,20 +1062,17 @@ function refreshAnimeSetup() {
     document.querySelectorAll("[data-anime-difficulty]")
         .forEach(button => {
             button.classList.toggle(
-                "selected",
+                "active",
                 animeQuizState.settings.difficulties.includes(
                     button.dataset.animeDifficulty
                 )
             );
-
-            button.querySelector(".difficulty-indicator").textContent =
-                button.classList.contains("selected") ? "✓" : "+";
         });
 
     document.querySelectorAll("[data-anime-amount]")
         .forEach(button => {
             button.classList.toggle(
-                "selected",
+                "active",
                 Number(button.dataset.animeAmount) ===
                     animeQuizState.settings.amount
             );
@@ -1103,7 +1097,14 @@ function startAnimeQuiz() {
         pool.length
     );
 
-    animeQuizState.questions = shuffleArray(pool).slice(0, amount);
+    animeQuizState.questions = shuffleArray(pool).slice(0, amount).map(question => {
+        const order = shuffleArray([0, 1, 2, 3]);
+        return {
+            ...question,
+            options: order.map(i => question.options[i]),
+            answer: order.indexOf(question.answer)
+        };
+    });
 
     animeQuizState.index = 0;
     animeQuizState.score = 0;
@@ -1966,10 +1967,10 @@ document.addEventListener("click", event => {
         return;
     }
 
-    const menu = event.target.closest("[data-mobile-menu]");
+    const menu = event.target.closest("#mobile-menu");
 
     if (menu) {
-        document.body.classList.toggle("mobile-menu-open");
+        document.getElementById("sidebar")?.classList.toggle("open");
     }
 });
 

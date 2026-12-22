@@ -2523,3 +2523,8 @@ button:active,
         flex-direction: column;
     }
 }
+
+/* Answer feedback */
+.anime-option.answer-correct { border: 2px solid #35d07f; background: rgba(53,208,127,.2); }
+.anime-option.answer-wrong { border: 2px solid #ff5c7a; background: rgba(255,92,122,.2); }
+button:disabled.btn { opacity: .55; cursor: default; }
