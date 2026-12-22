@@ -1911,3 +1911,609 @@ button:active,
         font-size: 8px;
     }
 }
+/* ==========================================
+   VLYNE — ANIME QUIZ EXPERIENCE
+   LORDSGARDEN
+========================================== */
+
+/* ANIME QUIZ SETUP */
+
+.anime-setup,
+.anime-game,
+.anime-results {
+    width: 100%;
+    max-width: 1050px;
+    margin: 0 auto;
+    animation: vlyneFadeUp .5s ease both;
+}
+
+.anime-setup-header {
+    margin-bottom: 30px;
+}
+
+.anime-setup-header h1 {
+    margin: 12px 0;
+    font-size: clamp(30px, 5vw, 43px);
+}
+
+.anime-setup-header p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* DIFFICULTY CARDS */
+
+.anime-difficulty-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    margin: 22px 0 30px;
+}
+
+.anime-difficulty-card,
+.anime-setup [data-anime-difficulty] {
+    position: relative;
+    min-height: 105px;
+    padding: 17px 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: linear-gradient(145deg, #211832, #151020);
+    color: white;
+    text-align: left;
+    transition: .25s ease;
+}
+
+.anime-difficulty-card:hover,
+.anime-setup [data-anime-difficulty]:hover {
+    transform: translateY(-4px);
+    border-color: var(--purple);
+}
+
+.anime-difficulty-card.active,
+.anime-setup [data-anime-difficulty].active,
+.anime-setup [data-anime-difficulty][aria-pressed="true"] {
+    border-color: var(--purple-light);
+    background: linear-gradient(145deg, #382253, #211532);
+    box-shadow: 0 0 22px rgba(152,101,255,.17);
+}
+
+.anime-difficulty-card strong {
+    display: block;
+    margin-bottom: 7px;
+    font-family: var(--heading);
+    font-size: 13px;
+}
+
+.anime-difficulty-card span {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+/* SECTION SELECTION */
+
+.anime-section-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 15px 0 28px;
+}
+
+.anime-setup [data-anime-section] {
+    min-height: 42px;
+    padding: 9px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 11px;
+    transition: .2s ease;
+}
+
+.anime-setup [data-anime-section]:hover {
+    border-color: var(--purple);
+    color: white;
+}
+
+.anime-setup [data-anime-section].active,
+.anime-setup [data-anime-section][aria-pressed="true"] {
+    border-color: var(--purple);
+    background: rgba(152,101,255,.17);
+    color: white;
+}
+
+/* ATTEMPT AMOUNTS */
+
+.anime-amount-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.anime-setup [data-anime-amount] {
+    min-height: 43px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: white;
+    font-weight: 700;
+    transition: .2s ease;
+}
+
+.anime-setup [data-anime-amount]:hover,
+.anime-setup [data-anime-amount].active,
+.anime-setup [data-anime-amount][aria-pressed="true"] {
+    border-color: var(--purple);
+    background: rgba(152,101,255,.17);
+    color: var(--purple-light);
+}
+
+.anime-setup input {
+    min-height: 43px;
+    padding: 0 13px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: white;
+}
+
+.anime-setup input:focus {
+    border-color: var(--purple);
+    outline: none;
+}
+
+/* SETUP PANELS */
+
+.anime-setup-panel {
+    padding: 23px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    background: linear-gradient(145deg, #1c152c, #130e20);
+}
+
+.anime-setup-panel h2 {
+    margin-bottom: 8px;
+    font-size: 17px;
+}
+
+.anime-setup-panel > p {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.anime-setup-summary {
+    padding: 18px;
+    margin: 20px 0;
+    border: 1px solid rgba(152,101,255,.2);
+    border-radius: 13px;
+    background: rgba(152,101,255,.07);
+}
+
+.anime-setup-summary strong {
+    color: var(--purple-light);
+}
+
+.anime-setup button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+/* GAME SCREEN */
+
+.anime-game {
+    max-width: 950px;
+}
+
+.anime-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.anime-progress {
+    width: 100%;
+    height: 7px;
+    overflow: hidden;
+    margin: 15px 0 25px;
+    border-radius: 20px;
+    background: var(--surface-3);
+}
+
+.anime-progress-bar {
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--purple), var(--pink));
+    box-shadow: 0 0 15px rgba(152,101,255,.5);
+    transition: width .4s ease;
+}
+
+/* CHARACTER ARTWORK */
+
+.anime-character-area {
+    position: relative;
+    min-height: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-bottom: 23px;
+    border: 1px solid rgba(152,101,255,.2);
+    border-radius: 20px;
+    background:
+        radial-gradient(circle at 50% 50%, rgba(152,101,255,.2), transparent 65%),
+        linear-gradient(135deg, #241638, #120d20);
+}
+
+.anime-character-area::before,
+.anime-character-area::after {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border: 1px solid rgba(185,154,255,.12);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.anime-character-area::after {
+    width: 250px;
+    height: 250px;
+}
+
+.anime-character-image {
+    position: relative;
+    z-index: 1;
+    max-width: 90%;
+    max-height: 260px;
+    object-fit: contain;
+    filter: drop-shadow(0 12px 25px rgba(0,0,0,.45));
+    animation: animeCharacterEnter .6s ease both;
+}
+
+@keyframes animeCharacterEnter {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(.94);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* QUESTION CARD */
+
+.anime-question-card {
+    padding: 27px;
+    border: 1px solid var(--border);
+    border-radius: 19px;
+    background: linear-gradient(145deg, #1d162e, #130e20);
+    box-shadow: 0 15px 40px rgba(0,0,0,.16);
+}
+
+.anime-question-card h2 {
+    margin: 13px 0 24px;
+    font-size: clamp(19px, 3vw, 26px);
+    line-height: 1.5;
+}
+
+/* ANSWER OPTIONS */
+
+.anime-answer-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.anime-answer,
+.anime-game [data-anime-answer] {
+    min-height: 65px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 14px 17px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #1a1428;
+    color: white;
+    font-size: 12px;
+    text-align: left;
+    transition: .2s ease;
+}
+
+.anime-answer:hover,
+.anime-game [data-anime-answer]:hover:not(:disabled) {
+    transform: translateY(-2px);
+    border-color: var(--purple);
+    background: rgba(152,101,255,.12);
+}
+
+.anime-game [data-anime-answer]:disabled {
+    cursor: default;
+    opacity: 1;
+}
+
+.anime-game [data-anime-answer].correct {
+    border-color: var(--green);
+    background: rgba(91,214,160,.12);
+}
+
+.anime-game [data-anime-answer].incorrect {
+    border-color: #f06d83;
+    background: rgba(240,109,131,.12);
+}
+
+/* FEEDBACK */
+
+.anime-feedback {
+    padding: 17px;
+    margin-top: 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    animation: vlyneFadeUp .3s ease both;
+}
+
+.anime-feedback.correct {
+    border-color: rgba(91,214,160,.4);
+}
+
+.anime-feedback.incorrect {
+    border-color: rgba(240,109,131,.4);
+}
+
+.anime-feedback p {
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* GAME CONTROLS */
+
+.anime-game-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 23px;
+}
+
+/* RESULTS */
+
+.anime-results-header {
+    margin-bottom: 27px;
+    text-align: center;
+}
+
+.anime-results-header h1 {
+    margin: 12px 0;
+    color: var(--purple-light);
+}
+
+.anime-results-header p {
+    color: var(--muted);
+}
+
+.anime-score-card {
+    padding: 30px;
+    margin-bottom: 22px;
+    border: 1px solid rgba(152,101,255,.25);
+    border-radius: 21px;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(152,101,255,.2), transparent 60%),
+        linear-gradient(145deg, #211832, #130e20);
+    text-align: center;
+}
+
+.anime-score-circle {
+    width: 155px;
+    height: 155px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 25px;
+    border: 7px solid rgba(152,101,255,.35);
+    border-radius: 50%;
+    box-shadow: 0 0 35px rgba(152,101,255,.15);
+}
+
+.anime-score-circle strong {
+    font-family: var(--heading);
+    font-size: 37px;
+}
+
+.anime-score-circle span {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.anime-score-details {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.anime-score-details > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.anime-score-details strong {
+    font-family: var(--heading);
+    font-size: 23px;
+}
+
+.anime-score-details span {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+/* DIFFICULTY BREAKDOWN */
+
+.anime-results-breakdown,
+.anime-review {
+    padding: 23px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    background: var(--surface);
+}
+
+.anime-results-breakdown h2,
+.anime-review h2 {
+    margin-bottom: 20px;
+}
+
+.anime-breakdown-row {
+    margin-bottom: 17px;
+}
+
+.anime-breakdown-row > div:first-child {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 9px;
+    font-size: 11px;
+}
+
+.anime-breakdown-row span {
+    color: var(--muted);
+}
+
+.anime-breakdown-track {
+    height: 7px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--surface-3);
+}
+
+.anime-breakdown-track > div {
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--purple), var(--pink));
+}
+
+/* ANSWER REVIEW */
+
+.anime-review-item {
+    padding: 14px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: var(--surface-2);
+}
+
+.anime-review-item summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    font-size: 11px;
+    list-style-position: inside;
+}
+
+.anime-review-item summary strong {
+    flex-shrink: 0;
+}
+
+.anime-review-item .correct {
+    color: var(--green);
+}
+
+.anime-review-item .incorrect {
+    color: #f06d83;
+}
+
+.anime-review-content {
+    padding: 15px 5px 3px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.anime-review-content p {
+    margin-bottom: 9px;
+}
+
+.anime-review-content strong {
+    color: white;
+}
+
+.anime-review-content small {
+    color: var(--purple-light);
+}
+
+/* RESULTS BUTTONS */
+
+.anime-results-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+    .anime-difficulty-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .anime-amount-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 550px) {
+    .anime-difficulty-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .anime-section-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .anime-answer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .anime-question-card {
+        padding: 19px;
+    }
+
+    .anime-character-area {
+        min-height: 190px;
+    }
+
+    .anime-character-image {
+        max-height: 210px;
+    }
+
+    .anime-score-card {
+        padding: 22px 14px;
+    }
+
+    .anime-score-details {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 20px;
+    }
+
+    .anime-results-actions {
+        flex-direction: column;
+    }
+
+    .anime-results-actions button {
+        width: 100%;
+    }
+
+    .anime-game-actions {
+        flex-direction: column;
+    }
+}
