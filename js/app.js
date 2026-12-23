@@ -4,9 +4,8 @@
    Rebuilt Application
 ========================================== */
 
-import { animeQuestions } from "./anime-questions.js?v=2";
-import { SECTIONS, renderHomePage, renderSection, play } from "./sections.js?v=14";
-import { renderHub, playCategory } from "./hub.js?v=4";
+import { SECTIONS, renderHomePage, renderSection, play } from "./sections.js?v=15";
+import { renderHub, playCategory } from "./hub.js?v=5";
 
 
 /* ==========================================
@@ -106,10 +105,10 @@ let animeImageRequestId = 0;
    VALIDATE QUESTION BANK
 ========================================== */
 
-function validateAnimeBank() {
+function validateAnimeBank(animeQuestions) {
     if (!Array.isArray(animeQuestions)) {
         console.error("Vlyne: Anime question bank is not an array.");
-        return false;
+        return [];
     }
 
     const validQuestions = animeQuestions.filter(question =>
@@ -136,7 +135,13 @@ function validateAnimeBank() {
     return validQuestions;
 }
 
-const validAnimeQuestions = validateAnimeBank();
+let validAnimeQuestions = [];
+
+// The bank is large, so it is only downloaded when someone plays anime
+async function loadAnimeBank() {
+    const { animeQuestions } = await import("./anime-questions.js?v=2");
+    validAnimeQuestions = validateAnimeBank(animeQuestions);
+}
 
 
 /* ==========================================
@@ -206,7 +211,7 @@ function showToast(message) {
 function updateUserDisplay() {
     const name = getName();
 
-    const miniName = document.getElementById("mini-profile-name");
+    const miniName = document.getElementById("mini-name");
     const miniAvatar = document.getElementById("mini-avatar");
     const topAvatar = document.getElementById("top-profile");
 
@@ -254,6 +259,13 @@ function navigate(route) {
 function renderPage(route) {
     stopAnimeTimer();
     queueMicrotask(loadCardArt);
+    if ((route === "quiz" || route === "play/nr") && !validAnimeQuestions.length) {
+        view.textContent = "Loading anime questions...";
+        loadAnimeBank()
+            .then(() => { if (currentRoute === route && validAnimeQuestions.length) renderPage(route); })
+            .catch(() => { if (currentRoute === route) view.textContent = "Could not load the questions. Check your connection and refresh."; });
+        return;
+    }
     if (route === "play/nr") return play(view, {
         title: "How Well Do You Know Naruto?", direct: true, back: () => { location.hash = "trend"; },
         questions: shuffleArray(validAnimeQuestions.filter(q => q.anime === "Naruto")).slice(0, 10)
@@ -451,7 +463,7 @@ function quizCard(quiz) {
 
                 <div class="quiz-card-meta">
                     <span>By Vlyne</span>
-                    <span>${(quiz.questions || validAnimeQuestions.length).toLocaleString()} questions</span>
+                    <span>${(quiz.questions || "980+").toLocaleString()} questions</span>
                 </div>
 
                 <div class="quiz-card-footer">
@@ -459,7 +471,7 @@ function quizCard(quiz) {
 
                     ${quiz.category === "Anime"
                         ? `<button class="btn btn-small btn-primary" data-play-quiz="anime">Play</button>`
-                        : `<a class="btn btn-small play-btn" href="#play/${quiz.make}">▶ Play this quiz</a>
+                        : `${["bf", "lv"].includes(quiz.make) ? "" : `<a class="btn btn-small play-btn" href="#play/${quiz.make}">▶ Play this quiz</a>`}
                            <a class="btn btn-small btn-secondary" href="#new/${quiz.make}">Make this quiz</a>`}
                     ${quiz.category === "Anime" ? `<a class="btn btn-small btn-secondary" href="#new/an">Make this quiz</a>` : ""}
                 </div>
@@ -714,7 +726,7 @@ function renderProfile() {
             </div>
             ${mine.map(q => `<div class="my-quiz"><strong>${escapeHTML(q.n)}’s Vlyne</strong>
                 <a class="btn btn-primary" href="#d=${escapeHTML(q.id)}">Dashboard</a>
-                <button class="btn btn-secondary" data-del="${escapeHTML(q.id)}">Delete</button></div>`).join("")
+                <button class="btn btn-secondary" data-del="${escapeHTML(q.id)}">Remove from my list</button></div>`).join("")
                 || `<p>No quizzes yet. <a href="#new">Create your first one</a>.</p>`}
             <p class="tiny-note">Not signed in? These are saved only in this browser. Sign in to keep them on your account.</p>
         </section>
@@ -1809,16 +1821,15 @@ document.addEventListener("click", event => {
 });
 
 
-document.addEventListener("click", async event => {
+document.addEventListener("click", event => {
     const id = event.target.closest("[data-del]")?.dataset.del;
-    if (!id || !confirm("Delete this quiz?")) return;
+    if (!id || !confirm("Remove this quiz from your list? The shared link will still work.")) return;
     let list = [];
     try { list = JSON.parse(localStorage.getItem("vlyne")) || []; } catch {}
     localStorage.setItem("vlyne", JSON.stringify(list.filter(q => q.id !== id)));
     window.dispatchEvent(new CustomEvent("vlyne-delete", { detail: id }));
     renderProfile();
-    const reply = await fetch(`https://firestore.googleapis.com/v1/projects/vlyne-3e07c/databases/(default)/documents/quizzes/${encodeURIComponent(id)}?key=AIzaSyDGD4UanW5QBKr4-38QqdVhxpkGAmbKI8g`, { method: "DELETE" }).catch(() => null);
-    showToast(reply?.ok ? "Quiz deleted." : "Removed from your list. The shared link still works.");
+    showToast("Removed from your list.");
 });
 
 
@@ -1883,8 +1894,6 @@ function handleRouting() {
     const validRoutes = [
         "home",
         "explore",
-        "friends",
-        "notifications",
         "profile",
         "quiz",
         ...Object.keys(SECTIONS)
@@ -1913,7 +1922,6 @@ updateUserDisplay();
 handleRouting();
 
 console.log("Vlyne application initialized.");
-console.log("Anime question bank:", validAnimeQuestions.length);
 
 /* Close the mobile menu: ✕ button, tap outside, or Escape */
 const sidebar = document.getElementById("sidebar");

@@ -2,7 +2,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/fireba
 import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword,
     signInWithPopup, GoogleAuthProvider, sendPasswordResetEmail, updateProfile, signOut }
     from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, serverTimestamp }
+import { getFirestore, doc, getDoc, setDoc, serverTimestamp, runTransaction }
     from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const app = initializeApp({
@@ -73,19 +73,27 @@ async function run(task) {
     try { await task(); }
     catch (error) {
         console.warn(error);
-        say(messages[error.code] || `Something went wrong (${error.code || error.message}).`);
+        say(error.message === "taken" ? "That username is taken. Try another." : messages[error.code] || `Something went wrong (${error.code || error.message}).`);
     }
 }
 
-// Creates the profile once; never stores the password or email
+// Creates the profile and reserves the username together; never stores the password or email
 async function saveProfile(user, fullName, username) {
     const ref = doc(db, "users", user.uid);
-    if (!username && (await getDoc(ref)).data()?.username) return;
-    await setDoc(ref, {
-        name: fullName || user.displayName || "Player",
-        username: (username || `player_${user.uid.slice(0, 6)}`).toLowerCase(),
-        createdAt: serverTimestamp()
-    }, { merge: true });
+    const wanted = (username || `player_${user.uid.slice(0, 6)}`).toLowerCase();
+    const nameRef = doc(db, "usernames", wanted);
+    await runTransaction(db, async tx => {
+        const profile = await tx.get(ref);
+        if (!username && profile.data()?.username) return;
+        const taken = await tx.get(nameRef);
+        if (taken.exists() && taken.data().uid !== user.uid) throw new Error("taken");
+        if (!taken.exists()) tx.set(nameRef, { uid: user.uid });
+        tx.set(ref, {
+            name: fullName || user.displayName || "Player",
+            username: wanted,
+            createdAt: serverTimestamp()
+        }, { merge: true });
+    });
 }
 
 form.addEventListener("submit", event => {
@@ -96,7 +104,12 @@ form.addEventListener("submit", event => {
             const { user } = await createUserWithEmailAndPassword(auth, email.value, password.value);
             await updateProfile(user, { displayName: fullName.value.trim() });
             showUser(user);
-            await saveProfile(user, fullName.value.trim(), username.value);
+            try {
+                await saveProfile(user, fullName.value.trim(), username.value);
+            } catch (error) {
+                await user.delete();     // so they can try again with the same email
+                throw error;
+            }
         } else {
             await signInWithEmailAndPassword(auth, email.value, password.value);
         }

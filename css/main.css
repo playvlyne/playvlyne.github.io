@@ -408,3 +408,6 @@ img.brand-mark { background: none; object-fit: cover; }
 .anime-setup-hero .hero-face { width: 180px; height: 260px; border-radius: 18px; }
 .choose { display: grid; gap: 12px; max-width: 480px; margin: 0 auto; }
 .timer-pick { padding: 10px; border-radius: 10px; font: inherit; }
+
+.player .btn.is-right { background: var(--green); color: #10091f; opacity: 1; }
+.player .btn.is-wrong { background: var(--red); color: #fff; opacity: 1; }

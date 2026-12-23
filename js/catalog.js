@@ -230,7 +230,7 @@ export const LINKS = {
   "The Ultimate Music Quiz": "#play/mu"
  },
  "subjective": {
-  "Love & Relationships": "#play/lv",
-  "Friendship": "#play/bf"
+  "Love & Relationships": "#new/lv",
+  "Friendship": "#new/bf"
  }
 };

@@ -1,5 +1,5 @@
 import { HUB } from "./hub-bank.js?v=1";
-import { el, button, photo, choose, play } from "./sections.js?v=14";
+import { el, button, photo, choose, play } from "./sections.js?v=15";
 
 const mine = () => { try { return JSON.parse(localStorage.getItem("vlyne_custom")) || {}; } catch { return {}; } };
 const mix = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(p => p[1]);
@@ -16,7 +16,7 @@ function all(cat) {
     return [...new Map(rows.map(r => [r[0], r])).values()];
 }
 
-// "Play this quiz" buttons: knowledge sets are scored, "about you" sets just record your picks
+// "Play this quiz" buttons: knowledge sets are scored, "about you" sets open the quiz maker
 export function playCategory(view, id) {
     const found = window.VLYNE_CATS?.find(c => c.id === id);
     const names = id === "fd" ? ["Food", "Naija Slang", "Nigeria"] : Object.keys(IDS).filter(n => IDS[n] === id);
@@ -24,7 +24,8 @@ export function playCategory(view, id) {
         const options = mix([right, ...wrong]);
         return { q, options, answer: options.indexOf(right) };
     });
-    if (!questions.length && found) questions = found.q.map(([q, options]) => ({ q, options }));
+    // Sets about one person have no right answers: they are for making and sending
+    if (!questions.length && found) return location.replace("#new/" + id);
     if (!questions.length) return renderHub(view);
     play(view, { title: found?.n || names[0], direct: true, back: () => { location.hash = "hub"; },
         questions: mix(questions).slice(0, 10) }, "hub");

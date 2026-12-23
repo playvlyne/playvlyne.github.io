@@ -1,6 +1,6 @@
 /* Home, the six sections and one player that runs every quiz in content.js */
 import { BANK } from "./content.js?v=4";
-import { CATALOG, LINKS } from "./catalog.js?v=1";
+import { CATALOG, LINKS } from "./catalog.js?v=2";
 
 export const SECTIONS = {
     trend: ["🔥", "Trending", "What's popular"],
@@ -42,29 +42,6 @@ export function button(cls, text, run) {
     node.onclick = run;
     return node;
 }
-// Activity strip: only true lines. Real totals are added by liveCounts below.
-const ACTIVITY = [
-    "Can you score 30 out of 50 on Hard in the Anime Quiz?",
-    "Make a Football Quiz and see which friend knows the game.",
-    "Play a 10-question Science round right now.",
-    "Send a Best Friends Quiz to your group chat."
-];
-function activityStrip() {
-    const strip = el("section", "activity");
-    const lines = [...ACTIVITY];
-    const played = Number(localStorage.getItem("vlyne_played")) || 0;
-    if (played) lines.unshift(`Quizzes played on this device: ${played}.`);
-    const message = el("p", "", lines[0]);
-    strip.append(message);
-    strip.addLine = line => { lines.unshift(line); message.textContent = line; i = 0; };
-    let i = 0;
-    const timer = setInterval(() => {
-        if (!strip.isConnected) return clearInterval(timer);
-        message.textContent = lines[++i % lines.length];
-    }, 3000);
-    return strip;
-}
-
 // Quizzes you can play straight away: [emoji, title, text, link]
 const FEATURED = [
     ["🎌", "Anime", "Five difficulty levels", "#quiz"],
@@ -90,140 +67,13 @@ function playSection() {
     return block;
 }
 
-// Social proof: only real numbers. Live counts appear if the database allows counting.
-function stat(big, label) {
-    const box = el("div", "proof-item");
-    box.append(el("strong", "", big), el("span", "", label));
-    return box;
-}
-function statStrip() {
-    const strip = el("section", "proof");
-    strip.append(stat("980+", "anime questions"), stat("24", "quiz categories"), stat("Free", "to play and create"));
-    return strip;
-}
-async function countAll(collectionId, allDescendants) {
-    const reply = await fetch("https://firestore.googleapis.com/v1/projects/vlyne-3e07c/databases/(default)/documents:runAggregationQuery?key=AIzaSyDGD4UanW5QBKr4-38QqdVhxpkGAmbKI8g", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ structuredAggregationQuery: {
-            structuredQuery: { from: [{ collectionId, allDescendants }] },
-            aggregations: [{ alias: "n", count: {} }] } })
-    });
-    if (!reply.ok) return 0;
-    return Number((await reply.json())[0]?.result?.aggregateFields?.n?.integerValue) || 0;
-}
-async function liveCounts(strip, activity) {
-    for (const [name, deep, label] of [["results", true, "answers from friends"], ["quizzes", false, "quizzes created"]]) {
-        try {
-            const n = await countAll(name, deep);
-            if (n >= 10) {
-                const box = stat(n.toLocaleString(), label);
-                box.classList.add("live");
-                strip.prepend(box);
-                activity.addLine(`${n.toLocaleString()} ${label} on Vlyne so far.`);
-            }
-        } catch (error) { console.warn(error); }
-    }
-}
-
-// Home: the header, how it works, and who makes Vlyne. The sidebar does the navigating.
+// Home: the header, and how it works. The sidebar does the navigating.
 const HOME_INFO = `
   <section class="home-block">
     <p class="eyebrow">HOW IT WORKS</p>
     <h2>Make. Send. Laugh.</h2>
     <ol class="steps picture-steps"><li><img src="https://images.pexels.com/photos/8263318/pexels-photo-8263318.jpeg?auto=compress&cs=tinysrgb&w=600" alt="" loading="lazy"><strong>Make it</strong><span>Pick a quiz, edit the questions and tick the true answers.</span></li><li><img src="https://images.pexels.com/photos/6140384/pexels-photo-6140384.jpeg?auto=compress&cs=tinysrgb&w=600" alt="" loading="lazy"><strong>Send it</strong><span>Share your link on WhatsApp or your group chat.</span></li><li><img src="https://images.pexels.com/photos/34340803/pexels-photo-34340803.jpeg?auto=compress&cs=tinysrgb&w=600" alt="" loading="lazy"><strong>See who wins</strong><span>The leaderboard shows who scored highest.</span></li></ol>
-  </section>
-  <section class="home-shout">
-    <h2>Your friends say they know you.<br><em>Make them prove it.</em></h2>
-    <div class="hero-actions"><a class="btn cta" href="#quiz">▶ Play a quiz</a><a class="btn cta" href="#new">Create your quiz →</a></div>
-    <p>It is free, and you do not need an account.</p>
-  </section>
-  <section class="company">
-    <img src="lordsgarden.png" alt="LORDSGARDEN logo" width="88" height="88">
-    <div>
-      <p class="eyebrow">THE COMPANY</p>
-      <h2>Vlyne is built by LORDSGARDEN</h2>
-      <p>We are the Nigerian company behind Vlyne. Got an idea, a problem or a project? Talk to us.</p>
-      <div class="company-links">
-        <a class="btn btn-primary" href="https://lordsgarden.github.io/contact.html" target="_blank" rel="noopener">Talk to LORDSGARDEN</a>
-        <a class="btn btn-secondary" href="https://wa.me/2347019072963" target="_blank" rel="noopener">WhatsApp us</a>
-        <a class="link" href="https://lordsgarden.github.io" target="_blank" rel="noopener">Visit our website →</a>
-      </div>
-    </div>
   </section>`;
-
-// Category tour. Put your own picture at images/<name>.jpg to replace any card photo.
-// [name, link, emoji, title, text, Pexels photo number (young people, free to use)]
-const TOPICS = [
-    ["football", "#new/fb", "⚽", "Football", "Clubs, legends and big nights.", 39095030],
-    ["music", "#new/mu", "🎵", "Music", "Artists, hits and lyrics people argue about.", 8005447],
-    ["movies", "#new/mv", "🎬", "Movies & TV", "Blockbusters, Nollywood and binge nights.", 8263318],
-    ["gaming", "#new/gm", "🎮", "Gaming", "For the one who never drops the pad.", 7862600],
-    ["science", "#new/sc", "🔬", "Science", "From atoms to planets.", 8471840],
-    ["geography", "#new/ge", "🌍", "Geography", "Capitals, rivers and countries.", 5621907],
-    ["food", "#new/fd", "🍛", "Food & Naija Life", "Jollof, gist and everyday Naija.", 6140384],
-    ["friends", "#new/bf", "👯", "Best Friends", "Find out who really knows you.", 34340803]
-];
-
-function topicCard([name, href, emoji, title, text, id]) {
-    const card = el("article", "topic");
-    const art = el("div", "topic-art", emoji);
-    const own = new Image();
-    own.onload = () => {
-        art.style.setProperty("--photo", `url("${own.src}")`);
-        art.classList.add("has-photo");
-    };
-    own.onerror = () => {
-        own.onerror = null;
-        own.src = `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=600`;
-    };
-    own.src = `images/${name}.jpg`;
-    const body = el("div", "topic-body");
-    const make = el("a", "btn btn-secondary btn-small", "Make this quiz");
-    make.href = href;
-    const go = el("a", "btn play-btn btn-small", "▶ Play this quiz");
-    go.href = href.replace("#new/", "#play/");
-    body.append(el("strong", "", title), el("span", "", text), go, make);
-    card.append(art, body);
-    return card;
-}
-
-const ANIME_BAND = `
-  <section class="spotlight">
-    <div class="spotlight-text">
-      <p class="eyebrow">ANIME UNIVERSE</p>
-      <h2>980+ anime questions</h2>
-      <p>Pick your level, from Easy to Legendary, and play on your own.</p>
-      <a class="btn btn-primary" href="#quiz">Play the anime quiz</a>
-      <a class="btn btn-secondary" href="#new/an">Create and send to friends</a>
-    </div>
-    <div class="spotlight-art" data-eren><span>🎌</span></div>
-  </section>`;
-
-const FIND = `
-  <section class="home-block">
-    <p class="eyebrow">FIND YOUR WAY</p>
-    <h2>Looking for something?</h2>
-    <p class="lead">Open the menu (☰ on your phone) and pick a spot.</p>
-    <div class="find">
-      <a href="#hub"><b>📚 Quiz Hub</b><span>Browse quizzes and categories.</span></a>
-      <a href="#new"><b>＋ Create Quiz</b><span>24 categories, or write your own questions.</span></a>
-      <a href="#profile"><b>◉ My Profile</b><span>Your quizzes and who answered them.</span></a>
-    </div>
-  </section>`;
-
-function sectionLinks() {
-    const block = el("section", "home-block");
-    const grid = el("div", "find");
-    for (const [key, [emoji, title, text]] of Object.entries(SECTIONS)) {
-        const link = el("a");
-        link.href = "#" + key;
-        link.append(el("b", "", `${emoji} ${title}`), el("span", "", text));
-        grid.append(link);
-    }
-    block.append(el("h2", "", "Explore sections"), grid);
-    return block;
-}
 
 export function renderHomePage(view) {
     const hero = el("section", "home-hero lively");
@@ -242,18 +92,8 @@ export function renderHomePage(view) {
         slide.style.backgroundImage = `url("https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1400")`;
         return slide;
     }));
-    const stats = statStrip();
-    const activity = activityStrip();
-    view.replaceChildren(hero, playSection(), activity, sectionLinks(), stats);
-    liveCounts(stats, activity);
-    const tour = el("section", "home-block");
-    const grid = el("div", "topics");
-    grid.append(...TOPICS.map(topicCard));
-    tour.append(el("p", "eyebrow", "WHAT'S INSIDE"), el("h2", "", "Pick your thing"),
-        el("p", "lead", "A taste of the categories. There are more when you create a quiz."), grid);
-    view.insertAdjacentHTML("beforeend", ANIME_BAND);
-    view.append(tour);
-    view.insertAdjacentHTML("beforeend", FIND + HOME_INFO);
+    view.replaceChildren(hero, playSection());
+    view.insertAdjacentHTML("beforeend", HOME_INFO);
 }
 
 export function renderSection(view, key) {
@@ -273,7 +113,7 @@ export function renderSection(view, key) {
         const card = quiz ? button("tile", "", () => open(quiz)) : el(href ? "a" : "div", href ? "tile" : "tile soon");
         if (quiz) used.add(quiz);
         else if (href) card.href = href;
-        card.append(el("strong", "", name), el("span", quiz || href ? "tag-play" : "tag-soon", quiz || href ? "▶ Play" : "Coming Soon"));
+        card.append(el("strong", "", name), el("span", quiz || href ? "tag-play" : "tag-soon", href?.startsWith("#new") ? "＋ Create" : quiz || href ? "▶ Play" : "Coming Soon"));
         return card;
     }
 
@@ -337,7 +177,21 @@ export function play(view, quiz, key) {
         const picture = el("div", "question-photo");
         box.append(picture);
         photo(picture, item.photo || quiz.photo || PHOTOS[key], 960);
-        item.options.forEach((option, i) => box.append(button("btn btn-secondary", option, () => next(i))));
+        const choices = item.options.map((option, i) => button("btn btn-secondary", option, () => reveal(i)));
+        box.append(...choices);
+        // Show right or wrong before moving on (opinion questions move straight on)
+        function reveal(choice) {
+            clearInterval(timer);
+            if (item.answer === undefined) return next(choice);
+            choices.forEach(c => { c.disabled = true; });
+            choices[item.answer].classList.add("is-right");
+            choices[item.answer].textContent += " ✓";
+            if (choice !== null && choice !== item.answer) {
+                choices[choice].classList.add("is-wrong");
+                choices[choice].textContent += " ✗";
+            }
+            setTimeout(() => { if (box.isConnected) next(choice); }, 1000);
+        }
         if (!quiz.seconds) return;
         let left = quiz.seconds;
         const clock = el("strong", "", `${left}s`);
@@ -345,7 +199,7 @@ export function play(view, quiz, key) {
         timer = setInterval(() => {
             if (!box.isConnected) return clearInterval(timer);
             clock.textContent = `${--left}s`;
-            if (left <= 0) next(null);
+            if (left <= 0) reveal(null);
         }, 1000);
     }
 
