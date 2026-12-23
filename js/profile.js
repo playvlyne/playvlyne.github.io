@@ -5,6 +5,13 @@ import { getFirestore, doc, getDoc, runTransaction } from "https://www.gstatic.c
 
 const auth = getAuth(getApp());
 const db = getFirestore(getApp());
+const PICKS = {
+    animal: ["Spirit animal", ["🦁 Lion","🦊 Fox","🐼 Panda","🦉 Owl","🐺 Wolf","🐬 Dolphin","🦋 Butterfly","🐢 Turtle","🦅 Eagle","🐱 Cat"]],
+    mood: ["Signature emoji", ["✨","🔥","😂","😎","🥰","👑","🎮","⚽","🎵","🍛"]],
+    theme: ["Profile colour", ["Sunset","Ocean","Candy","Lime"]]
+};
+const options = Object.entries(PICKS).map(([key, [label, list]]) =>
+    `<label>${label}<select name="${key}"><option value="">Choose</option>${list.map(v => `<option>${v}</option>`).join("")}</select></label>`).join("");
 let data = null;      // the signed-in user's profile
 let photo = "";       // photo chosen in the editor
 
@@ -21,6 +28,8 @@ box.innerHTML = `
         <button type="button" class="link" data-remove>Remove photo</button>
       </div>
     </div>
+    <button type="button" class="btn btn-secondary" data-toon>🎲 Cartoon avatar (tap for another)</button>
+    ${options}
     <label>Name<input name="fullName" maxlength="40" required autocomplete="name"></label>
     <label>Username<input name="username" required pattern="[A-Za-z0-9_]{3,20}" title="3–20 letters, numbers or _" autocapitalize="none"></label>
     <label>Bio<textarea name="bio" maxlength="160" rows="3" placeholder="Tell your friends about you"></textarea><small data-count></small></label>
@@ -68,9 +77,11 @@ function paint() {
         info.append(el);
         return el;
     };
-    add("h2", name);
+    card.dataset.theme = data.theme || "Sunset";
+    add("h2", `${name} ${data.mood || ""}`);
     add("p", "@" + (data.username || ""));
     if (data.bio) add("p", data.bio, "profile-bio");
+    if (data.animal) add("p", "Spirit animal: " + data.animal, "chip");
     if (data.location) add("p", "📍 " + data.location);
     const links = add("div", "", "profile-links");
     const link = (label, href) => {
@@ -120,6 +131,7 @@ $("input[type=file]").onchange = async event => {
     catch { say("That picture could not be opened. Try a JPG or PNG."); }
     event.target.value = "";
 };
+$("[data-toon]").onclick = () => { photo = `https://api.dicebear.com/9.x/adventurer/svg?seed=${Math.random().toString(36).slice(2, 10)}&backgroundColor=ffd5dc,b6e3f4,ffdfbf`; preview(); };
 $("[data-remove]").onclick = () => { photo = ""; preview(); };
 $("[data-x]").onclick = () => box.close();
 form.elements.bio.oninput = count;
@@ -129,7 +141,7 @@ document.addEventListener("click", async event => {
     if (!auth.currentUser) return document.querySelector(".top-actions .btn-primary")?.click();
     await load(auth.currentUser);      // always edit the latest copy
     if (!data) return;
-    for (const key of ["username", "bio", "location", "instagram", "tiktok", "website"]) form.elements[key].value = data[key] || "";
+    for (const key of ["animal", "mood", "theme", "username", "bio", "location", "instagram", "tiktok", "website"]) form.elements[key].value = data[key] || "";
     form.elements.fullName.value = data.name;
     photo = data.photo || "";
     say(""); count(); preview();
@@ -144,7 +156,8 @@ form.addEventListener("submit", async event => {
     const next = {
         name: value("fullName"), username: value("username").toLowerCase(), bio: value("bio"),
         location: value("location"), instagram: value("instagram").replace(/^@/, ""),
-        tiktok: value("tiktok").replace(/^@/, ""), website: value("website"), photo
+        tiktok: value("tiktok").replace(/^@/, ""), website: value("website"), photo,
+        animal: value("animal"), mood: value("mood"), theme: value("theme")
     };
     if (!next.name) return say("Add your name.");
     if (next.website && !/^https?:\/\//i.test(next.website)) return say("Start the website with https://");

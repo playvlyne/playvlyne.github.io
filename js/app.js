@@ -5,7 +5,7 @@
 ========================================== */
 
 import { animeQuestions } from "./anime-questions.js?v=2";
-import { SECTIONS, renderHomePage, renderSection } from "./sections.js?v=9";
+import { SECTIONS, renderHomePage, renderSection } from "./sections.js?v=10";
 
 
 /* ==========================================
@@ -688,6 +688,11 @@ function renderProfile() {
             </button>
         </div>
 
+        <section class="content-section perks">
+            <div><h3>Guest</h3><p>✅ Play quizzes<br>✅ Create and share<br>✅ Dashboards on this device<br>🔒 Profile, avatar, spirit animal<br>🔒 Quizzes saved to an account</p></div>
+            <div><h3>Signed in</h3><p>✅ Everything a guest can do<br>✅ Your own profile page<br>✅ Cartoon avatar and spirit animal<br>✅ Quizzes follow you to other devices</p></div>
+        </section>
+
         <section class="content-section">
             ${sectionHeading("Your quizzes", "Open a dashboard to see who answered.")}
             <div class="stats-grid">
@@ -695,7 +700,8 @@ function renderProfile() {
                 <div class="stat-card"><span class="stat-number">${Number(localStorage.getItem("vlyne_played")) || 0}</span><span class="stat-label">Played on this device</span></div>
             </div>
             ${mine.map(q => `<div class="my-quiz"><strong>${escapeHTML(q.n)}’s Vlyne</strong>
-                <a class="btn btn-primary" href="#d=${escapeHTML(q.id)}">Dashboard</a></div>`).join("")
+                <a class="btn btn-primary" href="#d=${escapeHTML(q.id)}">Dashboard</a>
+                <button class="btn btn-secondary" data-del="${escapeHTML(q.id)}">Delete</button></div>`).join("")
                 || `<p>No quizzes yet. <a href="#new">Create your first one</a>.</p>`}
             <p class="tiny-note">Not signed in? These are saved only in this browser. Sign in to keep them on your account.</p>
         </section>
@@ -753,7 +759,7 @@ function renderAnimeSetup() {
         <section class="anime-setup">
 
             <div class="anime-setup-hero">
-                <div class="hero-face" data-art="Light Yagami|Death Note"></div>
+                <div class="hero-face" data-art="Monkey D. Luffy|One Piece"></div>
                 <span class="anime-eyebrow">VLYNE ORIGINAL</span>
 
                 <h1>
@@ -1752,6 +1758,19 @@ document.addEventListener("click", event => {
     if (target.hasAttribute("data-toast")) {
         showToast(target.dataset.toast);
     }
+});
+
+
+document.addEventListener("click", async event => {
+    const id = event.target.closest("[data-del]")?.dataset.del;
+    if (!id || !confirm("Delete this quiz?")) return;
+    let list = [];
+    try { list = JSON.parse(localStorage.getItem("vlyne")) || []; } catch {}
+    localStorage.setItem("vlyne", JSON.stringify(list.filter(q => q.id !== id)));
+    window.dispatchEvent(new CustomEvent("vlyne-delete", { detail: id }));
+    renderProfile();
+    const reply = await fetch(`https://firestore.googleapis.com/v1/projects/vlyne-3e07c/databases/(default)/documents/quizzes/${encodeURIComponent(id)}?key=AIzaSyDGD4UanW5QBKr4-38QqdVhxpkGAmbKI8g`, { method: "DELETE" }).catch(() => null);
+    showToast(reply?.ok ? "Quiz deleted." : "Removed from your list. The shared link still works.");
 });
 
 

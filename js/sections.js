@@ -1,5 +1,5 @@
 /* Home, the six sections and one player that runs every quiz in content.js */
-import { BANK } from "./content.js?v=3";
+import { BANK } from "./content.js?v=4";
 
 export const SECTIONS = {
     trend: ["🔥", "Trending", "What's popular"],
@@ -146,7 +146,7 @@ const ANIME_BAND = `
       <p>Pick your level, from Easy to Legendary, and play on your own.</p>
       <a class="btn btn-primary" href="#quiz">Play the anime quiz</a>
     </div>
-    <div class="spotlight-art" data-art="Light Yagami|Death Note"><span>🎌</span></div>
+    <div class="spotlight-art" data-art="Monkey D. Luffy|One Piece"><span>🎌</span></div>
   </section>`;
 
 const FIND = `

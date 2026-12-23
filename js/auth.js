@@ -157,4 +157,10 @@ async function syncQuizzes(user) {
 }
 const sync = () => auth.currentUser && syncQuizzes(auth.currentUser).catch(console.warn);
 window.addEventListener("vlyne-quizzes", sync);
+window.addEventListener("vlyne-delete", async ({ detail }) => {
+    if (!auth.currentUser) return;
+    const ref = doc(db, "users", auth.currentUser.uid);
+    const list = (await getDoc(ref)).data()?.quizzes || [];
+    await setDoc(ref, { quizzes: list.filter(q => q.id !== detail) }, { merge: true });
+});
 onAuthStateChanged(auth, user => { showUser(user); sync(); });
