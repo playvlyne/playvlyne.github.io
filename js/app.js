@@ -5,8 +5,8 @@
 ========================================== */
 
 import { animeQuestions } from "./anime-questions.js?v=2";
-import { SECTIONS, renderHomePage, renderSection } from "./sections.js?v=12";
-import { renderHub } from "./hub.js?v=2";
+import { SECTIONS, renderHomePage, renderSection, play } from "./sections.js?v=14";
+import { renderHub, playCategory } from "./hub.js?v=4";
 
 
 /* ==========================================
@@ -231,6 +231,13 @@ function updateUserDisplay() {
 function navigate(route) {
     currentRoute = route;
 
+    if (window.location.hash !== `#${route}`) {
+        history.pushState(null, "", `#${route}`);
+        window.dispatchEvent(new Event("vlyne-route"));
+    } else {
+        window.vlyneBackTo(null);
+    }
+
     document.querySelectorAll("[data-route]").forEach(link => {
         link.classList.toggle(
             "active",
@@ -241,15 +248,18 @@ function navigate(route) {
     renderPage(route);
 
     document.querySelector(".sidebar")?.classList.remove("open");
-
-    if (window.location.hash !== `#${route}`) {
-        history.replaceState(null, "", `#${route}`);
-    }
 }
 
 
 function renderPage(route) {
+    stopAnimeTimer();
     queueMicrotask(loadCardArt);
+    if (route === "play/nr") return play(view, {
+        title: "How Well Do You Know Naruto?", direct: true, back: () => { location.hash = "trend"; },
+        questions: shuffleArray(validAnimeQuestions.filter(q => q.anime === "Naruto")).slice(0, 10)
+            .map(q => ({ q: q.question, options: q.options, answer: q.answer }))
+    }, "trend");
+    if (route.startsWith("play/")) return playCategory(view, route.slice(5));
     if (route === "hub") return renderHub(view);
     if (SECTIONS[route]) return renderSection(view, route);
     switch (route) {
@@ -449,7 +459,9 @@ function quizCard(quiz) {
 
                     ${quiz.category === "Anime"
                         ? `<button class="btn btn-small btn-primary" data-play-quiz="anime">Play</button>`
-                        : `<a class="btn btn-small btn-primary" href="#new/${quiz.make}">Make this quiz</a>`}
+                        : `<a class="btn btn-small play-btn" href="#play/${quiz.make}">▶ Play this quiz</a>
+                           <a class="btn btn-small btn-secondary" href="#new/${quiz.make}">Make this quiz</a>`}
+                    ${quiz.category === "Anime" ? `<a class="btn btn-small btn-secondary" href="#new/an">Make this quiz</a>` : ""}
                 </div>
 
             </div>
@@ -748,6 +760,8 @@ function getSectionCounts(difficulty) {
 
 function renderAnimeSetup() {
     stopAnimeTimer();
+    window.vlyneBackTo(null);
+    queueMicrotask(loadCardArt);
 
     animeQuizState.mode = "setup";
 
@@ -760,7 +774,7 @@ function renderAnimeSetup() {
         <section class="anime-setup">
 
             <div class="anime-setup-hero">
-                <div class="hero-face" data-art="Eren Yeager|Attack on Titan"></div>
+                <div class="hero-face" data-eren></div>
                 <span class="anime-eyebrow">VLYNE ORIGINAL</span>
 
                 <h1>
@@ -1066,6 +1080,11 @@ function startAnimeTimer() {
    ANIME QUIZ — GAME SCREEN
 ========================================== */
 
+function leaveAnimeQuiz() {
+    if (!confirm("Leave this quiz? Your progress will be lost.")) return window.vlyneBackTo(leaveAnimeQuiz);
+    renderAnimeSetup();
+}
+
 function renderAnimeQuiz() {
     stopAnimeTimer();
 
@@ -1084,6 +1103,8 @@ function renderAnimeQuiz() {
         return;
     }
 
+    window.vlyneBackTo(leaveAnimeQuiz);
+
     const question = animeQuizState.questions[index];
 
     const progress = ((index + 1) / total) * 100;
@@ -1096,10 +1117,6 @@ function renderAnimeQuiz() {
         <section class="anime-game">
 
             <div class="anime-game-top">
-
-                <button class="anime-back" data-anime-exit>
-                    ← Exit
-                </button>
 
                 <span>VLYNE ANIME CHALLENGE</span>
 
@@ -1345,7 +1362,32 @@ async function fillPhoto(area, title) {
     }
 }
 
+// Put your own picture at images/eren.jpg to replace this one
+async function fillEren(area) {
+    const show = url => new Promise((done, fail) => {
+        const img = new Image();
+        img.alt = "Attack on Titan artwork featuring Eren";
+        img.onload = () => { if (area.isConnected) area.replaceChildren(img); done(); };
+        img.onerror = fail;
+        img.src = url;
+    });
+    try { return await show("images/eren.jpg"); } catch {}
+    try {
+        // The series poster is much larger and sharper than the small character portrait
+        const reply = await fetch("https://graphql.anilist.co", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({ query: "{ Media(id: 16498) { coverImage { extraLarge } } }" })
+        });
+        await show((await reply.json()).data.Media.coverImage.extraLarge);
+    } catch (error) {
+        console.warn("Could not load the Eren picture:", error);
+        fillArt(area, "Eren Yeager", "Attack on Titan");
+    }
+}
+
 function loadCardArt() {
+    view.querySelectorAll("[data-eren]").forEach(fillEren);
     view.querySelectorAll("[data-wiki]").forEach(area => fillPhoto(area, area.dataset.wiki));
     view.querySelectorAll("[data-art]").forEach(area => {
         const [character, anime] = area.dataset.art.split("|");
@@ -1411,6 +1453,7 @@ function nextAnimeQuestion() {
 
 function renderAnimeResults() {
     stopAnimeTimer();
+    window.vlyneBackTo(renderAnimeSetup);
 
     const total = animeQuizState.questions.length;
     const correct = animeQuizState.score;
@@ -1847,7 +1890,7 @@ function handleRouting() {
         ...Object.keys(SECTIONS)
     ];
 
-    const route = validRoutes.includes(hash) ? hash : "home";
+    const route = validRoutes.includes(hash) || /^play\/[a-z]{2}$/.test(hash) ? hash : "home";
 
     currentRoute = route;
 

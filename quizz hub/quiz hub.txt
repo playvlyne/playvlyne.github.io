@@ -1,0 +1,407 @@
+VLYNE – QUIZ HUB
+
+1. FOOTBALL
+- Premier League
+- Champions League
+- World Cup
+- Football Legends
+- Football Clubs
+- Football Managers
+- Football History
+- Football Rules
+
+2. BASKETBALL
+- NBA
+- Basketball Legends
+- NBA Teams
+- Basketball History
+- Basketball Rules
+- International Basketball
+
+3. OTHER SPORTS
+- Tennis
+- Athletics
+- Boxing
+- Formula 1
+- UFC & MMA
+- Volleyball
+- Cricket
+- Olympic Games
+
+4. ANIME
+- Naruto
+- One Piece
+- Dragon Ball
+- Bleach
+- Demon Slayer
+- Jujutsu Kaisen
+- Attack on Titan
+- Death Note
+- My Hero Academia
+- Anime History
+
+5. MOVIES
+- Marvel Movies
+- DC Movies
+- Action Movies
+- Comedy Movies
+- Horror Movies
+- Romance Movies
+- Sci-Fi Movies
+- Animated Movies
+- Movie Quotes
+- Movie History
+
+6. TV SERIES
+- The Vampire Diaries
+- Breaking Bad
+- Game of Thrones
+- Stranger Things
+- Prison Break
+- Money Heist
+- The Walking Dead
+- Suits
+- Friends
+- TV Series History
+
+7. CARTOONS
+- Tom and Jerry
+- SpongeBob SquarePants
+- Ben 10
+- Adventure Time
+- The Amazing World of Gumball
+- Regular Show
+- Scooby-Doo
+- Looney Tunes
+
+8. MUSIC
+- Afrobeats
+- Hip-Hop
+- R&B
+- Pop Music
+- Gospel Music
+- Music Legends
+- Music Lyrics
+- Music History
+
+9. CELEBRITIES
+- Actors
+- Actresses
+- Musicians
+- Football Stars
+- Internet Personalities
+- Influencers
+- Comedians
+- Celebrity History
+
+10. GAMING
+- FIFA / EA Sports FC
+- Call of Duty
+- GTA
+- Fortnite
+- Minecraft
+- Roblox
+- PlayStation Games
+- Xbox Games
+- Nintendo Games
+- Gaming History
+
+11. GENERAL KNOWLEDGE
+- Everyday Knowledge
+- Famous People
+- World Facts
+- Random Facts
+- Records & Achievements
+- Historical Facts
+- Science Facts
+- Unusual Facts
+
+12. WORLD HISTORY
+- Ancient Civilisations
+- World Wars
+- Ancient Egypt
+- Roman Empire
+- Greek Civilisation
+- African History
+- European History
+- Historical Leaders
+
+13. GEOGRAPHY
+- Continents
+- Countries
+- Capitals
+- Mountains
+- Rivers & Lakes
+- Deserts
+- Oceans & Seas
+- World Maps
+
+14. SCIENCE
+- Physics
+- Chemistry
+- Biology
+- Scientific Discoveries
+- Famous Scientists
+- Experiments
+- Scientific Laws
+- Everyday Science
+
+15. TECHNOLOGY
+- Computers
+- Smartphones
+- Artificial Intelligence
+- Programming
+- Internet
+- Software
+- Technology Companies
+- Tech History
+
+16. MATHEMATICS
+- Basic Arithmetic
+- Algebra
+- Geometry
+- Fractions & Decimals
+- Percentages
+- Probability
+- Number Patterns
+- Mathematical Puzzles
+
+17. LITERATURE & BOOKS
+- Famous Novels
+- African Literature
+- Classic Literature
+- Authors
+- Shakespeare
+- Fantasy Books
+- Mystery Books
+- Book Characters
+
+18. ENGLISH & VOCABULARY
+- Word Meanings
+- Synonyms
+- Antonyms
+- Spelling
+- Grammar
+- Idioms
+- Proverbs
+- Word Origins
+
+19. BUSINESS & ECONOMICS
+- Entrepreneurship
+- Famous Entrepreneurs
+- Global Companies
+- Economics
+- Marketing
+- Business History
+- Money & Banking
+- Stock Markets
+
+20. SPACE & ASTRONOMY
+- Planets
+- Solar System
+- Stars
+- Galaxies
+- Black Holes
+- Space Exploration
+- Astronauts
+- Famous Space Missions
+
+21. ANIMALS & WILDLIFE
+- Mammals
+- Birds
+- Reptiles
+- Marine Animals
+- Insects
+- Wild Animals
+- Endangered Species
+- Animal Facts
+
+22. NATURE & ENVIRONMENT
+- Ecosystems
+- Forests
+- Climate
+- Weather
+- Natural Disasters
+- Environmental Issues
+- Plants
+- Natural Wonders
+
+23. FOOD & COOKING
+- African Foods
+- Nigerian Foods
+- World Cuisines
+- Fruits
+- Vegetables
+- Desserts
+- Fast Food
+- Food History
+
+24. COUNTRIES & CAPITALS
+- African Countries
+- European Countries
+- Asian Countries
+- North American Countries
+- South American Countries
+- Oceania Countries
+- Country Capitals
+- Country Borders
+
+25. FLAGS & NATIONAL SYMBOLS
+- African Flags
+- European Flags
+- Asian Flags
+- American Flags
+- National Anthems
+- National Animals
+- National Monuments
+- Country Symbols
+
+26. FAMOUS PERSONALITIES
+- World Leaders
+- Scientists
+- Inventors
+- Historical Figures
+- Athletes
+- Explorers
+- Activists
+- Famous Thinkers
+
+27. MYTHOLOGY & LEGENDS
+- Greek Mythology
+- Roman Mythology
+- Norse Mythology
+- Egyptian Mythology
+- African Mythology
+- Japanese Mythology
+- Legendary Creatures
+- Mythical Heroes
+
+28. RELIGION & WORLD BELIEFS
+- Christianity
+- Islam
+- Judaism
+- Hinduism
+- Buddhism
+- Religious History
+- Religious Figures
+- World Religions
+
+29. ART & DESIGN
+- Famous Paintings
+- Famous Artists
+- Architecture Design
+- Photography
+- Graphic Design
+- Sculptures
+- Art History
+- Art Movements
+
+30. FASHION & STYLE
+- Fashion History
+- Designer Brands
+- Streetwear
+- Luxury Fashion
+- Sneakers
+- Fashion Icons
+- Clothing Styles
+- Fashion Trends
+
+31. CARS & AUTOMOBILES
+- Supercars
+- Luxury Cars
+- Sports Cars
+- Car Brands
+- Electric Cars
+- Classic Cars
+- Car Manufacturers
+- Automotive History
+
+32. INVENTIONS & DISCOVERIES
+- Famous Inventions
+- Inventors
+- Scientific Discoveries
+- Medical Discoveries
+- Communication Inventions
+- Transportation Inventions
+- Technological Breakthroughs
+- Accidental Discoveries
+
+33. WORLD RECORDS
+- Guinness World Records
+- Sports Records
+- Human Achievements
+- Animal Records
+- Natural Records
+- Entertainment Records
+- Science Records
+- Unusual Records
+
+34. BRANDS & COMPANIES
+- Technology Brands
+- Fashion Brands
+- Car Brands
+- Food Brands
+- Sports Brands
+- Luxury Brands
+- Global Companies
+- Company Founders
+
+35. INTERNET & SOCIAL MEDIA
+- YouTube
+- TikTok
+- Instagram
+- Facebook
+- X (Twitter)
+- Internet History
+- Viral Trends
+- Famous Internet Personalities
+
+36. EDUCATION & ACADEMICS
+- Mathematics
+- Biology
+- Chemistry
+- Physics
+- Computer Science
+- Literature
+- Geography
+- Academic General Knowledge
+
+37. HUMAN BODY & BIOLOGY
+- Human Anatomy
+- Human Organs
+- The Brain
+- Bones & Muscles
+- Human Senses
+- Blood & Circulation
+- Genetics
+- Body Systems
+
+38. POLITICS & GOVERNMENT
+- World Governments
+- Presidents & Prime Ministers
+- Political History
+- Democracy
+- Constitutions
+- International Organisations
+- Elections & Voting
+- Government Systems
+
+39. ARCHITECTURE & LANDMARKS
+- Famous Buildings
+- World Wonders
+- Historical Monuments
+- Skyscrapers
+- Castles & Palaces
+- Religious Architecture
+- Bridges
+- Famous Museums
+
+40. LANGUAGE & CULTURE
+- African Languages
+- European Languages
+- Asian Languages
+- World Cultures
+- Cultural Traditions
+- Greetings Around the World
+- Languages & Dialects
+- Cultural Festivals

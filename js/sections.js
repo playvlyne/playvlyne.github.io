@@ -1,5 +1,6 @@
 /* Home, the six sections and one player that runs every quiz in content.js */
 import { BANK } from "./content.js?v=4";
+import { CATALOG, LINKS } from "./catalog.js?v=1";
 
 export const SECTIONS = {
     trend: ["🔥", "Trending", "What's popular"],
@@ -7,11 +8,12 @@ export const SECTIONS = {
     fun: ["🎉", "Personality & Fun", "Discover yourself and play"],
     kdrama: ["🇰🇷", "K-Drama", "Trivia, personality and hot takes"],
     hub: ["📚", "Quiz Hub", "What you know"],
-    challenge: ["🏆", "Challenge", "What you can achieve"]
+    challenge: ["🏆", "Challenge", "What you can achieve"],
+    lifestyle: ["✨", "Lifestyle", "How you live"]
 };
 
 // Wikipedia article whose picture each place uses. Change a name to change the photo.
-const PHOTOS = { trend: "Concert", subjective: "Conversation", fun: "Carnival", hub: "Library", kdrama: "Seoul", challenge: "Trophy" };
+const PHOTOS = { trend: "Concert", subjective: "Conversation", fun: "Carnival", hub: "Library", kdrama: "Seoul", challenge: "Trophy", lifestyle: "Shopping" };
 
 export async function photo(node, title, width = 500) {
     try {
@@ -40,6 +42,54 @@ export function button(cls, text, run) {
     node.onclick = run;
     return node;
 }
+// Activity strip: only true lines. Real totals are added by liveCounts below.
+const ACTIVITY = [
+    "Can you score 30 out of 50 on Hard in the Anime Quiz?",
+    "Make a Football Quiz and see which friend knows the game.",
+    "Play a 10-question Science round right now.",
+    "Send a Best Friends Quiz to your group chat."
+];
+function activityStrip() {
+    const strip = el("section", "activity");
+    const lines = [...ACTIVITY];
+    const played = Number(localStorage.getItem("vlyne_played")) || 0;
+    if (played) lines.unshift(`Quizzes played on this device: ${played}.`);
+    const message = el("p", "", lines[0]);
+    strip.append(message);
+    strip.addLine = line => { lines.unshift(line); message.textContent = line; i = 0; };
+    let i = 0;
+    const timer = setInterval(() => {
+        if (!strip.isConnected) return clearInterval(timer);
+        message.textContent = lines[++i % lines.length];
+    }, 3000);
+    return strip;
+}
+
+// Quizzes you can play straight away: [emoji, title, text, link]
+const FEATURED = [
+    ["🎌", "Anime", "Five difficulty levels", "#quiz"],
+    ["⚽", "Football", "10 quick questions", "#play/fb"],
+    ["🎵", "Music", "10 quick questions", "#play/mu"],
+    ["🎬", "Movies & TV", "10 quick questions", "#play/mv"],
+    ["🌍", "Geography", "10 quick questions", "#play/ge"],
+    ["🔬", "Science", "10 quick questions", "#play/sc"]
+];
+function playSection() {
+    const block = el("section", "home-block");
+    block.id = "play-now";
+    const grid = el("div", "featured");
+    for (const [emoji, title, text, href] of FEATURED) {
+        const card = el("article", "featured-card");
+        const play = el("a", "btn play-btn", "▶ Play");
+        play.href = href;
+        play.setAttribute("aria-label", `Play ${title}`);
+        card.append(el("span", "featured-icon", emoji), el("strong", "", title), el("small", "", text), play);
+        grid.append(card);
+    }
+    block.append(el("h2", "", "Play now"), el("p", "lead", "Jump straight into a quiz. No account needed."), grid);
+    return block;
+}
+
 // Social proof: only real numbers. Live counts appear if the database allows counting.
 function stat(big, label) {
     const box = el("div", "proof-item");
@@ -62,7 +112,7 @@ async function countAll(collectionId, allDescendants) {
     if (!reply.ok) return 0;
     return Number((await reply.json())[0]?.result?.aggregateFields?.n?.integerValue) || 0;
 }
-async function liveCounts(strip) {
+async function liveCounts(strip, activity) {
     for (const [name, deep, label] of [["results", true, "answers from friends"], ["quizzes", false, "quizzes created"]]) {
         try {
             const n = await countAll(name, deep);
@@ -70,6 +120,7 @@ async function liveCounts(strip) {
                 const box = stat(n.toLocaleString(), label);
                 box.classList.add("live");
                 strip.prepend(box);
+                activity.addLine(`${n.toLocaleString()} ${label} on Vlyne so far.`);
             }
         } catch (error) { console.warn(error); }
     }
@@ -84,7 +135,7 @@ const HOME_INFO = `
   </section>
   <section class="home-shout">
     <h2>Your friends say they know you.<br><em>Make them prove it.</em></h2>
-    <a class="btn cta" href="#new">Create your quiz now →</a>
+    <div class="hero-actions"><a class="btn cta" href="#quiz">▶ Play a quiz</a><a class="btn cta" href="#new">Create your quiz →</a></div>
     <p>It is free, and you do not need an account.</p>
   </section>
   <section class="company">
@@ -115,8 +166,7 @@ const TOPICS = [
 ];
 
 function topicCard([name, href, emoji, title, text, id]) {
-    const card = el("a", "topic");
-    card.href = href;
+    const card = el("article", "topic");
     const art = el("div", "topic-art", emoji);
     const own = new Image();
     own.onload = () => {
@@ -129,7 +179,11 @@ function topicCard([name, href, emoji, title, text, id]) {
     };
     own.src = `images/${name}.jpg`;
     const body = el("div", "topic-body");
-    body.append(el("strong", "", title), el("span", "", text), el("em", "", "Make this quiz →"));
+    const make = el("a", "btn btn-secondary btn-small", "Make this quiz");
+    make.href = href;
+    const go = el("a", "btn play-btn btn-small", "▶ Play this quiz");
+    go.href = href.replace("#new/", "#play/");
+    body.append(el("strong", "", title), el("span", "", text), go, make);
     card.append(art, body);
     return card;
 }
@@ -143,7 +197,7 @@ const ANIME_BAND = `
       <a class="btn btn-primary" href="#quiz">Play the anime quiz</a>
       <a class="btn btn-secondary" href="#new/an">Create and send to friends</a>
     </div>
-    <div class="spotlight-art" data-art="Eren Yeager|Attack on Titan"><span>🎌</span></div>
+    <div class="spotlight-art" data-eren><span>🎌</span></div>
   </section>`;
 
 const FIND = `
@@ -158,14 +212,27 @@ const FIND = `
     </div>
   </section>`;
 
+function sectionLinks() {
+    const block = el("section", "home-block");
+    const grid = el("div", "find");
+    for (const [key, [emoji, title, text]] of Object.entries(SECTIONS)) {
+        const link = el("a");
+        link.href = "#" + key;
+        link.append(el("b", "", `${emoji} ${title}`), el("span", "", text));
+        grid.append(link);
+    }
+    block.append(el("h2", "", "Explore sections"), grid);
+    return block;
+}
+
 export function renderHomePage(view) {
     const hero = el("section", "home-hero lively");
     const make = el("a", "btn btn-primary", "Create your quiz →");
     make.href = "#new";
-    const guest = el("a", "btn btn-ghost", "Play as guest");
-    guest.href = "#quiz";
+    const playNow = button("btn btn-primary", "▶ Play a quiz", () =>
+        document.getElementById("play-now").scrollIntoView({ behavior: "smooth" }));
     const actions = el("div", "hero-actions");
-    actions.append(make, guest);
+    actions.append(playNow, make);
     hero.append(el("h1", "", "How well do your friends know you?"),
         el("p", "", "Make a quiz about yourself, share the link and see who scores highest."), actions,
         el("small", "", "Free. No account needed."));
@@ -176,8 +243,9 @@ export function renderHomePage(view) {
         return slide;
     }));
     const stats = statStrip();
-    view.replaceChildren(hero, stats);
-    liveCounts(stats);
+    const activity = activityStrip();
+    view.replaceChildren(hero, playSection(), activity, sectionLinks(), stats);
+    liveCounts(stats, activity);
     const tour = el("section", "home-block");
     const grid = el("div", "topics");
     grid.append(...TOPICS.map(topicCard));
@@ -189,38 +257,57 @@ export function renderHomePage(view) {
 }
 
 export function renderSection(view, key) {
+    window.vlyneBackTo(null);
     const [, title, text] = SECTIONS[key];
-    const list = BANK.filter(quiz => key === "trend" ? quiz.trending : [].concat(quiz.section).some(s => (s === "personality" ? "fun" : s) === key));
     const head = el("div", "section-heading");
     head.append(el("h1", "", title), el("p", "", text));
-    const grid = el("div", "tile-grid");
-    for (const quiz of list) {
-        const card = button("tile", "", () => choose(view, quiz, key, () => renderSection(view, key)));
-        card.append(el("strong", "", quiz.title), el("small", "", `${quiz.questions.length} questions`));
-        photo(card, quiz.photo || PHOTOS[key]);
-        grid.append(card);
-    }
     photo(head, PHOTOS[key], 960);
-    const empty = el("div", "empty-state");
-    const go = el("a", "btn btn-primary", "Play the anime quiz");
-    go.href = "#quiz";
-    empty.append(el("p", "", "New quizzes are on the way."), go);
-    view.replaceChildren(head, list.length ? grid : empty);
+
+    const open = quiz => choose(view, quiz, key, () => renderSection(view, key));
+    const ready = BANK.filter(quiz => key === "trend" ? quiz.trending : [].concat(quiz.section).some(s => (s === "personality" ? "fun" : s) === key));
+    const used = new Set();
+    function tile(name) {
+        const quiz = BANK.find(q => key === "subjective" && name === "This or That" && q.id === "this-or-that-1")
+            || ready.find(q => q.title === name);
+        const href = LINKS[key]?.[name];
+        const card = quiz ? button("tile", "", () => open(quiz)) : el(href ? "a" : "div", href ? "tile" : "tile soon");
+        if (quiz) used.add(quiz);
+        else if (href) card.href = href;
+        card.append(el("strong", "", name), el("span", quiz || href ? "tag-play" : "tag-soon", quiz || href ? "▶ Play" : "Coming Soon"));
+        return card;
+    }
+
+    const blocks = (CATALOG[key] || []).map(([group, names]) => {
+        const block = el("section", "home-block");
+        const grid = el("div", "tile-grid");
+        grid.append(...names.map(tile));
+        if (group) block.append(el("h2", "", group));
+        block.append(grid);
+        return block;
+    });
+    // Quizzes in content.js that are not on the lists above stay visible
+    const extra = ready.filter(q => !used.has(q));
+    if (extra.length && blocks.length) blocks[0].lastChild.append(...extra.map(quiz => {
+        const card = button("tile", "", () => open(quiz));
+        card.append(el("strong", "", quiz.title), el("span", "tag-play", "▶ Play"));
+        return card;
+    }));
+    view.replaceChildren(head, ...blocks);
 }
 
 export function choose(view, quiz, key, back) {
+    window.vlyneBackTo(back);
     const time = el("select", "timer-pick");
     for (const s of [0, 10, 20, 30]) time.append(new Option(s ? `${s} seconds per question` : "No timer", s));
     const actions = el("div", "choose");
     actions.append(el("h1", "", quiz.title), time,
-        button("btn btn-primary", "▶ Play", () => play(view, { ...quiz, seconds: Number(time.value) }, key)),
+        button("btn btn-primary", "▶ Play", () => play(view, { ...quiz, seconds: Number(time.value), menuBack: back }, key)),
         button("btn btn-secondary", "Create and send to friends", () => {
             const graded = quiz.questions.every(q => q.answer !== undefined);
             window.VLYNE_PRESET = { e: "🧠", n: quiz.title, z: graded ? 1 : 0,
                 q: quiz.questions.slice(0, 20).map(q => [q.q, q.options, q.answer]) };
             location.hash = "new/zz";
-        }),
-        button("link", "Back", back));
+        }));
     view.replaceChildren(actions);
     return actions;
 }
@@ -230,6 +317,11 @@ export function play(view, quiz, key) {
     const picks = [];
     const box = el("section", "player");
     view.replaceChildren(box);
+    // A quiz opened from a Play button goes back to the previous page instead
+    window.vlyneBackTo(quiz.direct ? null : () => {
+        clearInterval(timer);
+        choose(view, quiz, key, quiz.menuBack || (() => renderSection(view, key)));
+    });
 
     function next(choice) {
         clearInterval(timer);

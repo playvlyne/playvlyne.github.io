@@ -337,6 +337,46 @@ img.brand-mark { background: none; object-fit: cover; }
   .spotlight-art { height: 240px; flex-basis: 100%; }
   .spotlight-text { flex-basis: 100%; }
 }
+/* Back button */
+.app-back { align-self: flex-start; margin: 14px 24px -12px; padding: 8px 16px; border: 1px solid var(--border); border-radius: 99px; background: var(--surface-2); font-weight: 700; }
+@media (max-width: 860px) { .app-back { margin-inline: 14px; } }
+
+/* Play */
+.btn.play-btn { background: var(--gold); border-color: var(--gold); color: #25104a; }
+.home-hero.lively .btn-primary { animation: none; }
+#play-now { margin-top: 0; scroll-margin-top: 130px; }
+.featured { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; margin-top: 16px; }
+.featured-card { display: grid; gap: 6px; justify-items: start; padding: 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.featured-card small { color: var(--muted); }
+.featured-icon { font-size: 2.2rem; }
+.featured-card .play-btn { width: 100%; margin-top: 6px; padding: 13px; font-size: 1.1rem; }
+.topic-body .btn { margin-top: 4px; }
+
+/* Sample activity */
+.activity { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 20px; padding: 14px 16px; min-height: 76px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface-2); }
+.activity-tag { color: var(--gold); font-size: .8rem; font-weight: 700; }
+
+/* Category picker */
+#fq .pick-toggle { width: 100%; padding: 14px; border: 1px solid #8b3dff; border-radius: 12px; background: #1f0f3d; color: #fff; text-align: left; cursor: pointer; }
+#fq .pick-panel { display: grid; gap: 8px; padding: 10px; border: 1px solid #3d1a78; border-radius: 14px; background: #140829; }
+#fq .pick-list { display: grid; max-height: 300px; overflow-y: auto; }
+#fq .pick-head { padding: 10px 8px 4px; color: var(--gold); font-size: .85rem; }
+#fq .pick-item { padding: 10px 8px; border-radius: 8px; color: #fff; text-align: left; cursor: pointer; }
+#fq .pick-item:hover { background: #2a1650; }
+#fq .quick { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Larger Eren picture */
+.spotlight-art { height: 480px; }
+.anime-setup-hero .hero-face { width: min(300px, 80vw); height: 420px; }
+@media (max-width: 860px) { .spotlight-art { height: 420px; } }
+
+/* Section cards */
+.tile { align-content: space-between; }
+.tag-play, .tag-soon { justify-self: start; margin-top: 8px; padding: 3px 10px; border-radius: 99px; font-size: .8rem; font-weight: 700; }
+.tag-play { background: var(--gold); color: #25104a; }
+.tag-soon { border: 1px solid var(--border); color: var(--muted); }
+.tile.soon:hover { border-color: var(--border); }
+
 /* Profile */
 .profile-card { flex-direction: column; align-items: center; text-align: center; padding-top: 70px; background: linear-gradient(var(--a, #ff7a59), var(--b, #c43cbd)) top / 100% 130px no-repeat, var(--surface); }
 .profile-card[data-theme="Ocean"] { --a: #00c6ff; --b: #3a47d5; }
