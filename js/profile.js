@@ -13,6 +13,7 @@ const PICKS = {
 const options = Object.entries(PICKS).map(([key, [label, list]]) =>
     `<label>${label}<select name="${key}"><option value="">Choose</option>${list.map(v => `<option>${v}</option>`).join("")}</select></label>`).join("");
 let data = null;      // the signed-in user's profile
+let cover = "";
 let photo = "";       // photo chosen in the editor
 
 const box = document.createElement("dialog");
@@ -21,6 +22,8 @@ box.innerHTML = `
   <form>
     <button type="button" data-x aria-label="Close">✕</button>
     <h2>Edit profile</h2>
+    <label class="btn btn-secondary">Choose cover photo<input type="file" data-cover accept="image/*" hidden></label>
+    <button type="button" class="link" data-nocover>Remove cover</button>
     <div class="photo-row">
       <div class="profile-avatar-large" data-preview></div>
       <div>
@@ -68,6 +71,12 @@ function paint() {
     const card = document.querySelector("#view .profile-card");
     if (!card || !user || !data) return;
     avatar(card.querySelector(".profile-avatar-large"), url, name);
+    card.querySelector(".cover")?.remove();
+    if (safePhoto(data.cover)) {
+        const img = new Image();
+        img.className = "cover"; img.alt = ""; img.src = data.cover;
+        card.prepend(img);
+    }
     const info = card.querySelector(".profile-details");
     info.replaceChildren();
     const add = (tag, text, cls) => {
@@ -115,16 +124,24 @@ function preview() { avatar($("[data-preview]"), safePhoto(photo), form.elements
 function count() { $("[data-count]").textContent = `${form.elements.bio.value.length}/160`; }
 
 // Square-crops and shrinks the picture so it fits in the profile record
-async function shrink(file) {
+async function shrink(file, w = 256, h = 256) {
     const img = await createImageBitmap(file);
-    const side = Math.min(img.width, img.height);
+    const scale = Math.max(w / img.width, h / img.height);
     const canvas = document.createElement("canvas");
-    canvas.width = canvas.height = 256;
-    canvas.getContext("2d").drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, 256, 256);
+    canvas.width = w; canvas.height = h;
+    canvas.getContext("2d").drawImage(img, (w - img.width * scale) / 2, (h - img.height * scale) / 2, img.width * scale, img.height * scale);
     return canvas.toDataURL("image/jpeg", 0.82);
 }
 
-$("input[type=file]").onchange = async event => {
+$("[data-cover]").onchange = async event => {
+    const file = event.target.files[0];
+    if (!file) return;
+    try { cover = await shrink(file, 900, 300); say("Cover ready. Tap Save profile."); }
+    catch { say("That picture could not be opened. Try a JPG or PNG."); }
+    event.target.value = "";
+};
+$("[data-nocover]").onclick = () => { cover = ""; say("Cover removed. Tap Save profile."); };
+$("input[type=file]:not([data-cover])").onchange = async event => {
     const file = event.target.files[0];
     if (!file) return;
     try { photo = await shrink(file); say(""); preview(); }
@@ -144,6 +161,7 @@ document.addEventListener("click", async event => {
     for (const key of ["animal", "mood", "theme", "username", "bio", "location", "instagram", "tiktok", "website"]) form.elements[key].value = data[key] || "";
     form.elements.fullName.value = data.name;
     photo = data.photo || "";
+    cover = data.cover || "";
     say(""); count(); preview();
     box.showModal();
 });
@@ -156,7 +174,7 @@ form.addEventListener("submit", async event => {
     const next = {
         name: value("fullName"), username: value("username").toLowerCase(), bio: value("bio"),
         location: value("location"), instagram: value("instagram").replace(/^@/, ""),
-        tiktok: value("tiktok").replace(/^@/, ""), website: value("website"), photo,
+        tiktok: value("tiktok").replace(/^@/, ""), website: value("website"), photo, cover,
         animal: value("animal"), mood: value("mood"), theme: value("theme")
     };
     if (!next.name) return say("Add your name.");

@@ -5,7 +5,8 @@
 ========================================== */
 
 import { animeQuestions } from "./anime-questions.js?v=2";
-import { SECTIONS, renderHomePage, renderSection } from "./sections.js?v=10";
+import { SECTIONS, renderHomePage, renderSection } from "./sections.js?v=11";
+import { renderHub } from "./hub.js?v=1";
 
 
 /* ==========================================
@@ -249,7 +250,7 @@ function navigate(route) {
 
 function renderPage(route) {
     queueMicrotask(loadCardArt);
-    if (route === "hub") return renderExplore();
+    if (route === "hub") return renderHub(view);
     if (SECTIONS[route]) return renderSection(view, route);
     switch (route) {
         case "home":
@@ -759,7 +760,7 @@ function renderAnimeSetup() {
         <section class="anime-setup">
 
             <div class="anime-setup-hero">
-                <div class="hero-face" data-art="Monkey D. Luffy|One Piece"></div>
+                <div class="hero-face" data-art="Luffy|One Piece"></div>
                 <span class="anime-eyebrow">VLYNE ORIGINAL</span>
 
                 <h1>

@@ -13,7 +13,7 @@ export const SECTIONS = {
 // Wikipedia article whose picture each place uses. Change a name to change the photo.
 const PHOTOS = { trend: "Concert", subjective: "Conversation", fun: "Carnival", hub: "Library", kdrama: "Seoul", challenge: "Trophy" };
 
-async function photo(node, title, width = 500) {
+export async function photo(node, title, width = 500) {
     try {
         const reply = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`);
         const small = (await reply.json()).thumbnail?.source;
@@ -28,13 +28,13 @@ async function photo(node, title, width = 500) {
     } catch (error) { console.warn(error); }
 }
 
-function el(tag, cls, text) {
+export function el(tag, cls, text) {
     const node = document.createElement(tag);
     if (cls) node.className = cls;
     if (text) node.textContent = text;
     return node;
 }
-function button(cls, text, run) {
+export function button(cls, text, run) {
     const node = el("button", cls, text);
     node.type = "button";
     node.onclick = run;
@@ -79,12 +79,8 @@ async function liveCounts(strip) {
 const HOME_INFO = `
   <section class="home-block">
     <p class="eyebrow">HOW IT WORKS</p>
-    <h2>Three steps. Plenty gist.</h2>
-    <ol class="steps">
-      <li><strong>Create</strong><span>Make a quiz about yourself or a topic you love.</span></li>
-      <li><strong>Share</strong><span>Drop the link on WhatsApp or your group chat.</span></li>
-      <li><strong>Compare</strong><span>Watch the leaderboard and see who really knows you.</span></li>
-    </ol>
+    <h2>Make. Send. Laugh.</h2>
+    <ol class="steps picture-steps"><li><img src="https://images.pexels.com/photos/18692940/pexels-photo-18692940.jpeg?auto=compress&cs=tinysrgb&w=600" alt="" loading="lazy"><strong>Make it</strong></li><li><img src="https://images.pexels.com/photos/6147067/pexels-photo-6147067.jpeg?auto=compress&cs=tinysrgb&w=600" alt="" loading="lazy"><strong>Send it</strong></li><li><img src="https://images.pexels.com/photos/7972663/pexels-photo-7972663.jpeg?auto=compress&cs=tinysrgb&w=600" alt="" loading="lazy"><strong>See who wins</strong></li></ol>
   </section>
   <section class="home-shout">
     <h2>Your friends say they know you.<br><em>Make them prove it.</em></h2>
@@ -146,7 +142,7 @@ const ANIME_BAND = `
       <p>Pick your level, from Easy to Legendary, and play on your own.</p>
       <a class="btn btn-primary" href="#quiz">Play the anime quiz</a>
     </div>
-    <div class="spotlight-art" data-art="Monkey D. Luffy|One Piece"><span>🎌</span></div>
+    <div class="spotlight-art" data-art="Luffy|One Piece"><span>🎌</span></div>
   </section>`;
 
 const FIND = `
@@ -211,7 +207,7 @@ export function renderSection(view, key) {
     view.replaceChildren(head, list.length ? grid : empty);
 }
 
-function play(view, quiz, key) {
+export function play(view, quiz, key) {
     let index = 0, score = 0, timer;
     const picks = [];
     const box = el("section", "player");
@@ -255,7 +251,7 @@ function play(view, quiz, key) {
             quiz.questions.forEach((q, i) => box.append(el("p", "", `${q.q}: ${q.options[picks[i]] ?? "skipped"}`)));
         }
         box.append(button("btn btn-primary", "Play again", () => play(view, quiz, key)),
-            button("btn btn-secondary", `Back to ${SECTIONS[key][1]}`, () => renderSection(view, key)));
+            button("btn btn-secondary", `Back to ${SECTIONS[key][1]}`, quiz.back || (() => renderSection(view, key))));
     }
 
     quiz.questions.length ? ask() : finish();

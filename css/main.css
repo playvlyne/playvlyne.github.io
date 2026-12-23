@@ -353,3 +353,13 @@ img.brand-mark { background: none; object-fit: cover; }
 .perks > div + div { border: 2px solid var(--gold); }
 .my-quiz { flex-wrap: wrap; gap: 8px; }
 .spotlight-art { background: linear-gradient(#7fd8ff, #fff3a8); }
+
+.profile-card { position: relative; overflow: hidden; }
+.profile-card .cover { position: absolute; top: 0; left: 0; width: 100%; height: 130px; object-fit: cover; }
+.profile-card > :not(.cover) { position: relative; }
+.picture-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 0; list-style: none; }
+.steps.picture-steps li { display: grid; gap: 8px; padding: 0; text-align: center; background: none; border: 0; }
+.steps.picture-steps li::before { content: none; }
+.picture-steps img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 999px; border: 3px solid var(--gold); }
+.add-question { display: grid; gap: 8px; max-width: 480px; margin-top: 24px; }
+.add-question input { padding: 12px; border-radius: 10px; font: inherit; }
