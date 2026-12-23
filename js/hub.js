@@ -1,5 +1,5 @@
 import { HUB } from "./hub-bank.js?v=1";
-import { el, button, photo, play } from "./sections.js?v=11";
+import { el, button, photo, choose } from "./sections.js?v=12";
 
 const mine = () => { try { return JSON.parse(localStorage.getItem("vlyne_custom")) || {}; } catch { return {}; } };
 const mix = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(p => p[1]);
@@ -9,11 +9,18 @@ const cats = HUB.trim().slice(1).split("\n#").map(block => {
     return { name, pic, rows: rows.map(r => r.split("|")) };
 });
 
+const IDS = { Football: "fb", Basketball: "bb", Tennis: "tn", Music: "mu", Movies: "mv", Gaming: "gm", Anime: "an", Science: "sc", History: "hi", Geography: "ge", Politics: "po", Technology: "tc", Maths: "ma", English: "en", Nature: "na", Nigeria: "ng" };
+function all(cat) {
+    const bank = window.VLYNE_CATS?.find(c => c.id === IDS[cat.name])?.q || [];
+    const rows = [...bank.map(([q, o, c]) => [q, o[c], ...o.filter((_, i) => i !== c)]), ...cat.rows, ...(mine()[cat.name] || [])];
+    return [...new Map(rows.map(r => [r[0], r])).values()];
+}
+
 export function renderHub(view) {
     const grid = el("div", "tile-grid");
     for (const cat of cats) {
         const card = button("tile", "", () => open(view, cat));
-        card.append(el("strong", "", cat.name), el("small", "", `${cat.rows.length + (mine()[cat.name]?.length || 0)} questions`));
+        card.append(el("strong", "", cat.name), el("small", "", `${all(cat).length} questions`));
         photo(card, cat.pic);
         grid.append(card);
     }
@@ -23,7 +30,7 @@ export function renderHub(view) {
 }
 
 function open(view, cat) {
-    const rows = [...cat.rows, ...(mine()[cat.name] || [])];
+    const rows = all(cat);
     const quiz = { title: cat.name, photo: cat.pic, back: () => open(view, cat),
         questions: mix(rows).map(([q, right, ...wrong]) => {
             const options = mix([right, ...wrong]);
@@ -43,7 +50,5 @@ function open(view, cat) {
         localStorage.setItem("vlyne_custom", JSON.stringify(all));
         open(view, cat);
     };
-    view.replaceChildren(el("h1", "", cat.name),
-        button("btn btn-primary", `Play ${rows.length} questions`, () => play(view, quiz, "hub")),
-        button("btn btn-secondary", "All categories", () => renderHub(view)), form);
+    choose(view, quiz, "hub", () => renderHub(view)).append(form);
 }

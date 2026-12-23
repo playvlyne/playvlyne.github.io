@@ -657,10 +657,16 @@
       tabs.hidden = !!t; none.hidden = found > 0;
       Array.prototype.forEach.call(tabs.children, function (b, i) { b.classList.toggle("on", (i === 1) === know); b.setAttribute("aria-pressed", String((i === 1) === know)); });
     }
-    ["💜 About you", "🧠 Knowledge"].forEach(function (name, i) { var b = h("button", "chip", name); b.onclick = function () { know = i === 1; show(); }; tabs.append(b); });
+    ["💜 About you", "🧠 Knowledge"].forEach(function (name, i) { var b = h("button", "chip", name); b.onclick = function () { if (i === 1) { location.hash = "hub"; return; } know = false; show(); }; tabs.append(b); });
     find.type = "text"; find.placeholder = "Search categories..."; find.setAttribute("aria-label", "Search categories"); find.oninput = show;
     w.append(find, tabs, g, none); show(); return w;
   }
+
+  [["mt","🎧","My Music Taste","Which genre do I play most?:Afrobeats:Hip-hop:Gospel:R&B|When do I listen to music?:All day:In traffic:At night:While working|My karaoke style?:Loud and proud:Shy:Only chorus:Never|Who controls the aux?:Me:Friends:Whoever grabs it:Nobody|A new song I love gets?:100 replays:Shared:Added to a list:Forgotten|My concert mood?:Front row:Recording it all:Dancing:Stayed home"],
+     ["mo","💸","Me and Money","Alert just came in. I...?:Save:Eat out:Shop:Pay debts|I am mostly?:A saver:A spender:A giver:An investor|I waste money on?:Food:Data:Clothes:Games|A friend asks to borrow. I...?:Give it:Give half:Say no politely:Ghost|My dream purchase?:House:Car:Trip:Business|Month end finds me?:Comfortable:Managing:Soaking garri:Calling home"],
+     ["tr","✈️","Travel and Vibes","My ideal trip?:Beach:City:Village:Mountains|I pack?:A week early:The night before:Too much:Too little|On a road trip I?:Sleep:Gist:Pick music:Complain|First thing on arrival?:Photos:Food:Sleep:Explore|I travel best with?:Friends:Family:Partner:Alone|I forget?:Charger:Toothbrush:ID:Nothing"]
+    ].forEach(function (x) { CATS.push({ id: x[0], e: x[1], n: x[2], c: "#ffe08a", q: x[3].split("|").map(function (r) { var p = r.split(":"); return [p[0], p.slice(1)]; }) }); });
+  window.VLYNE_CATS = CATS;
 
   // ---- screens ----
   function home() {
@@ -783,7 +789,7 @@
       if (bad) { msg.textContent = "Check question " + bad + ": add the question, at least two answers, and tick the true one."; return; }
       if (out.length < 3) { msg.textContent = "Add at least 3 complete questions."; return; }
       try { localStorage.setItem("vlyne_name", name); } catch (e) {}
-      var d = { n: name, q: out }; if (k) d.k = k.id; if (k && k.z) d.z = 1; if (Number(tm.value)) d.tt = Number(tm.value);
+      var d = { n: name, q: out }; if (k && k.id) d.k = k.id; if (k && k.z) d.z = 1; if (Number(tm.value)) d.tt = Number(tm.value);
       if (!confirm("Are you 18 or older, or do you have a parent or guardian\u2019s permission to make a quiz?")) return; go.textContent = "Making your link..."; go.disabled = true;
       if (!live) return share(d, null);
       save(d, function (id) { if (id) remember(id, name); share(d, id); });
@@ -795,7 +801,7 @@
     wipe();
     var link = id ? base() + "#" + id : base() + "#q=" + enc(d);
     var text = chal && !d.z ? "Hey " + chal.to + ", I scored " + chal.s + "/" + chal.n + " on your Vlyne! Now see if YOU know ME: " + link
-      : d.z ? "🧠 " + d.n + " made a " + cat(d.k).n + " quiz on Vlyne. Can you beat them? " + link
+      : d.z ? "🧠 " + d.n + " made a " + (cat(d.k) || { n: "Vlyne" }).n + " quiz on Vlyne. Can you beat them? " + link
       : "💜 " + d.n + " made a Vlyne quiz about themselves. Think you know them? Take it here: " + link;
     app.append(h("div", "big", "🎉"), h("h1", "", "Your Vlyne is ready!"), h("p", "", d.z ? "Send this link to your friends and see who scores highest." : "Send this link to your friends. Whoever scores highest knows you best."));
     var c = h("div", "card"), i = h("input"); i.type = "text"; i.readOnly = true; i.value = link; c.append(i);
@@ -951,7 +957,7 @@
     document.getElementById("view").replaceChildren(app);
     document.getElementById("sidebar").classList.remove("open");
     var lg = /^#q=([\w-]{1,6000})$/.exec(hs), sh = /^#([a-z0-9]{8})$/.exec(hs), da = /^#d=([a-z0-9]{8})$/.exec(hs), nw = /^#new(?:\/([a-z]{2}))?$/.exec(hs);
-    if (nw) { if (!nw[1]) return pick(); if (nw[1] === "cu") return edit(null); var k = cat(nw[1]); return k ? edit(k) : pick(); }
+    if (nw) { if (!nw[1]) return pick(); if (nw[1] === "cu") return edit(null); if (nw[1] === "zz") return window.VLYNE_PRESET ? edit(window.VLYNE_PRESET) : pick(); var k = cat(nw[1]); return k ? edit(k) : pick(); }
     if (lg) { try { var d = dec(lg[1]); if (valid(d)) { quiz = d; qid = null; return intro(); } } catch (e) {} return broken(); }
     if (sh && live) { wipe(); app.append(h("div", "big", "⏳"), h("h1", "", "Loading the quiz...")); return load(sh[1], function (d) { if (d) { quiz = d; qid = sh[1]; intro(); } else broken(); }); }
     if (da && live) return dash(da[1]);

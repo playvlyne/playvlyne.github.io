@@ -5,8 +5,8 @@
 ========================================== */
 
 import { animeQuestions } from "./anime-questions.js?v=2";
-import { SECTIONS, renderHomePage, renderSection } from "./sections.js?v=11";
-import { renderHub } from "./hub.js?v=1";
+import { SECTIONS, renderHomePage, renderSection } from "./sections.js?v=12";
+import { renderHub } from "./hub.js?v=2";
 
 
 /* ==========================================
@@ -760,7 +760,7 @@ function renderAnimeSetup() {
         <section class="anime-setup">
 
             <div class="anime-setup-hero">
-                <div class="hero-face" data-art="Luffy|One Piece"></div>
+                <div class="hero-face" data-art="Eren Yeager|Attack on Titan"></div>
                 <span class="anime-eyebrow">VLYNE ORIGINAL</span>
 
                 <h1>
@@ -819,6 +819,10 @@ function renderAnimeSetup() {
                         </button>
                     `).join("")}
                 </div>
+
+                <div class="anime-setup-heading"><h2>Timer</h2></div>
+                <label><input type="checkbox" id="anime-timer-toggle" ${animeQuizState.timerEnabled ? "checked" : ""}> Time each question</label>
+                <select id="anime-timer-duration" class="timer-pick">${[10, 20, 30].map(s => `<option value="${s}" ${animeQuizState.timerSeconds === s ? "selected" : ""}>${s} seconds</option>`).join("")}</select>
 
                 <div id="anime-start-summary">
                     ${renderAnimeStartSummary()}

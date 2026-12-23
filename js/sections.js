@@ -80,7 +80,7 @@ const HOME_INFO = `
   <section class="home-block">
     <p class="eyebrow">HOW IT WORKS</p>
     <h2>Make. Send. Laugh.</h2>
-    <ol class="steps picture-steps"><li><img src="https://images.pexels.com/photos/18692940/pexels-photo-18692940.jpeg?auto=compress&cs=tinysrgb&w=600" alt="" loading="lazy"><strong>Make it</strong></li><li><img src="https://images.pexels.com/photos/6147067/pexels-photo-6147067.jpeg?auto=compress&cs=tinysrgb&w=600" alt="" loading="lazy"><strong>Send it</strong></li><li><img src="https://images.pexels.com/photos/7972663/pexels-photo-7972663.jpeg?auto=compress&cs=tinysrgb&w=600" alt="" loading="lazy"><strong>See who wins</strong></li></ol>
+    <ol class="steps picture-steps"><li><img src="https://images.pexels.com/photos/8263318/pexels-photo-8263318.jpeg?auto=compress&cs=tinysrgb&w=600" alt="" loading="lazy"><strong>Make it</strong><span>Pick a quiz, edit the questions and tick the true answers.</span></li><li><img src="https://images.pexels.com/photos/6140384/pexels-photo-6140384.jpeg?auto=compress&cs=tinysrgb&w=600" alt="" loading="lazy"><strong>Send it</strong><span>Share your link on WhatsApp or your group chat.</span></li><li><img src="https://images.pexels.com/photos/34340803/pexels-photo-34340803.jpeg?auto=compress&cs=tinysrgb&w=600" alt="" loading="lazy"><strong>See who wins</strong><span>The leaderboard shows who scored highest.</span></li></ol>
   </section>
   <section class="home-shout">
     <h2>Your friends say they know you.<br><em>Make them prove it.</em></h2>
@@ -141,8 +141,9 @@ const ANIME_BAND = `
       <h2>980+ anime questions</h2>
       <p>Pick your level, from Easy to Legendary, and play on your own.</p>
       <a class="btn btn-primary" href="#quiz">Play the anime quiz</a>
+      <a class="btn btn-secondary" href="#new/an">Create and send to friends</a>
     </div>
-    <div class="spotlight-art" data-art="Luffy|One Piece"><span>🎌</span></div>
+    <div class="spotlight-art" data-art="Eren Yeager|Attack on Titan"><span>🎌</span></div>
   </section>`;
 
 const FIND = `
@@ -194,7 +195,7 @@ export function renderSection(view, key) {
     head.append(el("h1", "", title), el("p", "", text));
     const grid = el("div", "tile-grid");
     for (const quiz of list) {
-        const card = button("tile", "", () => play(view, quiz, key));
+        const card = button("tile", "", () => choose(view, quiz, key, () => renderSection(view, key)));
         card.append(el("strong", "", quiz.title), el("small", "", `${quiz.questions.length} questions`));
         photo(card, quiz.photo || PHOTOS[key]);
         grid.append(card);
@@ -205,6 +206,23 @@ export function renderSection(view, key) {
     go.href = "#quiz";
     empty.append(el("p", "", "New quizzes are on the way."), go);
     view.replaceChildren(head, list.length ? grid : empty);
+}
+
+export function choose(view, quiz, key, back) {
+    const time = el("select", "timer-pick");
+    for (const s of [0, 10, 20, 30]) time.append(new Option(s ? `${s} seconds per question` : "No timer", s));
+    const actions = el("div", "choose");
+    actions.append(el("h1", "", quiz.title), time,
+        button("btn btn-primary", "▶ Play", () => play(view, { ...quiz, seconds: Number(time.value) }, key)),
+        button("btn btn-secondary", "Create and send to friends", () => {
+            const graded = quiz.questions.every(q => q.answer !== undefined);
+            window.VLYNE_PRESET = { e: "🧠", n: quiz.title, z: graded ? 1 : 0,
+                q: quiz.questions.slice(0, 20).map(q => [q.q, q.options, q.answer]) };
+            location.hash = "new/zz";
+        }),
+        button("link", "Back", back));
+    view.replaceChildren(actions);
+    return actions;
 }
 
 export function play(view, quiz, key) {
