@@ -5,7 +5,7 @@
 ========================================== */
 
 import { animeQuestions } from "./anime-questions.js?v=2";
-import { SECTIONS, renderHomePage, renderSection } from "./sections.js?v=8";
+import { SECTIONS, renderHomePage, renderSection } from "./sections.js?v=9";
 
 
 /* ==========================================
@@ -753,7 +753,7 @@ function renderAnimeSetup() {
         <section class="anime-setup">
 
             <div class="anime-setup-hero">
-                <div class="hero-face" data-art="Satoru Gojo|Jujutsu Kaisen"></div>
+                <div class="hero-face" data-art="Light Yagami|Death Note"></div>
                 <span class="anime-eyebrow">VLYNE ORIGINAL</span>
 
                 <h1>

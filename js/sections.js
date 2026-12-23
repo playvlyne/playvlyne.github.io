@@ -1,16 +1,17 @@
 /* Home, the six sections and one player that runs every quiz in content.js */
-import { BANK } from "./content.js?v=2";
+import { BANK } from "./content.js?v=3";
 
 export const SECTIONS = {
     trend: ["🔥", "Trending", "What's popular"],
     subjective: ["💬", "Subjective", "What you think"],
     fun: ["🎉", "Personality & Fun", "Discover yourself and play"],
+    kdrama: ["🇰🇷", "K-Drama", "Trivia, personality and hot takes"],
     hub: ["📚", "Quiz Hub", "What you know"],
     challenge: ["🏆", "Challenge", "What you can achieve"]
 };
 
 // Wikipedia article whose picture each place uses. Change a name to change the photo.
-const PHOTOS = { trend: "Concert", subjective: "Conversation", fun: "Carnival", hub: "Library", challenge: "Trophy" };
+const PHOTOS = { trend: "Concert", subjective: "Conversation", fun: "Carnival", hub: "Library", kdrama: "Seoul", challenge: "Trophy" };
 
 async function photo(node, title, width = 500) {
     try {
@@ -39,6 +40,41 @@ function button(cls, text, run) {
     node.onclick = run;
     return node;
 }
+// Social proof: only real numbers. Live counts appear if the database allows counting.
+function stat(big, label) {
+    const box = el("div", "proof-item");
+    box.append(el("strong", "", big), el("span", "", label));
+    return box;
+}
+function statStrip() {
+    const strip = el("section", "proof");
+    strip.append(stat("980+", "anime questions"), stat("24", "quiz categories"), stat("Free", "to play and create"));
+    return strip;
+}
+async function countAll(collectionId, allDescendants) {
+    const reply = await fetch("https://firestore.googleapis.com/v1/projects/vlyne-3e07c/databases/(default)/documents:runAggregationQuery?key=AIzaSyDGD4UanW5QBKr4-38QqdVhxpkGAmbKI8g", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ structuredAggregationQuery: {
+            structuredQuery: { from: [{ collectionId, allDescendants }] },
+            aggregations: [{ alias: "n", count: {} }] } })
+    });
+    if (!reply.ok) return 0;
+    return Number((await reply.json())[0]?.result?.aggregateFields?.n?.integerValue) || 0;
+}
+async function liveCounts(strip) {
+    for (const [name, deep, label] of [["results", true, "answers from friends"], ["quizzes", false, "quizzes created"]]) {
+        try {
+            const n = await countAll(name, deep);
+            if (n >= 10) {
+                const box = stat(n.toLocaleString(), label);
+                box.classList.add("live");
+                strip.prepend(box);
+            }
+        } catch (error) { console.warn(error); }
+    }
+}
+
 // Home: the header, how it works, and who makes Vlyne. The sidebar does the navigating.
 const HOME_INFO = `
   <section class="home-block">
@@ -52,6 +88,8 @@ const HOME_INFO = `
   </section>
   <section class="home-shout">
     <h2>Your friends say they know you.<br><em>Make them prove it.</em></h2>
+    <a class="btn cta" href="#new">Create your quiz now →</a>
+    <p>It is free, and you do not need an account.</p>
   </section>
   <section class="company">
     <img src="lordsgarden.png" alt="LORDSGARDEN logo" width="88" height="88">
@@ -68,19 +106,19 @@ const HOME_INFO = `
   </section>`;
 
 // Category tour. Put your own picture at images/<name>.jpg to replace any card photo.
-// [name, link, emoji, title, text, Wikipedia article for the stand-in picture]
+// [name, link, emoji, title, text, Pexels photo number (young people, free to use)]
 const TOPICS = [
-    ["football", "#new/fb", "⚽", "Football", "Clubs, legends and big nights.", "Football (ball)"],
-    ["music", "#new/mu", "🎵", "Music", "Artists, hits and lyrics people argue about.", "Microphone"],
-    ["movies", "#new/mv", "🎬", "Movies & TV", "Blockbusters, Nollywood and binge nights.", "Clapperboard"],
-    ["gaming", "#new/gm", "🎮", "Gaming", "For the one who never drops the pad.", "Game controller"],
-    ["science", "#new/sc", "🔬", "Science", "From atoms to planets.", "Laboratory glassware"],
-    ["geography", "#new/ge", "🌍", "Geography", "Capitals, rivers and countries.", "Globe"],
-    ["food", "#new/fd", "🍛", "Food & Naija Life", "Jollof, gist and everyday Naija.", "Jollof rice"],
-    ["friends", "#new/bf", "👯", "Best Friends", "Find out who really knows you.", "High five"]
+    ["football", "#new/fb", "⚽", "Football", "Clubs, legends and big nights.", 39095030],
+    ["music", "#new/mu", "🎵", "Music", "Artists, hits and lyrics people argue about.", 8005447],
+    ["movies", "#new/mv", "🎬", "Movies & TV", "Blockbusters, Nollywood and binge nights.", 8263318],
+    ["gaming", "#new/gm", "🎮", "Gaming", "For the one who never drops the pad.", 7862600],
+    ["science", "#new/sc", "🔬", "Science", "From atoms to planets.", 8471840],
+    ["geography", "#new/ge", "🌍", "Geography", "Capitals, rivers and countries.", 5621907],
+    ["food", "#new/fd", "🍛", "Food & Naija Life", "Jollof, gist and everyday Naija.", 6140384],
+    ["friends", "#new/bf", "👯", "Best Friends", "Find out who really knows you.", 34340803]
 ];
 
-function topicCard([name, href, emoji, title, text, article]) {
+function topicCard([name, href, emoji, title, text, id]) {
     const card = el("a", "topic");
     card.href = href;
     const art = el("div", "topic-art", emoji);
@@ -89,7 +127,10 @@ function topicCard([name, href, emoji, title, text, article]) {
         art.style.setProperty("--photo", `url("${own.src}")`);
         art.classList.add("has-photo");
     };
-    own.onerror = () => photo(art, article);
+    own.onerror = () => {
+        own.onerror = null;
+        own.src = `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=600`;
+    };
     own.src = `images/${name}.jpg`;
     const body = el("div", "topic-body");
     body.append(el("strong", "", title), el("span", "", text), el("em", "", "Make this quiz →"));
@@ -101,11 +142,11 @@ const ANIME_BAND = `
   <section class="spotlight">
     <div class="spotlight-text">
       <p class="eyebrow">ANIME UNIVERSE</p>
-      <h2>1,000+ anime questions</h2>
+      <h2>980+ anime questions</h2>
       <p>Pick your level, from Easy to Legendary, and play on your own.</p>
       <a class="btn btn-primary" href="#quiz">Play the anime quiz</a>
     </div>
-    <div class="spotlight-art" data-art="Satoru Gojo|Jujutsu Kaisen"><span>🎌</span></div>
+    <div class="spotlight-art" data-art="Light Yagami|Death Note"><span>🎌</span></div>
   </section>`;
 
 const FIND = `
@@ -122,17 +163,24 @@ const FIND = `
 
 export function renderHomePage(view) {
     const hero = el("section", "home-hero lively");
-    const make = el("a", "btn btn-primary", "Create a quiz");
+    const make = el("a", "btn btn-primary", "Create your quiz →");
     make.href = "#new";
+    const guest = el("a", "btn btn-ghost", "Play as guest");
+    guest.href = "#quiz";
+    const actions = el("div", "hero-actions");
+    actions.append(make, guest);
     hero.append(el("h1", "", "How well do your friends know you?"),
-        el("p", "", "Make a quiz about yourself, share the link and see who scores highest."), make);
+        el("p", "", "Make a quiz about yourself, share the link and see who scores highest."), actions,
+        el("small", "", "Free. No account needed."));
     // Header slideshow: free Pexels photos (swap the numbers to change them)
-    hero.prepend(...[13908956, 36752392, 12896324].map(id => {
+    hero.prepend(...[18692940, 6147067, 7972663].map(id => {
         const slide = el("div", "slide");
         slide.style.backgroundImage = `url("https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1400")`;
         return slide;
     }));
-    view.replaceChildren(hero);
+    const stats = statStrip();
+    view.replaceChildren(hero, stats);
+    liveCounts(stats);
     const tour = el("section", "home-block");
     const grid = el("div", "topics");
     grid.append(...TOPICS.map(topicCard));
@@ -145,7 +193,7 @@ export function renderHomePage(view) {
 
 export function renderSection(view, key) {
     const [, title, text] = SECTIONS[key];
-    const list = BANK.filter(quiz => key === "trend" ? quiz.trending : (quiz.section === "personality" ? "fun" : quiz.section) === key);
+    const list = BANK.filter(quiz => key === "trend" ? quiz.trending : [].concat(quiz.section).some(s => (s === "personality" ? "fun" : s) === key));
     const head = el("div", "section-heading");
     head.append(el("h1", "", title), el("p", "", text));
     const grid = el("div", "tile-grid");
@@ -156,7 +204,11 @@ export function renderSection(view, key) {
         grid.append(card);
     }
     photo(head, PHOTOS[key], 960);
-    view.replaceChildren(head, list.length ? grid : el("p", "empty", "New quizzes are on the way."));
+    const empty = el("div", "empty-state");
+    const go = el("a", "btn btn-primary", "Play the anime quiz");
+    go.href = "#quiz";
+    empty.append(el("p", "", "New quizzes are on the way."), go);
+    view.replaceChildren(head, list.length ? grid : empty);
 }
 
 function play(view, quiz, key) {

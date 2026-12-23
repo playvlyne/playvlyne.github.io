@@ -302,3 +302,38 @@ img.brand-mark { background: none; object-fit: cover; }
 .find a { display: grid; gap: 4px; padding: 18px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface-2); }
 .find span { color: var(--muted); font-size: .9rem; }
 @media (max-width: 560px) { .topics { grid-template-columns: 1fr 1fr; } .topic-art { height: 110px; } }
+
+/* BRIGHT PHOTOS, STATS, CTA */
+.home-hero.lively { background: #111018; }
+.home-hero.lively::after { background: linear-gradient(transparent 30%, rgba(0,0,0,.72)); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.home-hero.lively .btn-ghost { background: #fff; border-color: #fff; color: #17121f; animation: none; }
+.home-hero.lively small { font-weight: 700; text-shadow: 0 2px 8px rgba(0,0,0,.8); }
+.topic-art { background-color: #2a2438; background-image: none; }
+.topic-art.has-photo { background: var(--photo) center / cover; }
+.proof { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 10px; margin-top: 14px; }
+.proof-item { display: grid; justify-items: center; align-content: center; gap: 2px; padding: 14px 8px; text-align: center; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.proof-item strong { font: 700 1.5rem var(--heading); color: var(--gold); }
+.proof-item span { font-size: .8rem; color: var(--muted); }
+.proof-item.live strong::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 7px; border-radius: 50%; background: var(--green); vertical-align: middle; }
+.proof + .spotlight { margin-top: 14px; }
+.home-shout { display: grid; justify-items: center; gap: 14px; }
+.home-shout .cta { background: var(--gold); border-color: var(--gold); color: #25104a; padding: 16px 34px; font-size: 1.15rem; }
+
+/* Anime picture stays inside its box */
+.anime-setup-hero .hero-face { position: relative; inset: auto; justify-self: center; width: 150px; height: 150px; overflow: hidden; border-radius: 50%; border: 3px solid var(--gold); background: var(--surface-2); }
+.anime-setup-hero .hero-face img { width: 100%; height: 100%; max-height: none; border-radius: 0; object-fit: cover; object-position: center top; }
+
+/* Compact menu on phones */
+@media (max-width: 860px) {
+  .sidebar { width: min(220px, 70vw); height: 100dvh; gap: 8px; padding: 12px 10px; }
+  .sidebar.open { box-shadow: 0 0 0 100vmax rgba(0,0,0,.55); }
+  .sidebar .brand { font-size: 1.3rem; }
+  .sidebar-close { margin-bottom: -38px; padding: 6px 10px; }
+  .sidebar .profile-mini { padding: 6px 8px; }
+  .sidebar .profile-mini small, .sidebar .upgrade-card, .sidebar .nav-label { display: none; }
+  .sidebar .avatar { width: 30px; height: 30px; }
+  .sidebar .nav-item { padding: 7px 10px; font-size: .92rem; }
+  .spotlight-art { height: 240px; flex-basis: 100%; }
+  .spotlight-text { flex-basis: 100%; }
+}
