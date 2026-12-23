@@ -26,7 +26,7 @@
 
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="css/main.css?v=26">
+    <link rel="stylesheet" href="css/main.css?v=27">
 </head>
 
 <body>
@@ -226,7 +226,7 @@ setTimeout(async () => {
             report.push("js/" + file + ": " + (reply.ok ? "found" : "MISSING (" + reply.status + ")"));
         } catch { report.push("js/" + file + ": could not be checked"); }
     }
-    try { await import("./js/app.js?v=27"); } catch (e) { report.push("Error: " + e.message); }
+    try { await import("./js/app.js?v=28"); } catch (e) { report.push("Error: " + e.message); }
     if (scriptError) report.push("Error: " + scriptError);
     box.style.whiteSpace = "pre-line";
     box.textContent = report.join("\n");
@@ -235,9 +235,10 @@ setTimeout(async () => {
 
 <!-- APPLICATION JAVASCRIPT -->
 <script defer src="js/nav.js?v=1"></script>
-<script defer src="js/friend.js?v=11"></script>
-<script type="module" src="js/app.js?v=27"></script>
-<script type="module" src="js/auth.js?v=9"></script>
+<script defer src="js/quiz-ui.js?v=1"></script>
+<script defer src="js/friend.js?v=12"></script>
+<script type="module" src="js/app.js?v=28"></script>
+<script type="module" src="js/auth.js?v=10"></script>
 <script type="module" src="js/profile.js?v=3"></script>
 
 </body>

@@ -154,7 +154,8 @@ function showUser(user) {
     document.getElementById("mini-name").textContent = user ? name : "Guest User";
     document.getElementById("mini-avatar").textContent = initials;
     document.getElementById("top-profile").textContent = initials;
-    button.textContent = user ? "Sign out" : "Sign in";
+    button.hidden = !!user;   // Sign out lives on the Profile page
+    document.body.classList.toggle("signed-in", !!user);
     if (location.hash === "#profile") window.dispatchEvent(new HashChangeEvent("hashchange"));
 }
 // Keeps the list of quizzes on the account
@@ -176,4 +177,5 @@ window.addEventListener("vlyne-delete", async ({ detail }) => {
     const list = (await getDoc(ref)).data()?.quizzes || [];
     await setDoc(ref, { quizzes: list.filter(q => q.id !== detail) }, { merge: true });
 });
+document.addEventListener("click", e => { if (e.target.closest("[data-sign-out]")) button.onclick(); });
 onAuthStateChanged(auth, user => { showUser(user); sync(); });

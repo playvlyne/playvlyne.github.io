@@ -4,8 +4,8 @@
    Rebuilt Application
 ========================================== */
 
-import { SECTIONS, renderHomePage, renderSection, play } from "./sections.js?v=15";
-import { renderHub, playCategory } from "./hub.js?v=5";
+import { SECTIONS, renderHomePage, renderSection, play } from "./sections.js?v=16";
+import { renderHub, playCategory } from "./hub.js?v=6";
 
 
 /* ==========================================
@@ -79,6 +79,7 @@ let animeQuizState = {
     timerSeconds: 20,
     timeLeft: 20,
     timerInterval: null,
+    review: null,
     startedAt: null,
     settings: {
         difficulties: [],
@@ -267,9 +268,9 @@ function renderPage(route) {
         return;
     }
     if (route === "play/nr") return play(view, {
-        title: "How Well Do You Know Naruto?", direct: true, back: () => { location.hash = "trend"; },
+        title: "How Well Do You Know Naruto?", photo: "Naruto", direct: true, back: () => { location.hash = "trend"; },
         questions: shuffleArray(validAnimeQuestions.filter(q => q.anime === "Naruto")).slice(0, 10)
-            .map(q => ({ q: q.question, options: q.options, answer: q.answer }))
+            .map(q => ({ q: q.question, options: q.options, answer: q.answer, why: q.explanation }))
     }, "trend");
     if (route.startsWith("play/")) return playCategory(view, route.slice(5));
     if (route === "hub") return renderHub(view);
@@ -711,6 +712,7 @@ function renderProfile() {
                 data-edit-profile>
                 Edit profile
             </button>
+            <button class="btn btn-secondary" data-sign-out>Sign out</button>
         </div>
 
         <section class="content-section perks">
@@ -1018,6 +1020,7 @@ function startAnimeQuiz() {
     animeQuizState.answered = false;
     animeQuizState.selected = null;
     animeQuizState.answers = [];
+    animeQuizState.review = null;
     animeQuizState.mode = "playing";
     animeQuizState.startedAt = Date.now();
 
@@ -1051,8 +1054,6 @@ function startAnimeTimer() {
 
     if (!animeQuizState.timerEnabled) return;
 
-    animeQuizState.timeLeft = animeQuizState.timerSeconds;
-
     animeQuizState.timerInterval = setInterval(() => {
         if (animeQuizState.mode !== "playing" ||
             animeQuizState.answered) {
@@ -1080,6 +1081,7 @@ function startAnimeTimer() {
                 correct: false,
                 timedOut: true
             });
+            animeQuizState.review = null;
 
             renderAnimeQuiz();
         }
@@ -1103,14 +1105,18 @@ function renderAnimeQuiz() {
     animeQuizState.mode = "playing";
 
     const total = animeQuizState.questions.length;
-    const index = animeQuizState.index;
+    const review = animeQuizState.review;
+    const index = review ?? animeQuizState.index;
+    const past = review === null ? null : animeQuizState.answers[review];
+    const answered = past ? true : animeQuizState.answered;
+    const selected = past ? past.selected : animeQuizState.selected;
 
     if (!total) {
         renderAnimeSetup();
         return;
     }
 
-    if (index >= total) {
+    if (animeQuizState.index >= total) {
         renderAnimeResults();
         return;
     }
@@ -1209,10 +1215,10 @@ function renderAnimeQuiz() {
                     ${question.options.map((option, i) => {
                         let stateClass = "";
 
-                        if (animeQuizState.answered) {
+                        if (answered) {
                             if (i === question.answer) {
                                 stateClass = "answer-correct";
-                            } else if (i === animeQuizState.selected) {
+                            } else if (i === selected) {
                                 stateClass = "answer-wrong";
                             }
                         }
@@ -1221,7 +1227,7 @@ function renderAnimeQuiz() {
                             <button
                                 class="anime-option ${stateClass}"
                                 data-anime-answer="${i}"
-                                ${animeQuizState.answered ? "disabled" : ""}>
+                                ${answered ? "disabled" : ""}>
 
                                 <span class="anime-option-letter">
                                     ${String.fromCharCode(65 + i)}
@@ -1230,8 +1236,8 @@ function renderAnimeQuiz() {
                                 <span>${escapeHTML(option)}</span>
 
                                 <span class="anime-option-check">
-                                    ${animeQuizState.answered && i === question.answer ? "✓" : ""}
-                                    ${animeQuizState.answered && i === animeQuizState.selected && i !== question.answer ? "✕" : ""}
+                                    ${answered && i === question.answer ? "✓" : ""}
+                                    ${answered && i === selected && i !== question.answer ? "✕" : ""}
                                 </span>
 
                             </button>
@@ -1241,14 +1247,14 @@ function renderAnimeQuiz() {
                 </div>
 
 
-                ${animeQuizState.answered ? `
+                ${answered ? `
 
                     <div class="anime-feedback">
 
                         <strong>
-                            ${animeQuizState.selected === question.answer
+                            ${selected === question.answer
                                 ? "CORRECT — EXCELLENT"
-                                : animeQuizState.selected === -1
+                                : selected === -1
                                     ? "TIME IS UP"
                                     : "NOT QUITE — KEEP GOING"}
                         </strong>
@@ -1272,6 +1278,8 @@ function renderAnimeQuiz() {
 
             </article>
 
+
+            ${index ? `<button class="btn btn-secondary" data-anime-prev>← Previous question</button>` : ""}
 
             <div class="anime-game-footer">
                 <span>${percentage}% current accuracy</span>
@@ -1355,7 +1363,11 @@ async function fillArt(area, character, anime) {
 
 function loadAnimeCharacterArtwork(question) {
     const area = document.getElementById("anime-character-area");
-    if (area && question.character) fillArt(area, question.character, question.anime || "");
+    if (!area) return;
+    const answer = question.options[question.answer];
+    area.replaceChildren(window.VUI.hint(question.hint || (window.VUI.leaks(question.anime, answer)
+        ? "Think back to the main story and cast." : `This one is from ${question.anime}.`)));
+    if (question.character && !window.VUI.leaks(question.character, answer)) fillArt(area, question.character, question.anime || "");
 }
 
 async function fillPhoto(area, title) {
@@ -1445,6 +1457,10 @@ function answerAnimeQuestion(answer) {
 
 
 function nextAnimeQuestion() {
+    if (animeQuizState.review !== null) {
+        if (++animeQuizState.review >= animeQuizState.index) animeQuizState.review = null;
+        return renderAnimeQuiz();
+    }
     if (!animeQuizState.answered) return;
 
     animeQuizState.index++;
@@ -1618,6 +1634,11 @@ function renderAnimeResults() {
         </section>
     `;
 
+    const full = view.firstElementChild;
+    full.hidden = true;
+    view.prepend(window.VUI.result({ score: correct, total, again: startAnimeQuiz,
+        review: () => { full.hidden = false; full.scrollIntoView({ behavior: "smooth" }); } }));
+
     localStorage.setItem(
         "vlyne_anime_last_score",
         JSON.stringify({
@@ -1764,6 +1785,12 @@ document.addEventListener("click", event => {
     /* Answer question */
     if (target.hasAttribute("data-anime-answer")) {
         answerAnimeQuestion(Number(target.dataset.animeAnswer));
+        return;
+    }
+
+    if (target.hasAttribute("data-anime-prev")) {
+        animeQuizState.review = (animeQuizState.review ?? animeQuizState.index) - 1;
+        renderAnimeQuiz();
         return;
     }
 

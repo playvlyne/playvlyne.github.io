@@ -153,8 +153,8 @@ export function choose(view, quiz, key, back) {
 }
 
 export function play(view, quiz, key) {
-    let index = 0, score = 0, timer;
-    const picks = [];
+    const total = quiz.questions.length, picks = [], ends = [];
+    let at = 0, timer;
     const box = el("section", "player");
     view.replaceChildren(box);
     // A quiz opened from a Play button goes back to the previous page instead
@@ -162,61 +162,74 @@ export function play(view, quiz, key) {
         clearInterval(timer);
         choose(view, quiz, key, quiz.menuBack || (() => renderSection(view, key)));
     });
-
-    function next(choice) {
-        clearInterval(timer);
-        picks.push(choice);
-        if (choice !== null && choice === quiz.questions[index].answer) score++;
-        index++;
-        index < quiz.questions.length ? ask() : finish();
-    }
+    const go = i => { at = i; at < total ? ask() : finish(); };
 
     function ask() {
-        const item = quiz.questions[index];
-        box.replaceChildren(el("small", "", `${index + 1} of ${quiz.questions.length}`), el("h2", "", item.q));
-        const picture = el("div", "question-photo");
-        box.append(picture);
-        photo(picture, item.photo || quiz.photo || PHOTOS[key], 960);
-        const choices = item.options.map((option, i) => button("btn btn-secondary", option, () => reveal(i)));
+        clearInterval(timer);
+        const item = quiz.questions[at], done = at < picks.length, graded = item.answer !== undefined;
+        box.replaceChildren(el("small", "", `${at + 1} of ${total}${done ? " (review)" : ""}`), el("h2", "", item.q));
+        const media = el("div");
+        box.append(media);
+        const answer = graded ? item.options[item.answer] : "";
+        const topic = item.photo || quiz.photo || PHOTOS[key];
+        window.VUI.media(media, window.VUI.leaks(topic, answer) ? "" : topic,
+            item.hint || (graded ? "Rule out the options you know are wrong first." : "No right answer. Go with your first instinct."));
+        const choices = item.options.map((option, i) => button("btn btn-secondary", option, () => lock(i)));
         box.append(...choices);
-        // Show right or wrong before moving on (opinion questions move straight on)
-        function reveal(choice) {
-            clearInterval(timer);
-            if (item.answer === undefined) return next(choice);
+        if (done) {
             choices.forEach(c => { c.disabled = true; });
-            choices[item.answer].classList.add("is-right");
-            choices[item.answer].textContent += " ✓";
-            if (choice !== null && choice !== item.answer) {
-                choices[choice].classList.add("is-wrong");
-                choices[choice].textContent += " ✗";
+            const mine = picks[at];
+            if (mine !== null) choices[mine].classList.add("is-picked");
+            if (graded) {
+                choices[item.answer].classList.add("is-right");
+                choices[item.answer].textContent += " ✓";
+                if (mine !== null && mine !== item.answer) {
+                    choices[mine].classList.add("is-wrong");
+                    choices[mine].textContent += " ✗";
+                }
+                const why = item.why || item.explanation;
+                if (why) box.append(el("p", "q-why", why));
             }
-            setTimeout(() => { if (box.isConnected) next(choice); }, 1000);
         }
-        if (!quiz.seconds) return;
-        let left = quiz.seconds;
-        const clock = el("strong", "", `${left}s`);
+        const nav = el("div", "q-actions");
+        if (at) nav.append(button("btn btn-secondary", "← Previous question", () => go(at - 1)));
+        if (done) nav.append(button("btn btn-primary", at + 1 < total ? "Next" : "See results", () => go(at + 1)));
+        box.append(nav);
+        if (done || !quiz.seconds) return;
+        ends[at] ||= Date.now() + quiz.seconds * 1000;
+        const clock = el("strong");
         box.append(clock);
-        timer = setInterval(() => {
+        const tick = () => {
             if (!box.isConnected) return clearInterval(timer);
-            clock.textContent = `${--left}s`;
-            if (left <= 0) reveal(null);
-        }, 1000);
+            const left = Math.ceil((ends[at] - Date.now()) / 1000);
+            clock.textContent = `${Math.max(0, left)}s`;
+            if (left <= 0) lock(null);
+        };
+        timer = setInterval(tick, 250);
+        tick();
+    }
+
+    function lock(choice) {
+        if (picks.length > at) return;
+        picks.push(choice);
+        quiz.questions[at].answer === undefined ? go(at + 1) : ask();
     }
 
     function finish() {
-        box.replaceChildren(el("h2", "", quiz.title));
+        clearInterval(timer);
+        const graded = !quiz.results && quiz.questions.some(q => q.answer !== undefined);
+        const rows = quiz.questions.map((q, i) => ({ q: q.q, you: q.options[picks[i]],
+            right: q.options[q.answer], why: q.why || q.explanation }));
+        const end = window.VUI.result({ rows, total: graded ? total : 0,
+            score: quiz.questions.filter((q, i) => picks[i] === q.answer).length,
+            again: () => play(view, quiz, key) });
+        box.replaceChildren(el("h2", "", quiz.title), end);
         if (quiz.results) {
             const tally = quiz.results.map((_, i) => picks.filter(p => p === i).length);
-            box.append(el("p", "", quiz.results[tally.indexOf(Math.max(...tally))]),
+            end.prepend(el("p", "", quiz.results[tally.indexOf(Math.max(...tally))]),
                 el("small", "", "Just for fun, not a psychological assessment."));
-        } else if (quiz.questions.some(q => q.answer !== undefined)) {
-            box.append(el("p", "", `You scored ${score} out of ${quiz.questions.length}.`));
-        } else {
-            quiz.questions.forEach((q, i) => box.append(el("p", "", `${q.q}: ${q.options[picks[i]] ?? "skipped"}`)));
         }
-        box.append(button("btn btn-primary", "Play again", () => play(view, quiz, key)),
-            button("btn btn-secondary", `Back to ${SECTIONS[key][1]}`, quiz.back || (() => renderSection(view, key))));
     }
 
-    quiz.questions.length ? ask() : finish();
+    go(0);
 }

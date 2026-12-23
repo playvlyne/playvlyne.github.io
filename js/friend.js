@@ -841,28 +841,35 @@
       h("p", "note", (qid ? "Your name and score will show on the leaderboard. " : "") + "Just for fun. For ages 18 and up, or with a parent or guardian\u2019s permission."));
   }
 
-  function play(you) {
-    var began = Date.now(), i = 0, s = 0, ans = [], tick = null, left = null, limit = secs(quiz), stopAt = Date.now() + limit * 1000, root = app;
-    function next() { i++; if (i < quiz.q.length) show(); else end(); }
+  function play(you, practice) {
+    var began = Date.now(), i = 0, s = 0, ans = [], view = 0, tick = null, left = null, limit = secs(quiz), stopAt = Date.now() + limit * 1000, root = app;
+    function next() { i++; view = i; if (i < quiz.q.length) show(); else end(); }
     function leave() {
       if (ans.length && !confirm("Leave this quiz? Your answers will be lost.")) return window.vlyneBackTo(leave);
       clearInterval(tick); intro();
     }
     function show() {
       wipe(); window.vlyneBackTo(leave);
-      var q = quiz.q[i], bar = h("div", "bar"), f = h("i"), c = h("div", "card q"), box = h("div", "opts");
+      var at = view, done = at < ans.length, q = quiz.q[at], bar = h("div", "bar"), f = h("i"), c = h("div", "card q"), box = h("div", "opts");
       f.style.width = (i / quiz.q.length * 100) + "%"; bar.append(f);
-      setTimeout(function () { f.style.width = ((i + .35) / quiz.q.length * 100) + "%"; }, 60);
       c.append(h("h2", "", q.t));
+      if (quiz.z) {
+        var topic = { sc: "Laboratory", hi: "Great Pyramid of Giza", ge: "Globe", fb: "Association football", bb: "Basketball", tn: "Tennis", mu: "Concert", mv: "Movie theater", gm: "Video game", tc: "Computer", ma: "Mathematics", en: "Dictionary", na: "Waterfall", ng: "Abuja", an: "Akihabara", po: "United Nations", ed: "Library", bs: "Baseball" }[quiz.k];
+        var pic = h("div"); c.append(pic);
+        window.VUI.media(pic, window.VUI.leaks(topic, q.o[q.c]) ? "" : topic, q.hint || "Rule out the options you know are wrong first.");
+      }
       q.o.forEach(function (o, k) {
-        var b = h("button", "opt"); b.style.background = COL[k]; b.append(h("b", "", "ABCD"[k]), document.createTextNode(o));
+        var b = h("button", "opt"); b.style.background = COL[k]; b.append(h("b", "", "ABCD"[k]), document.createTextNode(o + (done && k === q.c ? " ✓" : "")));
+        if (done) { b.disabled = true; if (ans[at] === k) b.classList.add("sel"); }
         b.onclick = function () {
           if (box.classList.contains("done")) return; box.classList.add("done"); b.classList.add("sel"); ans.push(k); if (k === q.c) s++;
           setTimeout(function () { if (box.isConnected) next(); }, 550);
         };
         box.append(b);
       });
-      c.append(box); app.append(bar, h("p", "note", "Question " + (i + 1) + " of " + quiz.q.length), c);
+      c.append(box); app.append(bar, h("p", "note", "Question " + (at + 1) + " of " + quiz.q.length + (done ? " (review)" : "")), c);
+      if (at) app.append(B("← Previous question", function () { view = at - 1; show(); }, "ghost"));
+      if (done) app.append(B("Next", function () { view = at + 1; show(); }, "gold"));
       if (limit) { app.insertBefore(left, c); count(); }
     }
     function end() {
@@ -886,9 +893,13 @@
       var act = h("div", "actions");
       act.append(B("📸 Result card", function () { shareCard(info, you + " scored " + s + "/" + n + " on " + cn + "\u2019s Vlyne! " + location.href); }, "gold"), wa,
         B("🔥 Challenge " + cn + " back", function () { chal = { to: cn, s: s, n: n }; location.hash = "new"; }, "pink"));
+      act.append(B("🔁 Play again", function () { play(you, true); }, "ghost"),
+        B("View results", function () { app.querySelector(".review").scrollIntoView({ behavior: "smooth" }); }, "ghost"),
+        B("Return home", toHome, "ghost"));
       app.append(act);
       var lb = h("div", "card"); lb.append(h("h2", "", "🏆 Leaderboard")); app.append(lb);
       if (demo) lb.append(h("p", "note", "This was a demo. Make your own Vlyne to get a real leaderboard of your friends."));
+      else if (practice) lb.append(h("p", "note", "Practice round, not added to the leaderboard."));
       else if (id && live) {
         lb.append(h("p", "note", "Saving your score..."));
         post("/" + id + "/results", { n: you.slice(0, 20), s: s, t: n, a: ans }, function (ok, st) {
