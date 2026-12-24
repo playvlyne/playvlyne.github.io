@@ -868,7 +868,7 @@
       if (quiz.z) {
         var topic = { sc: "Laboratory", hi: "Great Pyramid of Giza", ge: "Globe", fb: "Association football", bb: "Basketball", tn: "Tennis", mu: "Concert", mv: "Movie theater", gm: "Video game", tc: "Computer", ma: "Mathematics", en: "Dictionary", na: "Waterfall", ng: "Abuja", an: "Akihabara", po: "United Nations", ed: "Library", bs: "Baseball" }[quiz.k];
         var pic = h("div"); c.append(pic);
-        window.VUI.media(pic, window.VUI.leaks(topic, q.o[q.c]) ? "" : topic, q.hint || "Rule out the options you know are wrong first.");
+        window.VUI.media(pic, window.VUI.leaks(topic, q.o[q.c]) ? "" : topic, q.hint || "Rule out the options you know are wrong first.", q.t, q.o[q.c]);
       }
       q.o.forEach(function (o, k) {
         var b = h("button", "opt"); b.style.background = COL[k]; b.append(h("b", "", "ABCD"[k]), document.createTextNode(o + (done && k === q.c ? " ✓" : "")));

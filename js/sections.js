@@ -396,7 +396,7 @@ export function play(view, quiz, key) {
         const answer = graded ? item.options[item.answer] : "";
         const topic = item.photo || quiz.photo || PHOTOS[key];
         window.VUI.media(media, window.VUI.leaks(topic, answer) ? "" : topic,
-            item.hint || (graded ? "Rule out the options you know are wrong first." : "No right answer. Go with your first instinct."));
+            item.hint || (graded ? "Rule out the options you know are wrong first." : "No right answer. Go with your first instinct."), item.q, answer);
         const choices = item.options.map((option, i) => button("btn btn-secondary", option, () => lock(i)));
         box.append(...choices);
         if (done) {

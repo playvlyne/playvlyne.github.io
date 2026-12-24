@@ -6,14 +6,26 @@
   // True when a picture or hint would give the answer away
   function leaks(text, answer) { var a = words(answer); return words(text).some(function (w) { return a.indexOf(w) > -1; }); }
   function hint(text) { return el("p", "q-hint", "💡 " + text); }
-  function media(area, title, text) {
+  // Names mentioned in the question itself, longest first. The answer is never used.
+  var SKIP = /^(?:(?:Which|Who|What|Where|When|Why|How|In|On|At|Is|Are|Was|The|A|An|Would|Do|Does|Did|Can|If|Identify|Complete|Name|You|Your|For|From|Of|By|During|After|Before|Right|Wrong|True|False|His|Her|Its|This|That)\b[ :,]*)+/;
+  function subjects(question, answer) {
+    var found = String(question || "").match(/[\p{Lu}][\p{L}\p{N}'’.-]*(?:\s+(?:(?:of|the|and|de|da|van)\s+)*[\p{Lu}\p{N}][\p{L}\p{N}'’.-]*)*/gu) || [];
+    return found.map(function (s) { return s.replace(SKIP, "").replace(/['’]s\b.*$/, "").replace(/\.$/, "").trim(); })
+      .filter(function (s) { return s.length > 2 && !leaks(s, answer); })
+      .sort(function (a, b) { return b.split(" ").length - a.split(" ").length; }).slice(0, 3);
+  }
+  function media(area, title, text, question, answer) {
     area.className = "q-media"; area.replaceChildren(hint(text));
-    if (!title) return;
-    fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(title))
+    var tries = subjects(question, answer).concat(title ? [title] : []);
+    (function next() {
+    var name = tries.shift();
+    if (!name) return;
+    fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(name))
       .then(function (r) { return r.json(); }).then(function (j) {
-        if (!j.thumbnail) return;
-        var img = new Image(); img.alt = ""; img.onload = function () { area.replaceChildren(img); }; img.src = j.thumbnail.source;
-      }).catch(function () {});
+        if (!j.thumbnail || leaks(j.title, answer)) return next();
+        var img = new Image(); img.alt = ""; img.onload = function () { area.replaceChildren(img); }; img.alt = j.title; img.src = j.thumbnail.source;
+      }).catch(next);
+    })();
   }
   function confetti() {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
