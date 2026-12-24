@@ -1,7 +1,7 @@
 /* Home, the six sections and one player that runs every quiz in content.js */
 import { cover } from "./covers.js?v=7";
 import { BANK } from "./content.js?v=4";
-import { BANKS, LEVELS, draw, loadBank } from "./banks/index.js?v=7";
+import { BANKS, LEVELS, draw, loadBank } from "./banks/index.js?v=8";
 import { ONLINE, CREDIT, fetchQuestions } from "./online.js?v=2";
 import { rankedSize, boardId, submit, openRanking } from "./ranking.js?v=2";
 import { CATALOG, LINKS } from "./catalog.js?v=2";
@@ -53,11 +53,11 @@ export function button(cls, text, run) {
 // Homepage quizzes: [emoji, title, size, question banks]. Anime has its own setup page.
 const FEATURED = [
     ["🎌", "Anime", 988],
-    ["⚽", "Football", 631, ["Guess the Footballer", "Messi vs Ronaldo: The GOAT Debate"]],
-    ["🧠", "General Knowledge", 538, ["General Knowledge Challenge"]],
-    ["🎬", "Movies", 495, ["The Ultimate Movie Quiz"]],
-    ["🌍", "Geography", 700, ["How Well Do You Know Your World?"]],
-    ["🌟", "Celebrities", 336, ["Guess the Celebrity"]]
+    ["⚽", "Football", 629, ["Guess the Footballer", "Messi vs Ronaldo: The GOAT Debate"]],
+    ["🧠", "General Knowledge", 461, ["General Knowledge Challenge"]],
+    ["🎬", "Movies", 486, ["The Ultimate Movie Quiz"]],
+    ["🌍", "Geography", 645, ["How Well Do You Know Your World?"]],
+    ["🌟", "Celebrities", 303, ["Guess the Celebrity"]]
 ];
 function playSection(view) {
     const block = el("section", "home-block");

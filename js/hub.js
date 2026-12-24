@@ -1,11 +1,11 @@
 import { HUB } from "./hub-bank.js?v=1";
-import { el, button, photo, choose, play, chooseOnline } from "./sections.js?v=40";
+import { el, button, photo, choose, play, chooseOnline } from "./sections.js?v=41";
 import { cover } from "./covers.js?v=7";
 import { ONLINE } from "./online.js?v=2";
-import { loadBank } from "./banks/index.js?v=7";
+import { loadBank } from "./banks/index.js?v=8";
 
 // Categories filled by the app's own larger banks: [bank title, size]
-const OWN = { Football: ["Guess the Footballer", 344], Movies: ["The Ultimate Movie Quiz", 495], Geography: ["How Well Do You Know Your World?", 700] };
+const OWN = { Football: ["Guess the Footballer", 344], Movies: ["The Ultimate Movie Quiz", 486], Geography: ["How Well Do You Know Your World?", 645] };
 const size = cat => cat.name === "Anime" ? "988 questions" : OWN[cat.name] ? `${OWN[cat.name][1]} questions`
     : ONLINE[cat.name] ? "Online question bank" : `${all(cat).length} questions`;
 
