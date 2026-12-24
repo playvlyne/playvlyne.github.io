@@ -1,6 +1,6 @@
 /* Home, the six sections and one player that runs every quiz in content.js */
 import { BANK } from "./content.js?v=4";
-import { BANKS, draw, loadBank } from "./banks/index.js?v=2";
+import { BANKS, draw, loadBank } from "./banks/index.js?v=3";
 import { CATALOG, LINKS } from "./catalog.js?v=2";
 
 export const SECTIONS = {

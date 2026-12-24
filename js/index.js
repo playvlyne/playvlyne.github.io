@@ -1,5 +1,6 @@
 /* title: [file, Wikipedia picture]. Each bank loads only when its quiz is opened. */
 export const BANKS = {
+ "Moral Dilemmas: What Would You Do?": ["moral-dilemmas", "Conversation"],
  "Messi vs Ronaldo: The GOAT Debate": [
   "messi-ronaldo",
   "Association football"
@@ -53,6 +54,6 @@ export const draw = pool => mix(pool).slice(0, 20).map(([q, o, a, why]) => {
 });
 export async function loadBank(title) {
     const [slug, photo] = BANKS[title];
-    const pool = (await import(`./${slug}.js?v=2`)).default;
+    const pool = (await import(`./${slug}.js?v=3`)).default;
     return { title, photo, pool, questions: draw(pool) };
 }
