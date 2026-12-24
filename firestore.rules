@@ -1,0 +1,60 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    // USER PROFILES
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // QUIZZES
+    match /quizzes/{id} {
+      allow get: if true;
+      allow list: if false;
+      allow create: if request.resource.data.keys().hasOnly(['d'])
+                    && request.resource.data.d is string
+                    && request.resource.data.d.size() < 100000;
+      allow update, delete: if false;
+
+      // QUIZ RESULTS
+      match /results/{rid} {
+        allow create: if request.resource.data.keys().hasOnly(['d'])
+                      && request.resource.data.d is string
+                      && request.resource.data.d.size() < 600
+                      && exists(/databases/$(db)/documents/quizzes/$(id));
+        allow list: if true;
+        allow get, update, delete: if false;
+      }
+    }
+
+    // LEADERBOARDS: one entry per player per quiz, only ever improved
+    match /boards/{board}/entries/{uid} {
+      allow read: if true;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name','username','photo','score','total','secs','points','at'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 40
+        && request.resource.data.username == get(/databases/$(db)/documents/users/$(uid)).data.username
+        && request.resource.data.photo is string && request.resource.data.photo.size() < 60000
+        && request.resource.data.total == 20
+        && request.resource.data.score is int
+        && request.resource.data.score >= 0 && request.resource.data.score <= 20
+        && request.resource.data.secs is int
+        && request.resource.data.secs >= 5 && request.resource.data.secs <= 86400
+        && request.resource.data.points == request.resource.data.score * 100000 - request.resource.data.secs
+        && request.resource.data.at == request.time
+        && (resource == null || request.resource.data.points > resource.data.points);
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // USERNAMES
+    match /usernames/{name} {
+      allow get: if request.auth != null;
+      allow create: if request.auth != null
+                    && request.resource.data.keys().hasOnly(['uid'])
+                    && request.resource.data.uid == request.auth.uid
+                    && name.matches('^[a-z0-9_]{3,20}$');
+      allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
+    }
+  }
+}
