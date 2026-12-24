@@ -48,28 +48,43 @@ export function button(cls, text, run) {
     node.onclick = run;
     return node;
 }
-// Quizzes you can play straight away: [emoji, title, text, link]
+// Homepage quizzes: [emoji, title, size, question banks]. Anime has its own setup page.
 const FEATURED = [
-    ["🎌", "Anime", "Five difficulty levels", "#quiz"],
-    ["⚽", "Football", "10 quick questions", "#play/fb"],
-    ["🎵", "Music", "10 quick questions", "#play/mu"],
-    ["🎬", "Movies & TV", "10 quick questions", "#play/mv"],
-    ["🌍", "Geography", "10 quick questions", "#play/ge"],
-    ["🔬", "Science", "10 quick questions", "#play/sc"]
+    ["🎌", "Anime", 988],
+    ["⚽", "Football", 631, ["Guess the Footballer", "Messi vs Ronaldo: The GOAT Debate"]],
+    ["🧠", "General Knowledge", 538, ["General Knowledge Challenge"]],
+    ["🎬", "Movies", 495, ["The Ultimate Movie Quiz"]],
+    ["🌍", "Geography", 700, ["How Well Do You Know Your World?"]],
+    ["🌟", "Celebrities", 336, ["Guess the Celebrity"]]
 ];
-function playSection() {
+function playSection(view) {
     const block = el("section", "home-block");
     block.id = "play-now";
     const grid = el("div", "featured");
-    for (const [emoji, title, text, href] of FEATURED) {
+    const home = () => { window.vlyneBackTo(null); renderHomePage(view); };
+    for (const [emoji, title, size, banks] of FEATURED) {
         const card = el("article", "featured-card");
-        const play = el("a", "btn play-btn", "▶ Play");
-        play.href = href;
-        play.setAttribute("aria-label", `Play ${title}`);
-        card.append(el("span", "featured-icon", emoji), el("strong", "", title), el("small", "", text), play);
+        const open = banks ? button("btn play-btn", "▶ Play", () => {
+            open.disabled = true;
+            open.textContent = "Loading...";
+            Promise.all(banks.map(loadBank)).then(parts => {
+                if (!card.isConnected) return;     // the player moved on while it loaded
+                const pool = parts.flatMap(part => part.pool);
+                const levels = LEVELS.map((_, n) => parts.flatMap(part => part.levels[n]));
+                choose(view, { title, photo: parts[0].photo, pool, levels, questions: draw(pool) }, "trend", home);
+                scrollTo(0, 0);
+            }).catch(error => {
+                console.warn(error);
+                open.disabled = false;
+                open.textContent = "Tap to retry";
+            });
+        }) : el("a", "btn play-btn", "▶ Play");
+        if (!banks) open.href = "#quiz";
+        open.setAttribute("aria-label", `Play ${title}`);
+        card.append(el("span", "featured-icon", emoji), el("strong", "", title), el("small", "", `${size} questions`), open);
         grid.append(card);
     }
-    block.append(el("h2", "", "Play now"), el("p", "lead", "Jump straight into a quiz. No account needed."), grid);
+    block.append(el("h2", "", "Play now"), el("p", "lead", "Pick your difficulty and how many questions. No account needed."), grid);
     return block;
 }
 
@@ -98,7 +113,7 @@ export function renderHomePage(view) {
         slide.style.backgroundImage = `url("https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1400")`;
         return slide;
     }));
-    view.replaceChildren(hero, playSection());
+    view.replaceChildren(hero, playSection(view));
     view.insertAdjacentHTML("beforeend", HOME_INFO);
 }
 
