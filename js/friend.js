@@ -560,7 +560,15 @@
       });
   }
   function mine() { try { return JSON.parse(localStorage.getItem("vlyne") || "[]"); } catch (e) { return []; } }
-  function remember(id, n) { try { var l = mine().filter(function (x) { return x.id !== id; }); l.unshift({ id: id, n: n }); localStorage.setItem("vlyne", JSON.stringify(l.slice(0, 50))); window.dispatchEvent(new Event("vlyne-quizzes")); } catch (e) {} }
+  function remember(id, n, key) { try { var l = mine().filter(function (x) { return x.id !== id; }); l.unshift({ id: id, n: n, key: key }); localStorage.setItem("vlyne", JSON.stringify(l.slice(0, 50))); window.dispatchEvent(new Event("vlyne-quizzes")); } catch (e) {} }
+
+  // The quiz stores only a fingerprint of the maker's dashboard key
+  function myKey(id) { var x = mine().filter(function (q) { return q.id === id; })[0]; return x && x.key; }
+  function print(key) {
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(key)).then(function (b) {
+      return Array.from(new Uint8Array(b), function (n) { return ("0" + n.toString(16)).slice(-2); }).join("");
+    });
+  }
 
   // ---- database (Firestore REST) ----
   function post(path, obj, cb) {
@@ -780,7 +788,11 @@
       var d = { n: name, q: out }; if (k && k.id) d.k = k.id; if (k && k.z) d.z = 1; if (Number(tm.value)) d.tt = Number(tm.value);
       if (!confirm("Are you 18 or older, or do you have a parent or guardian\u2019s permission to make a quiz?")) return; go.textContent = "Making your link..."; go.disabled = true;
       if (!live) return share(d, null);
-      save(d, function (id) { if (id) remember(id, name); share(d, id); });
+      var key = rid();
+      print(key).then(function (mark) {
+        d.h = mark;
+        save(d, function (id) { if (id) remember(id, name, key); share(d, id); });
+      }).catch(function () { go.textContent = "Create my link \ud83d\ude80"; go.disabled = false; msg.textContent = "Could not create the link. Open Vlyne over https and try again."; });
     }, "gold");
     app.append(B("+ Custom question", function () { add(""); var l = list.querySelectorAll(".qb"); if (l.length) l[l.length - 1].querySelector("input[type=text]").focus(); }, "ghost"), h("br"), go, msg);
   }
@@ -806,7 +818,7 @@
     wa.href = "https://wa.me/?text=" + encodeURIComponent(text); wa.target = "_blank"; wa.rel = "noopener";
     c.append(cp, wa); app.append(c);
     if (id) app.append(B("📊 Open my dashboard", function () { location.hash = "d=" + id; }, "gold"));
-    if (id) { var keep = B("🔖 Copy my dashboard link (save it!)", function () { navigator.clipboard.writeText(base() + "#d=" + id); keep.textContent = "Copied! Paste it somewhere safe"; }, "ghost"); app.append(keep); }
+    if (id) { var keep = B("🔖 Copy my dashboard link (save it!)", function () { navigator.clipboard.writeText(base() + "#d=" + id + (myKey(id) ? "." + myKey(id) : "")); keep.textContent = "Copied! Paste it somewhere safe"; }, "ghost"); app.append(keep); }
     app.append(B("Preview", function () { location.hash = id ? id : "q=" + enc(d); }, "ghost"), B("Home", toHome, "ghost"));
     if (!id) app.append(h("p", "note", "Short links, the leaderboard and the dashboard are switched off, so this link is long. It still works fine."));
     chal = null;
@@ -921,10 +933,18 @@
     show();
   }
 
-  function dash(id) {
+  function dash(id, key) {
+    key = key || myKey(id);
     wipe(); app.append(h("div", "big", "📊"), h("h1", "", "Loading your dashboard..."));
     load(id, function (q) {
       if (!q) return broken();
+      // Quizzes made before this change have no fingerprint and open as before
+      (q.h ? print(key || "").then(function (mark) { return mark === q.h; }) : Promise.resolve(true)).then(function (ok) {
+        if (!ok) { wipe(); app.append(h("div", "big", "\ud83d\udd12"), h("h1", "", "This dashboard is private"), h("p", "", "Only the quiz maker can open it. If that is you, use your saved dashboard link."), B("Home", toHome, "ghost")); return; }
+        show(q);
+      });
+    });
+    function show(q) {
       results(id, function (L, err) {
         wipe();
         var link = base() + "#" + id, k = cat(q.k);
@@ -933,7 +953,7 @@
           var wa = h("a", "btn wa", "Share quiz again");
           wa.href = "https://wa.me/?text=" + encodeURIComponent((q.z ? "Try my Vlyne quiz and see if you can top the leaderboard! " : "Think you know me? Try my Vlyne quiz and see if you can top the leaderboard! ") + link);
           wa.target = "_blank"; wa.rel = "noopener";
-          app.append(wa, B("🔄 Refresh", function () { dash(id); }, "ghost"), B("Home", toHome, "ghost"));
+          app.append(wa, B("🔄 Refresh", function () { dash(id, key); }, "ghost"), B("Home", toHome, "ghost"));
         }
         if (!L) { app.append(h("div", "card", "Could not load the results (error " + err + "). Check your connection and refresh.")); return actions(); }
         if (!L.length) { app.append(h("div", "card", "No one has answered yet. Share your link and check back soon.")); return actions(); }
@@ -953,22 +973,22 @@
         app.append(st, lb, hq); actions();
         app.append(h("p", "note", "Names and scores are visible to people who have your quiz link, so friends should use first names or nicknames."));
       });
-    });
+    }
   }
 
   function broken() { wipe(); app.append(h("div", "big", "😵"), h("h1", "", "This link looks broken"), h("p", "", "Ask your friend to send it again, or make your own quiz."), B("Create your Vlyne ✨", function () { location.hash = "new"; }, "gold"), B("Home", toHome, "ghost")); }
 
   function route() {
     var hs = location.hash;
-    if (!/^#(new(\/[a-z]{2})?|q=[\w-]{1,6000}|(d=)?[a-z0-9]{8})$/.test(hs)) return;
+    if (!/^#(new(\/[a-z]{2})?|q=[\w-]{1,6000}|[a-z0-9]{8}|d=[a-z0-9]{8}(\.[a-z0-9]{8})?)$/.test(hs)) return;
     app = h("div"); app.id = "fq";
     document.getElementById("view").replaceChildren(app);
     document.getElementById("sidebar").classList.remove("open");
-    var lg = /^#q=([\w-]{1,6000})$/.exec(hs), sh = /^#([a-z0-9]{8})$/.exec(hs), da = /^#d=([a-z0-9]{8})$/.exec(hs), nw = /^#new(?:\/([a-z]{2}))?$/.exec(hs);
+    var lg = /^#q=([\w-]{1,6000})$/.exec(hs), sh = /^#([a-z0-9]{8})$/.exec(hs), da = /^#d=([a-z0-9]{8})(?:\.([a-z0-9]{8}))?$/.exec(hs), nw = /^#new(?:\/([a-z]{2}))?$/.exec(hs);
     if (nw) { if (!nw[1]) return pick(); if (nw[1] === "cu") return edit(null); if (nw[1] === "zz") return window.VLYNE_PRESET ? edit(window.VLYNE_PRESET) : pick(); var k = cat(nw[1]); return k ? edit(k) : pick(); }
     if (lg) { try { var d = dec(lg[1]); if (valid(d)) { quiz = d; qid = null; return intro(); } } catch (e) {} return broken(); }
     if (sh && live) { wipe(); app.append(h("div", "big", "⏳"), h("h1", "", "Loading the quiz...")); return load(sh[1], function (d) { if (d) { quiz = d; qid = sh[1]; intro(); } else broken(); }); }
-    if (da && live) return dash(da[1]);
+    if (da && live) return dash(da[1], da[2]);
     pick();
   }
     window.addEventListener("hashchange", route);

@@ -4,31 +4,31 @@ Titles marked "Coming Soon" have no question bank yet. Quiz Hub is managed separ
 
 ## Trending
 
-- Messi vs Ronaldo: The GOAT Debate — Coming Soon
-- Guess the Footballer — Coming Soon
-- General Knowledge Challenge — Coming Soon
-- Would You Rather? — Coming Soon
-- Right or Wrong? — Coming Soon
+- Messi vs Ronaldo: The GOAT Debate — Playable
+- Guess the Footballer — Playable
+- General Knowledge Challenge — Playable
+- Would You Rather? — Playable
+- Right or Wrong? — Playable
 - The Ultimate Movie Quiz — Playable
-- Guess the Anime Character — Coming Soon
+- Guess the Anime Character — Playable
 - How Well Do You Know Naruto? — Playable
-- Test Your Logical Thinking — Coming Soon
+- Test Your Logical Thinking — Playable
 - How Well Do You Know Your World? — Playable
-- Guess the Celebrity — Coming Soon
-- The Human Psychology Quiz — Coming Soon
+- Guess the Celebrity — Playable
+- The Human Psychology Quiz — Playable
 - Can You Solve These Riddles? — Playable
 - Science Knowledge Challenge — Playable
 - Who Said It? — Coming Soon
 - The History Challenge — Playable
 - How Well Do You Know Technology? — Playable
 - The Ultimate Music Quiz — Playable
-- Moral Dilemmas: What Would You Do? — Coming Soon
+- Moral Dilemmas: What Would You Do? — Playable
 - True or False: General Knowledge — Coming Soon
 
 ## Subjective
 
-- Would You Rather? — Coming Soon
-- Moral Dilemmas — Coming Soon
+- Would You Rather? — Playable
+- Moral Dilemmas — Playable
 - Love & Relationships — Playable
 - Friendship — Playable
 - Money & Wealth — Coming Soon
@@ -78,9 +78,9 @@ Titles marked "Coming Soon" have no question bank yet. Quiz Hub is managed separ
 
 ## Challenge
 
-- Guess the Footballer — Coming Soon
-- Guess the Celebrity — Coming Soon
-- Guess the Anime Character — Coming Soon
+- Guess the Footballer — Playable
+- Guess the Celebrity — Playable
+- Guess the Anime Character — Playable
 - Guess the Movie — Coming Soon
 - Guess the Song — Coming Soon
 - Guess the Cartoon — Coming Soon

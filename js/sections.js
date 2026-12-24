@@ -31,6 +31,10 @@ export async function photo(node, title, width = 500) {
     } catch (error) { console.warn(error); }
 }
 
+export function countPlay() {
+    try { localStorage.setItem("vlyne_played", (Number(localStorage.getItem("vlyne_played")) || 0) + 1); } catch {}
+}
+
 export function el(tag, cls, text) {
     const node = document.createElement(tag);
     if (cls) node.className = cls;
@@ -97,6 +101,9 @@ export function renderHomePage(view) {
     view.insertAdjacentHTML("beforeend", HOME_INFO);
 }
 
+// Listed titles whose question bank has a longer name
+export const ALIASES = { "Moral Dilemmas": "Moral Dilemmas: What Would You Do?" };
+
 export function renderSection(view, key) {
     window.vlyneBackTo(null);
     const [, title, text] = SECTIONS[key];
@@ -108,10 +115,11 @@ export function renderSection(view, key) {
     const ready = BANK.filter(quiz => key === "trend" ? quiz.trending : [].concat(quiz.section).some(s => (s === "personality" ? "fun" : s) === key));
     const used = new Set();
     function tile(name) {
+        const bank = ALIASES[name] || name;
         const quiz = BANK.find(q => key === "subjective" && name === "This or That" && q.id === "this-or-that-1")
             || ready.find(q => q.title === name);
-        if (!quiz && BANKS[name]) {
-            const tileButton = button("tile", "", () => loadBank(name).then(open).catch(error => {
+        if (!quiz && BANKS[bank]) {
+            const tileButton = button("tile", "", () => loadBank(bank).then(open).catch(error => {
                 console.warn(error);
                 tileButton.lastChild.textContent = "Could not load. Tap to retry";
             }));
@@ -279,6 +287,7 @@ export function play(view, quiz, key) {
         const graded = !quiz.results && quiz.questions.some(q => q.answer !== undefined);
         const rows = quiz.questions.map((q, i) => ({ q: q.q, you: q.options[picks[i]],
             right: q.options[q.answer], why: q.why || q.explanation }));
+        countPlay();
         const end = window.VUI.result({ rows, total: graded ? total : 0,
             score: quiz.questions.filter((q, i) => picks[i] === q.answer).length,
             again: () => play(view, quiz, key) });

@@ -1,5 +1,5 @@
 import { HUB } from "./hub-bank.js?v=1";
-import { el, button, photo, choose, play } from "./sections.js?v=24";
+import { el, button, photo, choose, play } from "./sections.js?v=25";
 
 const mine = () => { try { return JSON.parse(localStorage.getItem("vlyne_custom")) || {}; } catch { return {}; } };
 const mix = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(p => p[1]);

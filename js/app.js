@@ -4,11 +4,11 @@
    Rebuilt Application
 ========================================== */
 
-import { SECTIONS, renderHomePage, renderSection, choose, play } from "./sections.js?v=24";
-import { renderHub, playCategory, hubNames, openCategory } from "./hub.js?v=14";
+import { SECTIONS, renderHomePage, renderSection, choose, play, countPlay, ALIASES } from "./sections.js?v=25";
+import { renderHub, playCategory, hubNames, openCategory } from "./hub.js?v=15";
 import { BANKS, loadBank } from "./banks/index.js?v=7";
 import { BANK } from "./content.js?v=4";
-import { LINKS } from "./catalog.js?v=2";
+import { CATALOG, LINKS } from "./catalog.js?v=2";
 import { findQuizzes, suggest } from "./search.js?v=1";
 
 
@@ -59,18 +59,6 @@ const difficultyLabels = {
     legendary: "Legendary"
 };
 
-const attemptOptions = [
-    50,
-    100,
-    150,
-    200,
-    300,
-    400,
-    500,
-    750,
-    1000
-];
-
 let animeQuizState = {
     mode: "setup",
     questions: [],
@@ -87,7 +75,6 @@ let animeQuizState = {
     startedAt: null,
     settings: {
         difficulties: [],
-        sections: {},
         amount: 0
     }
 };
@@ -286,14 +273,6 @@ function renderPage(route) {
 
         case "explore":
             renderExplore();
-            break;
-
-        case "friends":
-            renderFriends();
-            break;
-
-        case "notifications":
-            renderNotifications();
             break;
 
         case "profile":
@@ -622,7 +601,18 @@ function allQuizzes() {
         ...hubNames.map(title => entry(title, "", () => { navigate("explore"); openCategory(view, title); })),
         ...(window.VLYNE_CATS || []).map(c => link(c.n, "", c.z ? `#play/${c.id}` : `#new/${c.id}`))
     ];
-    return [...new Map(list.map(item => [item.title.toLowerCase(), item])).values()];
+    const all = new Map(list.map(item => [item.title.toLowerCase(), item]));
+    const thisOrThat = BANK.find(quiz => quiz.id === "this-or-that-1");
+    if (thisOrThat) all.set("this or that", entry("This or That", "", () => { navigate("explore"); start("This or That", thisOrThat); }));
+    // Then every other title on the section pages, marked Coming Soon
+    for (const [key, groups] of Object.entries(CATALOG)) {
+        for (const title of groups.flatMap(([, names]) => names)) {
+            if (ALIASES[title] || all.has(title.toLowerCase())) continue;
+            all.set(title.toLowerCase(), { ...entry(title, SECTIONS[key][1],
+                () => showToast(`${title} is coming soon.`), "Coming Soon"), soon: true });
+        }
+    }
+    return [...all.values()];
 }
 
 
@@ -630,7 +620,7 @@ function filterExplore(query) {
     const search = query.trim();
     const found = search ? findQuizzes(allQuizzes(), search) : [];
     const results = search ? found.filter(item => item.card).map(item => item.card) : quizzes;
-    const more = found.filter(item => !item.card);
+    const more = found.filter(item => !item.card).sort((x, y) => !!x.soon - !!y.soon);
 
     const container = document.getElementById("explore-results");
 
@@ -649,93 +639,18 @@ function filterExplore(query) {
 
     container.querySelector(".tile-grid").append(...more.map(item => {
         const tile = document.createElement(item.href ? "a" : "button");
-        tile.className = "tile";
+        tile.className = item.soon ? "tile soon" : "tile";
         if (item.href) tile.href = item.href;
         else { tile.type = "button"; tile.onclick = item.open; }
         const title = document.createElement("strong");
         title.textContent = item.title;
         const tag = document.createElement("span");
-        tag.className = "tag-play";
+        tag.className = item.soon ? "tag-soon" : "tag-play";
         tag.textContent = item.tag;
         tile.append(title, tag);
         return tile;
     }));
     loadCardArt();
-}
-
-
-/* ==========================================
-   FRIENDS PAGE
-========================================== */
-
-function renderFriends() {
-    view.innerHTML = `
-        <div class="page-header">
-            <span class="eyebrow">YOUR COMMUNITY</span>
-            <h1>Friends<span class="accent">.</span></h1>
-            <p>Connect with people and challenge them on Vlyne.</p>
-        </div>
-
-        <div class="feature-banner">
-            <div>
-                <h2>Your people make the game better.</h2>
-                <p>
-                    Find friends, send requests and compete
-                    with people you know.
-                </p>
-            </div>
-            <div class="feature-banner-icon">👥</div>
-        </div>
-
-        <section class="content-section">
-            ${sectionHeading(
-                "Find people",
-                "Search for people by their username."
-            )}
-
-            <div class="explore-search">
-                <span>⌕</span>
-                <input
-                    type="search"
-                    placeholder="Search usernames..."
-                    id="friend-search"
-                >
-            </div>
-        </section>
-
-        <div class="empty-state">
-            <div class="empty-icon">🤝</div>
-            <h3>Your friends list is waiting.</h3>
-            <p>
-                Friend discovery and friend requests
-                will be connected when accounts are implemented.
-            </p>
-        </div>
-    `;
-}
-
-
-/* ==========================================
-   NOTIFICATIONS PAGE
-========================================== */
-
-function renderNotifications() {
-    view.innerHTML = `
-        <div class="page-header">
-            <span class="eyebrow">STAY UPDATED</span>
-            <h1>Notifications<span class="accent">.</span></h1>
-            <p>Everything happening around your Vlyne account.</p>
-        </div>
-
-        <div class="empty-state">
-            <div class="empty-icon">🔔</div>
-            <h3>You're all caught up.</h3>
-            <p>
-                Friend requests, quiz challenges and activity
-                notifications will appear here.
-            </p>
-        </div>
-    `;
 }
 
 
@@ -821,12 +736,6 @@ function getSelectedPool() {
 }
 
 
-function getSectionCounts(difficulty) {
-    // A small remainder joins the last section
-    return Math.max(1, Math.round(getDifficultyCount(difficulty) / 50));
-}
-
-
 /* ==========================================
    ANIME QUIZ — SETUP SCREEN
 ========================================== */
@@ -839,9 +748,6 @@ function renderAnimeSetup() {
     animeQuizState.mode = "setup";
 
     const totalAvailable = validAnimeQuestions.length;
-
-    // Automatically select every section for active difficulties.
-    renderAnimeSectionOptions();
 
     view.innerHTML = `
         <section class="anime-setup">
@@ -896,7 +802,7 @@ function renderAnimeSetup() {
                 </div>
 
                 <div class="anime-attempt-grid">
-                    ${[50, 100, 200, 500, 1000].map(amount => `
+                    ${[10, 20, 50, 100, 200, 500, 1000].map(amount => `
                         <button
                             class="anime-attempt-option ${
                                 animeQuizState.settings.amount === amount ? "active" : ""
@@ -926,55 +832,6 @@ function renderAnimeSetup() {
             </div>
         </section>
     `;
-}
-
-
-function renderAnimeSectionOptions() {
-    return difficulties.map(difficulty => {
-        if (!animeQuizState.settings.difficulties.includes(difficulty)) {
-            return "";
-        }
-
-        const count = getDifficultyCount(difficulty);
-        const sectionCount = getSectionCounts(difficulty);
-
-        if (!sectionCount) return "";
-
-        let selected = animeQuizState.settings.sections[difficulty];
-
-        if (!selected) selected = [];
-
-        animeQuizState.settings.sections[difficulty] = selected;
-
-        return `
-            <div class="anime-section-group">
-
-                <h3>${difficultyLabels[difficulty]}</h3>
-
-                <div class="anime-section-buttons">
-
-                    ${Array.from({ length: sectionCount }, (_, index) => {
-                        const section = index + 1;
-                        const active = selected.includes(section);
-                        const start = (section - 1) * 50 + 1;
-                        const end = section === sectionCount ? count : section * 50;
-
-                        return `
-                            <button
-                                class="anime-section-option ${active ? "active" : ""}"
-                                data-anime-section="${difficulty}:${section}">
-
-                                ${start}–${end}
-
-                            </button>
-                        `;
-                    }).join("")}
-
-                </div>
-
-            </div>
-        `;
-    }).join("");
 }
 
 
@@ -1012,12 +869,7 @@ function renderAnimeStartSummary() {
 
 
 function refreshAnimeSetup() {
-    const sections = document.getElementById("anime-section-options");
     const summary = document.getElementById("anime-start-summary");
-
-    if (sections) {
-        sections.innerHTML = renderAnimeSectionOptions();
-    }
 
     if (summary) {
         summary.innerHTML = renderAnimeStartSummary();
@@ -1695,6 +1547,7 @@ function renderAnimeResults() {
 
     const full = view.firstElementChild;
     full.hidden = true;
+    countPlay();
     view.prepend(window.VUI.result({ score: correct, total, again: startAnimeQuiz,
         review: () => { full.hidden = false; full.scrollIntoView({ behavior: "smooth" }); } }));
 
@@ -1807,27 +1660,6 @@ document.addEventListener("click", event => {
         return;
     }
 
-    /* Section selection */
-    if (target.hasAttribute("data-anime-section")) {
-        const [difficulty, section] = target.dataset.animeSection.split(":");
-
-        if (!animeQuizState.settings.sections[difficulty]) {
-            animeQuizState.settings.sections[difficulty] = [];
-        }
-
-        const sections = animeQuizState.settings.sections[difficulty];
-        const index = sections.indexOf(Number(section));
-
-        if (index >= 0) {
-            sections.splice(index, 1);
-        } else {
-            sections.push(Number(section));
-        }
-
-        refreshAnimeSetup();
-        return;
-    }
-
     /* Attempt amount */
     if (target.hasAttribute("data-anime-amount")) {
         animeQuizState.settings.amount = Number(target.dataset.animeAmount);
@@ -1885,21 +1717,6 @@ document.addEventListener("click", event => {
         return;
     }
 
-    /* Custom attempt amount */
-    if (target.hasAttribute("data-anime-custom-amount")) {
-        const input = document.getElementById("anime-custom-amount");
-        const amount = Number(input?.value);
-
-        if (!Number.isInteger(amount) || amount < 1 || amount > 1000) {
-            showToast("Enter an amount between 1 and 1000.");
-            return;
-        }
-
-        animeQuizState.settings.amount = amount;
-        refreshAnimeSetup();
-        return;
-    }
-
     /* General toast buttons */
     if (target.hasAttribute("data-toast")) {
         showToast(target.dataset.toast);
@@ -1945,13 +1762,6 @@ document.addEventListener("click", event => {
         return;
     }
 
-    const notifications = event.target.closest("[data-notifications]");
-
-    if (notifications) {
-        navigate("notifications");
-        return;
-    }
-
     const menu = event.target.closest("#mobile-menu");
 
     if (menu) {
@@ -1968,7 +1778,7 @@ function handleRouting() {
     const hash = window.location.hash.replace("#", "").trim();
 
     // friend.js shows these
-    if (/^(new(\/[a-z]{2})?|q=[\w-]+|(d=)?[a-z0-9]{8})$/.test(hash)) return;
+    if (/^(new(\/[a-z]{2})?|q=[\w-]+|[a-z0-9]{8}|d=[a-z0-9]{8}(\.[a-z0-9]{8})?)$/.test(hash)) return;
 
     const validRoutes = [
         "home",
