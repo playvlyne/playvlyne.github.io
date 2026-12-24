@@ -46,7 +46,7 @@
     fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(name))
       .then(function (r) { return r.json(); }).then(function (j) {
         if (!j.thumbnail || leaks(j.title, answer)) return next();
-        var img = new Image(); img.alt = ""; img.onload = function () { area.replaceChildren(img); }; img.alt = j.title; img.src = j.thumbnail.source;
+        var img = new Image(); img.alt = ""; img.onload = function () { var shot = el("div", "q-shot"); shot.style.setProperty("--shot", "url(\"" + img.src.replace(/"/g, "%22") + "\")"); shot.append(img); area.replaceChildren(shot); }; img.alt = j.title; img.src = j.thumbnail.source;
       }).catch(next);
     })();
   }
