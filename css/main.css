@@ -451,3 +451,17 @@ canvas.cf { position: fixed; inset: 0; pointer-events: none; z-index: 99; }
 .quiz-photo.two { display: flex; }
 .quiz-photo.two::before { display: none; }
 .quiz-photo.two img { width: 50%; min-width: 0; object-fit: cover; object-position: top; }
+
+/* Feedback and summary */
+.q-verdict { font-weight: 700; padding: 10px 12px; border-radius: 10px; }
+.q-verdict.ok { background: #d9f7e3; color: #11612f; }
+.q-verdict.no { background: #ffe1e1; color: #8a1c1c; }
+.q-percent { font-size: 1.6rem; font-weight: 800; }
+.q-review.mistakes [data-ok="1"] { display: none; }
+/* Even cards, two to a row on phones */
+.tile, .featured-card { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+.tile > :last-child, .featured-card > :last-child { margin-top: auto; }
+@media (max-width: 600px) {
+  .tile-grid, .featured { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .tile, .featured-card { padding: 10px; }
+}

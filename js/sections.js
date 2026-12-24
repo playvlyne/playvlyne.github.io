@@ -350,6 +350,11 @@ export function play(view, quiz, key) {
                     choices[mine].classList.add("is-wrong");
                     choices[mine].textContent += " ✗";
                 }
+                const right = mine === item.answer;
+                const verdict = el("p", right ? "q-verdict ok" : "q-verdict no",
+                    right ? "✓ Correct!" : `${mine === null ? "⏱ Time ran out." : "✗ Not quite."} The answer is ${item.options[item.answer]}.`);
+                verdict.setAttribute("role", "status");
+                box.append(verdict);
                 const why = item.why || item.explanation;
                 if (why) box.append(el("p", "q-why", why));
             }

@@ -26,14 +26,17 @@
   }
   // o: {score, total, rows:[{q, you, right, why}], again, review}. total 0 means an opinion quiz
   function result(o) {
+    var skipped = o.total ? (o.rows || []).filter(function (r) { return r.you === undefined; }).length : 0;
     var box = el("div", "q-done"), list = el("div", "q-review"), pct = o.total ? Math.round(o.score / o.total * 100) : 0;
     if (o.total) {
       box.append(el("h2", "", pct >= 80 ? "Brilliant!" : pct >= 50 ? "Nice one!" : "Keep practising!"),
         el("strong", "q-score", o.score + "/" + o.total),
-        el("p", "", "✓ " + o.score + " correct   ✗ " + (o.total - o.score) + " incorrect"));
+        el("p", "q-percent", pct + "%"),
+        el("p", "", "✓ " + o.score + " correct   ✗ " + (o.total - o.score - skipped) + " wrong   ⏱ " + skipped + " unanswered"));
     } else box.append(el("h2", "", "All done!"));
     (o.rows || []).forEach(function (r, i) {
       var item = el("div", "q-row");
+      if (o.total) item.dataset.ok = r.you === r.right ? "1" : "0";
       item.append(el("strong", "", (i + 1) + ". " + r.q), el("p", "", "You: " + (r.you || "No answer")));
       if (r.right) item.append(el("p", "", "Answer: " + r.right));
       if (r.why) item.append(el("p", "", r.why));
@@ -44,6 +47,14 @@
     act.append(btn("Play again", o.again, "btn-primary"),
       btn("View results", o.review || function () { list.hidden = !list.hidden; }),
       btn("Return home", function () { location.hash = "home"; }));
+    if (o.total && o.score < o.total) {
+      var only = btn("Review my mistakes", function () {
+        var on = list.classList.toggle("mistakes");
+        list.hidden = false;
+        only.textContent = on ? "Show all answers" : "Review my mistakes";
+      });
+      act.insertBefore(only, act.lastChild);
+    }
     box.append(act, list);
     if (!o.total || pct >= 50) confetti();
     return box;

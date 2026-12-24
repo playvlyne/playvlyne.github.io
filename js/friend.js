@@ -571,6 +571,22 @@
   }
 
   // ---- database (Firestore REST) ----
+  var QUEUE = "vlyne_unsent";
+  function stored(key) { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch (e) { return {}; } }
+  function store(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {} }
+  // A score keeps the same record id on every retry, so it cannot be saved twice (409 = already there)
+  function sendScore(key, cb) {
+    var item = stored(QUEUE)[key];
+    if (!item) return cb(true);
+    post("/" + item.quiz + "/results?documentId=" + item.rid, item.data, function (ok, st) {
+      ok = ok || st === 409;
+      if (ok || st === 400 || st === 403) { var all = stored(QUEUE); delete all[key]; store(QUEUE, all); }
+      cb(ok, st);
+    });
+  }
+  function flush() { Object.keys(stored(QUEUE)).forEach(function (key) { sendScore(key, function () {}); }); }
+  addEventListener("online", flush);
+  setTimeout(flush, 1500);
   function post(path, obj, cb) {
     fetch(API + path + (path.indexOf("?") > -1 ? "&" : "?") + "key=" + FB.key, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ fields: { d: { stringValue: JSON.stringify(obj) } } }) })
       .then(function (r) { cb(r.ok, r.status); }).catch(function () { cb(false, "network"); });
@@ -898,10 +914,17 @@
       else if (practice) lb.append(h("p", "note", "Practice round, not added to the leaderboard."));
       else if (id && live) {
         lb.append(h("p", "note", "Saving your score..."));
-        post("/" + id + "/results", { n: you.slice(0, 20), s: s, t: n, a: ans }, function (ok, st) {
+        var key = id + "|" + you.trim().toLowerCase(), done = stored("vlyne_submitted"), repeat = done[key];
+        if (!repeat) {
+          var waiting = stored(QUEUE);
+          waiting[key] = { quiz: id, rid: rid() + rid(), data: { n: you.slice(0, 20), s: s, t: n, a: ans } };
+          store(QUEUE, waiting); done[key] = 1; store("vlyne_submitted", done);
+        }
+        sendScore(key, function (ok, st) {
           results(id, function (L, err) {
             lb.innerHTML = ""; lb.append(h("h2", "", "🏆 Leaderboard"));
-            if (!ok) lb.append(h("p", "note", "Could not save your score (error " + st + ")."));
+            if (!ok) lb.append(h("p", "note", st === 400 || st === 403 ? "Your score was not accepted (error " + st + ")." : "No connection. Your score is kept on this phone and will be sent when Vlyne is next open and online."));
+            if (repeat) lb.append(h("p", "note", "You have already played this one. Your first score is the one on the board."));
             if (!L) { lb.append(h("p", "note", "Could not load the leaderboard (error " + err + ")." )); return; }
             lb.append(h("p", "note", L.length + (L.length === 1 ? " friend has" : " friends have") + " answered"));
             L.slice(0, 5).forEach(function (r, j) { lb.append(row(r, j)); });

@@ -4,8 +4,8 @@
    Rebuilt Application
 ========================================== */
 
-import { SECTIONS, renderHomePage, renderSection, choose, play, countPlay, ALIASES, chooseOnline } from "./sections.js?v=34";
-import { renderHub, playCategory, hubNames, openCategory } from "./hub.js?v=24";
+import { SECTIONS, renderHomePage, renderSection, choose, play, countPlay, ALIASES, chooseOnline } from "./sections.js?v=35";
+import { renderHub, playCategory, hubNames, openCategory } from "./hub.js?v=25";
 import { BANKS, loadBank } from "./banks/index.js?v=7";
 import { BANK } from "./content.js?v=4";
 import { CATALOG, LINKS } from "./catalog.js?v=2";
@@ -337,7 +337,7 @@ function quizCard(quiz) {
 
                 <div class="quiz-card-meta">
                     <span>By Vlyne</span>
-                    <span>${(quiz.questions || "980+").toLocaleString()} questions</span>
+                    <span>${(quiz.questions || 988).toLocaleString()} questions</span>
                 </div>
 
                 <div class="quiz-card-footer">
@@ -1700,3 +1700,6 @@ document.addEventListener("click", event => {
 document.addEventListener("keydown", event => {
     if (event.key === "Escape") closeMenu();
 });
+// Tell the player when the connection drops
+addEventListener("offline", () => showToast("You are offline. Some quizzes and pictures may not load."));
+addEventListener("online", () => showToast("You are back online."));
