@@ -1,7 +1,7 @@
 /* Home, the six sections and one player that runs every quiz in content.js */
 import { BANK } from "./content.js?v=4";
 import { BANKS, LEVELS, draw, loadBank } from "./banks/index.js?v=7";
-import { ONLINE, CREDIT, fetchQuestions } from "./online.js?v=1";
+import { ONLINE, CREDIT, fetchQuestions } from "./online.js?v=2";
 import { CATALOG, LINKS } from "./catalog.js?v=2";
 
 export const SECTIONS = {

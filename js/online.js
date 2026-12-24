@@ -2,6 +2,14 @@
    trivia: the-trivia-api.com (CC BY-NC 4.0, NON-COMMERCIAL use only)
    opentdb: opentdb.com (CC BY-SA 4.0, one request every 5 seconds) */
 export const ONLINE = {
+    // Quiz Hub categories
+    "Music": { trivia: "music", photo: "Concert" },
+    "Science": { trivia: "science", photo: "Laboratory" },
+    "History": { trivia: "history", photo: "Great Pyramid of Giza" },
+    "Food": { trivia: "food_and_drink", photo: "Jollof rice" },
+    "Gaming": { opentdb: "&category=15", photo: "Video game" },
+    "TV Series": { opentdb: "&category=14", photo: "Television set" },
+    "Technology": { opentdb: "&category=18", photo: "Computer" },
     "Guess the Movie": { trivia: "film_and_tv", photo: "Movie theater" },
     "Guess the Song": { trivia: "music", photo: "Concert" },
     "Music & Entertainment": { trivia: "music,film_and_tv", photo: "Concert" },

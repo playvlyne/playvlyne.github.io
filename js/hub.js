@@ -1,5 +1,12 @@
 import { HUB } from "./hub-bank.js?v=1";
-import { el, button, photo, choose, play } from "./sections.js?v=26";
+import { el, button, photo, choose, play, chooseOnline } from "./sections.js?v=27";
+import { ONLINE } from "./online.js?v=2";
+import { loadBank } from "./banks/index.js?v=7";
+
+// Categories filled by the app's own larger banks: [bank title, size]
+const OWN = { Football: ["Guess the Footballer", 344], Movies: ["The Ultimate Movie Quiz", 495], Geography: ["How Well Do You Know Your World?", 700] };
+const size = cat => cat.name === "Anime" ? "988 questions" : OWN[cat.name] ? `${OWN[cat.name][1]} questions`
+    : ONLINE[cat.name] ? "Online question bank" : `${all(cat).length} questions`;
 
 const mine = () => { try { return JSON.parse(localStorage.getItem("vlyne_custom")) || {}; } catch { return {}; } };
 const mix = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(p => p[1]);
@@ -39,7 +46,7 @@ export function renderHub(view) {
     const grid = el("div", "tile-grid");
     for (const cat of cats) {
         const card = button("tile", "", () => open(view, cat));
-        card.append(el("strong", "", cat.name), el("small", "", `${all(cat).length} questions`));
+        card.append(el("strong", "", cat.name), el("small", "", size(cat)));
         photo(card, cat.pic);
         grid.append(card);
     }
@@ -49,6 +56,20 @@ export function renderHub(view) {
 }
 
 function open(view, cat) {
+    const back = () => renderHub(view);
+    if (cat.name === "Anime") { location.hash = "quiz"; return; }
+    if (ONLINE[cat.name]) return chooseOnline(view, cat.name, "hub", back);
+    if (OWN[cat.name]) {
+        window.vlyneBackTo(back);
+        view.textContent = "Loading the questions...";
+        const screen = view.firstChild;
+        return loadBank(OWN[cat.name][0]).then(quiz => {
+            if (view.firstChild === screen) choose(view, { ...quiz, title: cat.name }, "hub", back);
+        }).catch(error => {
+            console.warn(error);
+            if (view.firstChild === screen) view.textContent = "Could not load the questions. Go back and try again.";
+        });
+    }
     const rows = all(cat);
     const quiz = { title: cat.name, photo: cat.pic, back: () => open(view, cat),
         questions: mix(rows).map(([q, right, ...wrong]) => {
