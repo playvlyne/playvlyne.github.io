@@ -4,13 +4,13 @@
    Rebuilt Application
 ========================================== */
 
-import { SECTIONS, renderHomePage, renderSection, choose, play, countPlay, ALIASES, chooseOnline } from "./sections.js?v=33";
-import { renderHub, playCategory, hubNames, openCategory } from "./hub.js?v=23";
+import { SECTIONS, renderHomePage, renderSection, choose, play, countPlay, ALIASES, chooseOnline } from "./sections.js?v=34";
+import { renderHub, playCategory, hubNames, openCategory } from "./hub.js?v=24";
 import { BANKS, loadBank } from "./banks/index.js?v=7";
 import { BANK } from "./content.js?v=4";
 import { CATALOG, LINKS } from "./catalog.js?v=2";
 import { ONLINE } from "./online.js?v=2";
-import { cover } from "./covers.js?v=5";
+import { cover } from "./covers.js?v=6";
 import { findQuizzes, suggest } from "./search.js?v=1";
 
 

@@ -2,7 +2,7 @@
    "?words" to search Wikimedia Commons, or "File:Name" for one Commons file.
    The Vlyne logo shows only while a picture loads. */
 const COVERS = {
- "Messi vs Ronaldo: The GOAT Debate": "Cristiano Ronaldo",
+ "Messi vs Ronaldo: The GOAT Debate": "Lionel Messi+Cristiano Ronaldo",
  "Guess the Footballer": "Lionel Messi",
  "challenge:Guess the Footballer": "Erling Haaland",
  "General Knowledge Challenge": "Isaac Newton",
@@ -215,7 +215,7 @@ async function characters(values) {
 }
 
 // Every address is looked up as soon as the app opens, then remembered
-const missing = [...new Set(Object.values(COVERS))].filter(v => !urls[v]);
+const missing = [...new Set(Object.values(COVERS).flatMap(v => v.split("+")))].filter(v => !urls[v]);
 for (const v of missing) if (v.startsWith("File:")) urls[v] = `https://commons.wikimedia.org/wiki/Special:FilePath/${v.slice(5)}?width=330`;
 const plain = missing.filter(v => !/^[@?]|^File:/.test(v));
 const ready = Promise.all([
@@ -243,8 +243,7 @@ const watch = new IntersectionObserver(entries => {
     for (const { isIntersecting, target } of entries) {
         if (!isIntersecting) continue;
         watch.unobserve(target);
-        const img = target.querySelector(".quiz-photo img");
-        find(img.dataset.value).then(src => {
+        for (const img of target.querySelectorAll(".quiz-photo img")) find(img.dataset.value).then(src => {
             if (!src) return;
             const shot = new Image();
             shot.onload = () => { img.src = src; img.parentElement.style.setProperty("--shot", `url("${src}")`); };
@@ -257,11 +256,16 @@ const watch = new IntersectionObserver(entries => {
 export function cover(card, title, place) {
     const frame = document.createElement("span");
     frame.className = "quiz-photo";
-    const img = document.createElement("img");
-    img.alt = "";
-    img.src = LOGO;
-    img.dataset.value = COVERS[`${place}:${title}`] || COVERS[title] || title;
-    frame.append(img);
+    // "A+B" shows two pictures side by side
+    const values = (COVERS[`${place}:${title}`] || COVERS[title] || title).split("+");
+    if (values.length > 1) frame.classList.add("two");
+    frame.append(...values.map(value => {
+        const img = document.createElement("img");
+        img.alt = "";
+        img.src = LOGO;
+        img.dataset.value = value;
+        return img;
+    }));
     card.prepend(frame);
     watch.observe(card);
 }
