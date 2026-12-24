@@ -555,8 +555,8 @@
   function valid(d) {
     return d && typeof d.n === "string" && d.n.length <= 40 && Array.isArray(d.q) && d.q.length >= 3 && d.q.length <= 100 &&
       d.q.every(function (q) {
-        return q && typeof q.t === "string" && q.t.length <= 140 && Array.isArray(q.o) && q.o.length >= 2 && q.o.length <= 4 &&
-          q.o.every(function (o) { return typeof o === "string" && o.length <= 80; }) && Number.isInteger(q.c) && q.c >= 0 && q.c < q.o.length;
+        return q && typeof q.t === "string" && q.t.length <= 300 && Array.isArray(q.o) && q.o.length >= 2 && q.o.length <= 4 &&
+          q.o.every(function (o) { return typeof o === "string" && o.length <= 160; }) && Number.isInteger(q.c) && q.c >= 0 && q.c < q.o.length;
       });
   }
   function mine() { try { return JSON.parse(localStorage.getItem("vlyne") || "[]"); } catch (e) { return []; } }
@@ -573,20 +573,26 @@
       .then(function (j) { var d = JSON.parse(j.fields.d.stringValue); cb(valid(d) ? d : null); }).catch(function () { cb(null); });
   }
   function results(id, cb) {
-    fetch(API + "/" + id + "/results?pageSize=100&key=" + FB.key).then(function (r) {
-      if (!r.ok) { cb(null, r.status); return null; } return r.json();
-    }).then(function (j) {
-      if (!j) return;
-      var L = [];
-      (j.documents || []).forEach(function (x) {
-        try {
-          var r = JSON.parse(x.fields.d.stringValue);
-          if (typeof r.n === "string" && Number.isInteger(r.s) && Number.isInteger(r.t) && r.t > 0 && r.s >= 0 && r.s <= r.t) { r.n = r.n.slice(0, 20); r.at = x.createTime; L.push(r); }
-        } catch (e) {}
-      });
-      L.sort(function (a, b) { return b.s / b.t - a.s / a.t || new Date(a.at) - new Date(b.at); });
-      cb(L);
-    }).catch(function () { cb(null, "network"); });
+    var docs = [];
+    function page(token, n) {
+      fetch(API + "/" + id + "/results?pageSize=100&key=" + FB.key + (token ? "&pageToken=" + encodeURIComponent(token) : "")).then(function (r) {
+        if (!r.ok) { cb(null, r.status); return null; } return r.json();
+      }).then(function (j) {
+        if (!j) return;
+        docs = docs.concat(j.documents || []);
+        if (j.nextPageToken && n < 50) return page(j.nextPageToken, n + 1);
+        var L = [];
+        docs.forEach(function (x) {
+          try {
+            var r = JSON.parse(x.fields.d.stringValue);
+            if (typeof r.n === "string" && Number.isInteger(r.s) && Number.isInteger(r.t) && r.t > 0 && r.s >= 0 && r.s <= r.t) { r.n = r.n.slice(0, 20); r.at = x.createTime; L.push(r); }
+          } catch (e) {}
+        });
+        L.sort(function (a, b) { return b.s / b.t - a.s / a.t || new Date(a.at) - new Date(b.at); });
+        cb(L);
+      }).catch(function () { cb(null, "network"); });
+    }
+    page("", 1);
   }
 
   // ---- visuals ----
@@ -683,38 +689,8 @@
   window.VLYNE_CATS = CATS;
 
   // ---- screens ----
-  function home() {
-    wipe(); quiz = null; qid = null; chal = null;
-    app.append(h("h1", ""), h("p", "", "Pick a vibe, edit the questions, share your link and see which friend knows you best."));
-    app.querySelector("h1").append("How well do your friends ", h("em", "", "really"), " know you? 🤔");
-    app.append(h("h3", "s", "✨ Pick a vibe to start"), catGrid());
-    app.append(B("▶ Try a 30-second demo", function () { quiz = DEMO; qid = null; intro(); }, "pink"));
-    var m = live ? mine().slice(0, 6) : [];
-    if (m.length) {
-      var y = h("div", "card"); y.append(h("h2", "", "📊 Your quizzes"));
-      m.forEach(function (x) {
-        var r = h("div", "stp"), t = h("div", "", x.n + "\u2019s Vlyne"), c = h("small", "", " ...");
-        t.append(c); t.style.flex = "1";
-        r.append(t, B("Dashboard", function () { location.hash = "d=" + x.id; }, "ghost")); y.append(r);
-        results(x.id, function (L) { c.textContent = L ? " \u00b7 " + L.length + " answered" : ""; });
-      });
-      app.append(y);
-    }
-    var t = function (m) { return new Date(Date.now() - m * 60000).toISOString(); };
-    var ex = h("div", "card"); ex.append(h("h2", "", "🏅 See who knows you best"));
-    ex.firstChild.append(h("span", "ex", "EXAMPLE"));
-    [{ n: "Tola", s: 6, t: 6, at: t(8) }, { n: "Emeka", s: 5, t: 6, at: t(25) }, { n: "Zainab", s: 4, t: 6, at: t(60) }, { n: "Chidi", s: 2, t: 6, at: t(180) }].forEach(function (r, i) { ex.append(row(r, i)); });
-    ex.append(h("p", "note", "Your dashboard shows every friend\u2019s score, the average, and the question that fooled them most."));
-    app.append(ex);
-    var c = h("div", "card"); c.append(h("h2", "", "How it works"));
-    [["🎨", "Pick a category and edit the ready-made questions."], ["📲", "Share your link on WhatsApp or Instagram."], ["🎯", "Friends answer and get a score and a funny verdict."], ["🔥", "They challenge you back with their own quiz."]].forEach(function (s) {
-      var r = h("div", "stp"); r.append(h("span", "", s[0]), h("div", "", s[1])); c.append(r);
-    });
-    app.append(c, h("p", "note", "Just for fun. For ages 18 and up, or with a parent or guardian\u2019s permission. Please keep private details out of your questions."));
-  }
-
   function pick() {
-    wipe();
+    wipe(); quiz = null; qid = null;
     app.append(h("h1", "", chal ? "Challenge " + chal.to + " back 🔥" : "Pick your vibe 🎨"), h("p", "", "Choose a category for ready-made questions. You can edit every one."));
     var m = live ? mine() : [];
     if (m.length) {
@@ -730,6 +706,14 @@
       app.append(y);
     }
     app.append(catGrid());
+    if (chal) return;
+    app.append(B("▶ Try a 30-second demo", function () { quiz = DEMO; qid = null; intro(); window.vlyneBackTo(function () { route(); }); }, "pink"));
+    var t = function (m) { return new Date(Date.now() - m * 60000).toISOString(); };
+    var ex = h("div", "card"); ex.append(h("h2", "", "🏅 See who knows you best"));
+    ex.firstChild.append(h("span", "ex", "EXAMPLE"));
+    [{ n: "Tola", s: 6, t: 6, at: t(8) }, { n: "Emeka", s: 5, t: 6, at: t(25) }, { n: "Zainab", s: 4, t: 6, at: t(60) }, { n: "Chidi", s: 2, t: 6, at: t(180) }].forEach(function (r, i) { ex.append(row(r, i)); });
+    ex.append(h("p", "note", "Your dashboard shows every friend\u2019s score, the average, and the question that fooled them most."));
+    app.append(ex);
   }
 
   function edit(k) {
@@ -985,7 +969,7 @@
     if (lg) { try { var d = dec(lg[1]); if (valid(d)) { quiz = d; qid = null; return intro(); } } catch (e) {} return broken(); }
     if (sh && live) { wipe(); app.append(h("div", "big", "⏳"), h("h1", "", "Loading the quiz...")); return load(sh[1], function (d) { if (d) { quiz = d; qid = sh[1]; intro(); } else broken(); }); }
     if (da && live) return dash(da[1]);
-    home();
+    pick();
   }
     window.addEventListener("hashchange", route);
   route();

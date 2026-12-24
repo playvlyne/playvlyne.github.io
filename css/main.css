@@ -430,3 +430,8 @@ img.brand-mark { background: none; object-fit: cover; }
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 .bank-setup{text-align:center}
 .bank-setup .btn:disabled{opacity:.5}
+
+/* Friend quiz confetti, example label and small notes */
+canvas.cf { position: fixed; inset: 0; pointer-events: none; z-index: 99; }
+#fq .ex { margin-left: 8px; padding: 2px 8px; border-radius: 99px; background: #3d1a78; font-size: .7rem; vertical-align: middle; }
+#fq .note { color: var(--muted); font-size: .9rem; }

@@ -1,5 +1,5 @@
 import { HUB } from "./hub-bank.js?v=1";
-import { el, button, photo, choose, play } from "./sections.js?v=22";
+import { el, button, photo, choose, play } from "./sections.js?v=23";
 
 const mine = () => { try { return JSON.parse(localStorage.getItem("vlyne_custom")) || {}; } catch { return {}; } };
 const mix = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(p => p[1]);
@@ -30,6 +30,9 @@ export function playCategory(view, id) {
     play(view, { title: found?.n || names[0], direct: true, photo: cats.find(c => names.includes(c.name))?.pic, back: () => { location.hash = "hub"; },
         questions: mix(questions).slice(0, 10) }, "hub");
 }
+
+export const hubNames = cats.map(c => c.name);
+export const openCategory = (view, name) => open(view, cats.find(c => c.name === name));
 
 export function renderHub(view) {
     window.vlyneBackTo(null);

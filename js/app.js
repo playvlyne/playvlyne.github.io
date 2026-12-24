@@ -4,8 +4,11 @@
    Rebuilt Application
 ========================================== */
 
-import { SECTIONS, renderHomePage, renderSection, play } from "./sections.js?v=22";
-import { renderHub, playCategory } from "./hub.js?v=12";
+import { SECTIONS, renderHomePage, renderSection, choose, play } from "./sections.js?v=23";
+import { renderHub, playCategory, hubNames, openCategory } from "./hub.js?v=13";
+import { BANKS, loadBank } from "./banks/index.js?v=7";
+import { BANK } from "./content.js?v=4";
+import { LINKS } from "./catalog.js?v=2";
 
 
 /* ==========================================
@@ -582,6 +585,26 @@ function renderExplore() {
 }
 
 
+// Everything playable outside the nine cards above
+function everyQuiz() {
+    const open = (title, quiz) => choose(view, quiz, "trend", () => {
+        renderExplore();
+        window.vlyneBackTo(null);
+        document.getElementById("explore-search-input").value = title;
+        filterExplore(title);
+    });
+    const list = [
+        ...Object.keys(BANKS).map(title => ({ title, run: button => loadBank(title).then(q => open(title, q))
+            .catch(() => { button.lastElementChild.textContent = "Could not load. Tap to retry"; }) })),
+        ...BANK.map(q => ({ title: q.title, run: () => open(q.title, q) })),
+        ...Object.values(LINKS).flatMap(Object.entries).map(([title, href]) => ({ title, href })),
+        ...hubNames.map(title => ({ title, run: () => openCategory(view, title) })),
+        ...(window.VLYNE_CATS || []).map(c => ({ title: c.n, href: c.z ? `#play/${c.id}` : `#new/${c.id}` }))
+    ];
+    return [...new Map(list.map(item => [item.title.toLowerCase(), item])).values()];
+}
+
+
 function filterExplore(query) {
     const search = query.toLowerCase().trim();
 
@@ -590,17 +613,36 @@ function filterExplore(query) {
         quiz.category.toLowerCase().includes(search)
     );
 
+    const more = search ? everyQuiz().filter(item => item.title.toLowerCase().includes(search)) : [];
+
     const container = document.getElementById("explore-results");
 
     if (!container) return;
 
+    const total = results.length + more.length;
+
     container.innerHTML = `
         ${sectionHeading(
             "Search results",
-            `${results.length} quizzes found.`
+            `${total} ${total === 1 ? "quiz" : "quizzes"} found.`
         )}
-        ${quizGrid(results)}
+        ${results.length || !more.length ? quizGrid(results) : ""}
+        <div class="tile-grid"></div>
     `;
+
+    container.querySelector(".tile-grid").append(...more.map(item => {
+        const tile = document.createElement(item.href ? "a" : "button");
+        tile.className = "tile";
+        if (item.href) tile.href = item.href;
+        else { tile.type = "button"; tile.onclick = () => item.run(tile); }
+        const title = document.createElement("strong");
+        title.textContent = item.title;
+        const tag = document.createElement("span");
+        tag.className = "tag-play";
+        tag.textContent = item.href?.startsWith("#new") ? "＋ Create" : "▶ Play";
+        tile.append(title, tag);
+        return tile;
+    }));
     loadCardArt();
 }
 
