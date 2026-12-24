@@ -485,3 +485,17 @@ canvas.cf { position: fixed; inset: 0; pointer-events: none; z-index: 99; }
 [aria-busy="true"]::after { content: ""; display: inline-block; width: 1em; height: 1em; margin-left: .5em; vertical-align: -.15em; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: vspin .7s linear infinite; }
 @keyframes vspin { to { transform: rotate(360deg); } }
 .taster-choice:disabled.ok { opacity: 1; }
+
+/* Hugging buddies */
+.buddies { display: block; width: min(240px, 80%); margin: 0 auto -6px; position: relative; z-index: 1; }
+.buddies .buddy-a, .buddies .buddy-b, .buddies .arm, .buddies .heart { transform-box: fill-box; transform-origin: bottom center; }
+.buddies .buddy-a { animation: lean-a 2.4s ease-in-out infinite; }
+.buddies .buddy-b { animation: lean-b 2.4s ease-in-out infinite; }
+.buddies .arm { animation: squeeze 2.4s ease-in-out infinite; }
+.buddies .heart { animation: float 2.4s ease-in-out infinite; }
+@keyframes lean-a { 50% { transform: rotate(6deg); } }
+@keyframes lean-b { 50% { transform: rotate(-7deg); } }
+@keyframes squeeze { 50% { transform: translateY(-3px) scaleX(1.08); } }
+@keyframes float { 50% { transform: translateY(-12px) scale(1.15); } }
+@media (prefers-reduced-motion: reduce) { .buddies * { animation: none !important; } }
+.buddies { overflow: visible; }

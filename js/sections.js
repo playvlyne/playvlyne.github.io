@@ -100,6 +100,27 @@ const HOME_INFO = `
     <ol class="steps picture-steps"><li><img src="https://images.pexels.com/photos/8263318/pexels-photo-8263318.jpeg?auto=compress&cs=tinysrgb&w=600" alt="" loading="lazy"><strong>Make it</strong><span>Pick a quiz, edit the questions and tick the true answers.</span></li><li><img src="https://images.pexels.com/photos/6140384/pexels-photo-6140384.jpeg?auto=compress&cs=tinysrgb&w=600" alt="" loading="lazy"><strong>Send it</strong><span>Share your link on WhatsApp or your group chat.</span></li><li><img src="https://images.pexels.com/photos/34340803/pexels-photo-34340803.jpeg?auto=compress&cs=tinysrgb&w=600" alt="" loading="lazy"><strong>See who wins</strong><span>The leaderboard shows who scored highest.</span></li></ol>
   </section>`;
 
+// Two friends hugging, drawn for Vlyne
+const BUDDIES = `<svg class="buddies" viewBox="0 0 220 140" role="img" aria-label="Two little Vlyne creatures hugging">
+<ellipse cx="110" cy="130" rx="78" ry="7" fill="#000" opacity=".25"/>
+<g class="buddy-a">
+<path d="M45 52 40 18 70 38ZM97 36 118 16 116 50Z" fill="#9b6bff"/>
+<ellipse cx="80" cy="82" rx="46" ry="46" fill="#9b6bff"/>
+<ellipse cx="80" cy="100" rx="26" ry="22" fill="#d9c6ff"/>
+<path d="M63 72q7-9 14 0M91 72q7-9 14 0M80 85q5 6 10 0" fill="none" stroke="#25104a" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="60" cy="84" r="6" fill="#ff6fb5" opacity=".7"/>
+</g>
+<g class="buddy-b">
+<circle cx="126" cy="50" r="14" fill="#e6b83c"/><circle cx="170" cy="50" r="14" fill="#e6b83c"/>
+<ellipse cx="146" cy="88" rx="40" ry="40" fill="#e6b83c"/>
+<ellipse cx="146" cy="104" rx="22" ry="18" fill="#ffe9ad"/>
+<path d="M126 80q6-8 12 0M154 80q6-8 12 0M141 92q5 6 10 0" fill="none" stroke="#25104a" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="168" cy="92" r="6" fill="#ff6fb5" opacity=".7"/>
+</g>
+<path class="arm" d="M108 104q18 16 38 3" fill="none" stroke="#7b3fd0" stroke-width="13" stroke-linecap="round"/>
+<path class="heart" d="M118 30c-16-10-11-24 0-15 11-9 16 5 0 15Z" fill="#ff6fb5"/>
+</svg>`;
+
 // The hero's taster question: one tap shows what Vlyne is about
 const TASTERS = [
     ["Which country's jollof started this argument? Trick question. Pick your side.", ["Nigeria", "Ghana"], 0, "Correct. We will not be taking questions."],
@@ -136,7 +157,10 @@ export function renderHomePage(view) {
     const words = el("div", "vhero-words");
     words.append(title, el("p", "", "Football, anime, movies and more. Play solo, or find out which friend really knows you."),
         actions, el("small", "", "Free. No account needed."));
-    hero.append(words, taster());
+    const side = el("div", "vhero-side");
+    side.innerHTML = BUDDIES;
+    side.append(taster());
+    hero.append(words, side);
     view.replaceChildren(hero, playSection(view));
     view.insertAdjacentHTML("beforeend", HOME_INFO);
 }
