@@ -2,7 +2,7 @@
 import { cover } from "./covers.js?v=7";
 import { BANK } from "./content.js?v=5";
 import { BANKS, LEVELS, draw, loadBank } from "./banks/index.js?v=8";
-import { ONLINE, CREDIT, fetchQuestions } from "./online.js?v=4";
+import { ONLINE, CREDIT, fetchQuestions } from "./online.js?v=5";
 import { rankedSize, boardId, submit, openRanking } from "./ranking.js?v=3";
 import { CATALOG, LINKS } from "./catalog.js?v=3";
 
@@ -335,7 +335,7 @@ export function chooseOnline(view, title, key, back) {
         const go = button("btn btn-primary", "▶ Play", start);
         const share = button("btn btn-secondary", "Create and send to friends", send);
         go.disabled = share.disabled = !ticked.size;
-        const [name, url] = CREDIT[ONLINE[title].trivia ? "trivia" : "opentdb"];
+        const [name, url] = CREDIT.opentdb;
         const credit = el("small", "", "Questions from ");
         const link = el("a", "", name);
         link.href = url; link.target = "_blank"; link.rel = "noopener";

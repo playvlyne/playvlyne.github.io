@@ -15,7 +15,7 @@
         <p><b>🏆 Compete</b>Sign in and climb a separate leaderboard for each difficulty.</p>
         <p><b>🌸 Return</b>Keep your bloom alive by visiting every day.</p>
       </div>
-      ${part("🛠️", "How it was made", `<p>Vlyne is a web app built with HTML, CSS and JavaScript. Google Firebase handles sign-in and stores profiles, friend quizzes, streaks and leaderboards. Some questions come from The Trivia API and Open Trivia Database, and many pictures come from Wikipedia and AniList. It runs in your browser, so there is nothing you have to download.</p>`)}
+      ${part("🛠️", "How it was made", `<p>Vlyne is a web app built with HTML, CSS and JavaScript. Google Firebase handles sign-in and stores profiles, friend quizzes, streaks and leaderboards. Some questions come from Open Trivia Database, and many pictures come from Wikipedia and AniList. It runs in your browser, so there is nothing you have to download.</p>`)}
       ${part("👤", "Who built it", `<p>Vlyne is built and run by <b>LORDSGARDEN</b>, founded in 2026 by <b>Chisom Valentine Louis</b> out of a deep passion for technology and a goal of improving daily life for people in Nigeria, across Africa and, in time, all of mankind.</p>`)}
       <div class="about-studio">
         <img src="lordsgarden.png" alt="" width="64" height="64">

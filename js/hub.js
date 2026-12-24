@@ -1,7 +1,7 @@
 import { HUB } from "./hub-bank.js?v=1";
-import { el, button, photo, choose, play, chooseOnline } from "./sections.js?v=44";
+import { el, button, photo, choose, play, chooseOnline } from "./sections.js?v=45";
 import { cover } from "./covers.js?v=7";
-import { ONLINE } from "./online.js?v=4";
+import { ONLINE } from "./online.js?v=5";
 import { loadBank } from "./banks/index.js?v=8";
 
 // Categories filled by the app's own larger banks: [bank title, size]

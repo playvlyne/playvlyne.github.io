@@ -1,26 +1,22 @@
 /* Titles whose questions come from online question banks.
-   trivia: the-trivia-api.com (CC BY-NC 4.0, NON-COMMERCIAL use only)
    opentdb: opentdb.com (CC BY-SA 4.0, one request every 5 seconds) */
 export const ONLINE = {
     // Quiz Hub categories
-    "Music": { trivia: "music", photo: "Concert" },
-    "Science": { trivia: "science", photo: "Laboratory" },
-    "History": { trivia: "history", photo: "Great Pyramid of Giza" },
-    "Food": { trivia: "food_and_drink", photo: "Jollof rice" },
+    "Music": { opentdb: "&category=12", photo: "Concert" },
+    "Science": { opentdb: "&category=17", photo: "Laboratory" },
+    "History": { opentdb: "&category=23", photo: "Great Pyramid of Giza" },
     "Gaming": { opentdb: "&category=15", photo: "Video game" },
     "TV Series": { opentdb: "&category=14", photo: "Television set" },
     "Technology": { opentdb: "&category=18", photo: "Computer" },
-    "Guess the Movie": { trivia: "film_and_tv", photo: "Movie theater" },
-    "Guess the Song": { trivia: "music", photo: "Concert" },
-    "Music & Entertainment": { trivia: "music,film_and_tv", photo: "Concert" },
-    "Food & Dining": { trivia: "food_and_drink", photo: "Jollof rice" },
-    "Travel & Adventure": { trivia: "geography", photo: "Globe" },
+    "Guess the Movie": { opentdb: "&category=11", photo: "Movie theater" },
+    "Guess the Song": { opentdb: "&category=12", photo: "Concert" },
+    "Music & Entertainment": { opentdb: "&category=12", photo: "Concert" },
+    "Travel & Adventure": { opentdb: "&category=22", photo: "Globe" },
     "Guess the Video Game": { opentdb: "&category=15", photo: "Video game" },
     "True or False": { opentdb: "&type=boolean", photo: "Question mark" },
     "True or False: General Knowledge": { opentdb: "&category=9&type=boolean", photo: "Library" }
 };
 export const CREDIT = {
-    trivia: ["The Trivia API (CC BY-NC 4.0)", "https://the-trivia-api.com"],
     opentdb: ["Open Trivia Database (CC BY-SA 4.0)", "https://opentdb.com"]
 };
 
@@ -35,20 +31,6 @@ async function json(url) {
     const reply = await fetch(url, { cache: "no-store" });
     if (!reply.ok && reply.status !== 429) throw new Error(`Question bank returned ${reply.status}`);
     return reply.json();
-}
-
-async function fromTrivia(categories, amount, levels, progress) {
-    const found = new Map();
-    let dry = 0;
-    for (let calls = 0; found.size < amount && dry < 3 && calls < 40; calls++) {
-        const list = await json(`https://the-trivia-api.com/v2/questions?limit=50&categories=${categories}&difficulties=${levels.join(",")}`);
-        const before = found.size;
-        for (const x of list) found.set(x.id, question(x.question.text, x.correctAnswer, x.incorrectAnswers));
-        dry = found.size - before < 3 ? dry + 1 : 0;
-        progress(Math.min(found.size, amount));
-        await wait(300);
-    }
-    return [...found.values()];
 }
 
 let lastCall = 0;
@@ -83,9 +65,7 @@ async function fromOpenTdb(filter, amount, levels, progress) {
 
 export async function fetchQuestions(title, amount, levels, progress = () => {}) {
     const source = ONLINE[title];
-    const list = source.trivia
-        ? await fromTrivia(source.trivia, amount, levels, progress)
-        : await fromOpenTdb(source.opentdb, amount, levels, progress);
+    const list = await fromOpenTdb(source.opentdb, amount, levels, progress);
     if (!list.length) throw new Error("No questions returned");
     return mix(list).slice(0, amount);
 }
