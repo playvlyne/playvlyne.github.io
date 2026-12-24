@@ -146,21 +146,6 @@ function scene() {
     return stage;
 }
 
-function aboutSection() {
-    const about = el("section", "home-block about");
-    about.innerHTML = `
-      <img src="lordsgarden.png" alt="LORDSGARDEN logo" width="72" height="72">
-      <div>
-        <h2>About Vlyne</h2>
-        <p>Vlyne is a quiz game for having fun, testing what you know and finding out how well your friends know you.</p>
-        <p><strong>Who built it.</strong> Vlyne is built and run by LORDSGARDEN, a founder-led software studio started in Nigeria in 2026 by Chisom Valentine Louis.</p>
-        <p><strong>How it was made.</strong> It is a web app written in HTML, CSS and JavaScript, with Google Firebase handling accounts, friend quizzes and leaderboards.</p>
-        <p><strong>About LORDSGARDEN.</strong> The studio builds custom software, websites and mobile apps, with the aim of improving daily life in Nigeria, across Africa and beyond.</p>
-        <a class="btn btn-primary" href="https://lordsgarden.github.io" target="_blank" rel="noopener">Visit LORDSGARDEN</a>
-      </div>`;
-    return about;
-}
-
 export function renderHomePage(view) {
     const hero = el("section", "vhero");
     const make = el("a", "btn btn-secondary", "Make a quiz for friends");
@@ -175,7 +160,7 @@ export function renderHomePage(view) {
     words.append(title, el("p", "", "Football, anime, movies and more. Play solo, or find out which friend really knows you."),
         actions, el("small", "", "Free. No account needed."));
     hero.append(words, scene());
-    view.replaceChildren(hero, aboutSection(), playSection(view));
+    view.replaceChildren(hero, playSection(view));
     view.insertAdjacentHTML("beforeend", HOME_INFO);
 }
 

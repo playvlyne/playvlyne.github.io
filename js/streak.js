@@ -39,42 +39,81 @@
         redraw();
     }
 
-    function card() {
+    // Vlyne's streak is a bloom: smiling while alive, drooping on the missed day, a bare seed when lost
+    function bloom(state, count) {
+        const petal = count > 100 ? "#ffc933" : state === "grace" ? "#a99bb8" : "#ff6fb5";
+        const face = state === "lit" ? "M19 19q1.500-2 3 0M26 19q1.500-2 3 0M20 25q4 4 8 0" : "M19 20h3M26 20h3M21 27q3-3 6 0";
+        if (state === "broken") return '<svg class="bloom broken" viewBox="0 0 48 56" aria-hidden="true"><path d="M13 42h22l-4 12H17Z" fill="#8d7ca6"/><ellipse cx="24" cy="38" rx="7" ry="5" fill="#b9a98f"/></svg>';
+        return `<svg class="bloom ${state}" viewBox="0 0 48 56" aria-hidden="true"><path d="M24 34v10M24 40q-10 1-11-7 9-1 11 7q1-8 11-7-1 8-11 7" stroke="#27d9a0" stroke-width="3" fill="#27d9a0"/>
+          <g class="head"><g fill="${petal}">${[0, 60, 120, 180, 240, 300].map(r => `<circle cx="24" cy="11" r="8" transform="rotate(${r} 24 22)"/>`).join("")}</g>
+          <circle cx="24" cy="22" r="11" fill="#ffe27a"/><path d="${face}" stroke="#25104a" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+          <path d="M13 42h22l-4 12H17Z" fill="#9b6bff"/></svg>`;
+    }
+    const days = n => `${n} day${n === 1 ? "" : "s"}`;
+    function status() {
         const gap = today() - record.last;
-        const s = { ...record, state: gap <= 1 ? "lit" : gap === 2 ? "grace" : "broken" };
-        const box = document.createElement("section");
-        box.className = s.state === "lit" ? "streak" : "streak off";
-        box.dataset.key = `${s.state}-${s.count}-${today()}`;
-        const days = n => `${n} day${n === 1 ? "" : "s"}`;
+        return { ...record, state: gap <= 1 ? "lit" : gap === 2 ? "grace" : "broken" };
+    }
+    function card() {
+        const s = status(), box = document.createElement("section");
         const list = s.count > 100 ? LEGEND : EARLY;
-        const title = s.state === "lit" ? `${days(s.count)} streak` : s.state === "grace" ? "Your flame is fading" : "Your streak ended";
+        const title = s.state === "lit" ? `${days(s.count)} in bloom` : s.state === "grace" ? "Your bloom is drooping" : "Your bloom is resting";
         const text = s.state === "lit" ? `You have used Vlyne for ${days(s.count)} straight. ${list[s.count % list.length]}`
-            : s.state === "grace" ? `You missed a day. Revive your ${days(s.count)} streak for free today 🕯️`
-            : `It reached ${days(s.count)}. Light a new flame today 💪`;
-        box.innerHTML = `<span class="flame" aria-hidden="true">🔥</span><p><strong></strong><span></span></p>`;
+            : s.state === "grace" ? `You missed a day. Water it today to keep your ${days(s.count)} streak, it is free 💧`
+            : `Your streak reached ${days(s.count)}. Plant a new seed today 🌱`;
+        box.className = `streak ${s.state}`;
+        box.innerHTML = `${bloom(s.state, s.count)}<strong></strong><p></p>`;
         box.querySelector("strong").textContent = title;
-        box.querySelector("p span").textContent = text;
+        box.querySelector("p").textContent = text;
         if (s.state !== "lit") {
             const b = document.createElement("button");
             b.type = "button";
-            b.className = "btn btn-primary";
-            b.textContent = s.state === "grace" ? "Revive streak" : "Start again";
+            b.textContent = s.state === "grace" ? "Water my bloom" : "Plant a new seed";
             b.onclick = () => { keep({ count: s.state === "grace" ? s.count + 1 : 1, last: today() }); redraw(); };
             box.append(b);
         }
         return box;
     }
 
-    // Shown at the top of the homepage and under the profile card
+    // Always at the top: the bloom with its day count, and a note underneath
+    const badge = document.createElement("button");
+    badge.type = "button";
+    badge.className = "streak-badge";
+    badge.hidden = true;
+    document.querySelector(".top-actions").prepend(badge);
+    let note = null;
+    const closeNote = () => { note?.remove(); note = null; };
+    function openNote() {
+        closeNote();
+        note = card();
+        note.classList.add("streak-note");
+        note.style.top = `${Math.max(8, badge.getBoundingClientRect().bottom + 10)}px`;
+        const x = document.createElement("button");
+        x.type = "button"; x.className = "streak-x"; x.textContent = "✕";
+        x.setAttribute("aria-label", "Close");
+        x.onclick = closeNote;
+        note.append(x);
+        document.body.append(note);
+    }
+    badge.onclick = () => note ? closeNote() : openNote();
+    addEventListener("hashchange", closeNote);
+
     const view = document.getElementById("view");
     function place() {
-        const hero = view.querySelector(".vhero"), profile = view.querySelector(".profile-card");
-        if (!hero && !profile) return;
-        if (record && !view.querySelector(".streak")) hero ? hero.before(card()) : profile.after(card());
+        const profile = view.querySelector(".profile-card");
+        if (record && profile && !view.querySelector(".streak")) profile.after(card());
     }
     function redraw() {
         view.querySelector(".streak")?.remove();
+        badge.hidden = !record;
+        if (!record) return closeNote();
+        const s = status();
+        badge.innerHTML = `${bloom(s.state, s.count)}<small>${s.state === "lit" ? days(s.count) : s.state === "grace" ? "Water me" : "New seed"}</small>`;
+        badge.setAttribute("aria-label", `Streak: ${badge.textContent}`);
         place();
+        let seen;
+        try { seen = localStorage.getItem("vlyne_streak_seen"); localStorage.setItem("vlyne_streak_seen", today()); } catch {}
+        if (note || seen !== String(today())) openNote();
     }
     new MutationObserver(place).observe(view, { childList: true });
     document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
