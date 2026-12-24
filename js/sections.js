@@ -67,6 +67,7 @@ function playSection(view) {
         const card = el("article", "featured-card");
         const open = banks ? button("btn play-btn", "▶ Play", () => {
             open.disabled = true;
+            open.setAttribute("aria-busy", "true");
             open.textContent = "Loading...";
             Promise.all(banks.map(loadBank)).then(parts => {
                 if (!card.isConnected) return;     // the player moved on while it loaded
@@ -77,6 +78,7 @@ function playSection(view) {
             }).catch(error => {
                 console.warn(error);
                 open.disabled = false;
+                open.removeAttribute("aria-busy");
                 open.textContent = "Tap to retry";
             });
         }) : el("a", "btn play-btn", "▶ Play");
@@ -98,23 +100,43 @@ const HOME_INFO = `
     <ol class="steps picture-steps"><li><img src="https://images.pexels.com/photos/8263318/pexels-photo-8263318.jpeg?auto=compress&cs=tinysrgb&w=600" alt="" loading="lazy"><strong>Make it</strong><span>Pick a quiz, edit the questions and tick the true answers.</span></li><li><img src="https://images.pexels.com/photos/6140384/pexels-photo-6140384.jpeg?auto=compress&cs=tinysrgb&w=600" alt="" loading="lazy"><strong>Send it</strong><span>Share your link on WhatsApp or your group chat.</span></li><li><img src="https://images.pexels.com/photos/34340803/pexels-photo-34340803.jpeg?auto=compress&cs=tinysrgb&w=600" alt="" loading="lazy"><strong>See who wins</strong><span>The leaderboard shows who scored highest.</span></li></ol>
   </section>`;
 
+// The hero's taster question: one tap shows what Vlyne is about
+const TASTERS = [
+    ["Which country's jollof started this argument? Trick question. Pick your side.", ["Nigeria", "Ghana"], 0, "Correct. We will not be taking questions."],
+    ["How many players from one team are on a football pitch?", ["11", "9"], 0],
+    ["What is Naruto's village called?", ["Hidden Leaf", "Hidden Sand"], 0],
+    ["Who wrote Things Fall Apart?", ["Chinua Achebe", "Wole Soyinka"], 0],
+    ["Which planet is known as the red planet?", ["Venus", "Mars"], 1]
+];
+function taster() {
+    const [q, options, answer, cheer] = TASTERS[Math.floor(Math.random() * TASTERS.length)];
+    const card = el("div", "taster");
+    const reply = el("p", "taster-reply");
+    reply.setAttribute("role", "status");
+    const choices = options.map((text, i) => button("taster-choice", text, () => {
+        choices.forEach((c, n) => { c.disabled = true; c.classList.add(n === answer ? "ok" : "no"); });
+        reply.textContent = i === answer ? cheer || "Correct! Now prove it on a full round." : `Not quite, it's ${options[answer]}. Redeem yourself below.`;
+    }));
+    const row = el("div", "taster-row");
+    row.append(...choices);
+    card.append(el("small", "", "QUICK ONE"), el("strong", "", q), row, reply);
+    return card;
+}
+
 export function renderHomePage(view) {
-    const hero = el("section", "home-hero lively");
-    const make = el("a", "btn btn-primary", "Create your quiz →");
+    const hero = el("section", "vhero");
+    const make = el("a", "btn btn-secondary", "Make a quiz for friends");
     make.href = "#new";
     const playNow = button("btn btn-primary", "▶ Play a quiz", () =>
         document.getElementById("play-now").scrollIntoView({ behavior: "smooth" }));
     const actions = el("div", "hero-actions");
     actions.append(playNow, make);
-    hero.append(el("h1", "", "Think you know? Prove it."),
-        el("p", "", "Play quizzes on football, anime, movies and more, or make your own and challenge your friends."), actions,
-        el("small", "", "Free. No account needed."));
-    // Header slideshow: free Pexels photos (swap the numbers to change them)
-    hero.prepend(...[18692940, 6147067, 7972663].map(id => {
-        const slide = el("div", "slide");
-        slide.style.backgroundImage = `url("https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1400")`;
-        return slide;
-    }));
+    const title = el("h1", "", "Think you know? ");
+    title.append(el("em", "", "Prove it."));
+    const words = el("div", "vhero-words");
+    words.append(title, el("p", "", "Football, anime, movies and more. Play solo, or find out which friend really knows you."),
+        actions, el("small", "", "Free. No account needed."));
+    hero.append(words, taster());
     view.replaceChildren(hero, playSection(view));
     view.insertAdjacentHTML("beforeend", HOME_INFO);
 }
@@ -239,12 +261,13 @@ export function chooseOnline(view, title, key, back) {
         node.setAttribute("aria-pressed", on);
         return node;
     };
-    const status = el("p");
+    const status = el("p", "load-status");
     status.setAttribute("role", "status");
     async function get(amount) {
         const controls = box.querySelectorAll("button, select");
         controls.forEach(c => { c.disabled = true; });
         status.textContent = "Getting questions...";
+        status.setAttribute("aria-busy", "true");
         try {
             const list = await fetchQuestions(title, amount, [...ticked], n => { status.textContent = `Got ${n} of ${amount} questions...`; });
             return box.isConnected ? list : null;     // the player may have left while it loaded
@@ -252,7 +275,7 @@ export function chooseOnline(view, title, key, back) {
             console.warn(error);
             status.textContent = "Could not get the questions. Check your connection and try again.";
             return null;
-        } finally { controls.forEach(c => { c.disabled = false; }); }
+        } finally { status.removeAttribute("aria-busy"); controls.forEach(c => { c.disabled = false; }); }
     }
     async function start() {
         const questions = await get(count);

@@ -1,5 +1,5 @@
 import { HUB } from "./hub-bank.js?v=1";
-import { el, button, photo, choose, play, chooseOnline } from "./sections.js?v=35";
+import { el, button, photo, choose, play, chooseOnline } from "./sections.js?v=36";
 import { cover } from "./covers.js?v=6";
 import { ONLINE } from "./online.js?v=2";
 import { loadBank } from "./banks/index.js?v=7";
@@ -62,7 +62,10 @@ function open(view, cat) {
     if (ONLINE[cat.name]) return chooseOnline(view, cat.name, "hub", back);
     if (OWN[cat.name]) {
         window.vlyneBackTo(back);
-        view.textContent = "Loading the questions...";
+        const loading = document.createElement("p");
+        loading.textContent = "Loading the questions...";
+        loading.setAttribute("aria-busy", "true");
+        view.replaceChildren(loading);
         const screen = view.firstChild;
         return loadBank(OWN[cat.name][0]).then(quiz => {
             if (view.firstChild === screen) choose(view, { ...quiz, title: cat.name }, "hub", back);

@@ -4,8 +4,8 @@
    Rebuilt Application
 ========================================== */
 
-import { SECTIONS, renderHomePage, renderSection, choose, play, countPlay, ALIASES, chooseOnline } from "./sections.js?v=35";
-import { renderHub, playCategory, hubNames, openCategory } from "./hub.js?v=25";
+import { SECTIONS, renderHomePage, renderSection, choose, play, countPlay, ALIASES, chooseOnline } from "./sections.js?v=36";
+import { renderHub, playCategory, hubNames, openCategory } from "./hub.js?v=26";
 import { BANKS, loadBank } from "./banks/index.js?v=7";
 import { BANK } from "./content.js?v=4";
 import { CATALOG, LINKS } from "./catalog.js?v=2";
@@ -1703,3 +1703,10 @@ document.addEventListener("keydown", event => {
 // Tell the player when the connection drops
 addEventListener("offline", () => showToast("You are offline. Some quizzes and pictures may not load."));
 addEventListener("online", () => showToast("You are back online."));
+
+// Say something when a download fails, instead of leaving a silent screen
+addEventListener("unhandledrejection", event => {
+    if (/fetch|import|network|load/i.test(String(event.reason?.message || event.reason))) {
+        showToast("Something did not load. Check your connection and try again.");
+    }
+});
