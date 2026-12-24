@@ -1,5 +1,6 @@
 /* Home, the six sections and one player that runs every quiz in content.js */
 import { BANK } from "./content.js?v=4";
+import { BANKS, draw, loadBank } from "./banks/index.js?v=2";
 import { CATALOG, LINKS } from "./catalog.js?v=2";
 
 export const SECTIONS = {
@@ -109,6 +110,14 @@ export function renderSection(view, key) {
     function tile(name) {
         const quiz = BANK.find(q => key === "subjective" && name === "This or That" && q.id === "this-or-that-1")
             || ready.find(q => q.title === name);
+        if (!quiz && BANKS[name]) {
+            const tileButton = button("tile", "", () => loadBank(name).then(open).catch(error => {
+                console.warn(error);
+                tileButton.lastChild.textContent = "Could not load. Tap to retry";
+            }));
+            tileButton.append(el("strong", "", name), el("span", "tag-play", "▶ Play"));
+            return tileButton;
+        }
         const href = LINKS[key]?.[name];
         const card = quiz ? button("tile", "", () => open(quiz)) : el(href ? "a" : "div", href ? "tile" : "tile soon");
         if (quiz) used.add(quiz);
@@ -153,6 +162,9 @@ export function choose(view, quiz, key, back) {
 }
 
 export function play(view, quiz, key) {
+    // Banked quizzes get a new set on "Play again"
+    if (quiz.used) quiz.questions = draw(quiz.pool);
+    if (quiz.pool) quiz.used = true;
     const total = quiz.questions.length, picks = [], ends = [];
     let at = 0, timer;
     const box = el("section", "player");
