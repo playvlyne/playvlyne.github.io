@@ -23,7 +23,7 @@ Titles marked "Coming Soon" have no question bank yet. Quiz Hub is managed separ
 - How Well Do You Know Technology? — Playable
 - The Ultimate Music Quiz — Playable
 - Moral Dilemmas: What Would You Do? — Playable
-- True or False: General Knowledge — Coming Soon
+- True or False: General Knowledge — Playable (online bank)
 
 ## Subjective
 
@@ -81,19 +81,19 @@ Titles marked "Coming Soon" have no question bank yet. Quiz Hub is managed separ
 - Guess the Footballer — Playable
 - Guess the Celebrity — Playable
 - Guess the Anime Character — Playable
-- Guess the Movie — Coming Soon
-- Guess the Song — Coming Soon
+- Guess the Movie — Playable (online bank)
+- Guess the Song — Playable (online bank)
 - Guess the Cartoon — Coming Soon
 - Guess the Logo — Coming Soon
 - Guess the Country — Coming Soon
 - Guess the Flag — Coming Soon
 - Guess the Football Club — Coming Soon
-- Guess the Video Game — Coming Soon
+- Guess the Video Game — Playable (online bank)
 - Guess the Famous Person — Coming Soon
 - Complete the Lyrics — Coming Soon
 - Finish the Movie Quote — Coming Soon
 - Who Am I? — Coming Soon
-- True or False — Coming Soon
+- True or False — Playable (online bank)
 - Fill in the Missing Word — Coming Soon
 - Guess the Year — Coming Soon
 - Emoji Quiz — Coming Soon
@@ -162,11 +162,11 @@ Titles marked "Coming Soon" have no question bank yet. Quiz Hub is managed separ
 - Modern Lifestyle Trends — Coming Soon
 
 ### Personal Interests
-- Food & Dining — Coming Soon
-- Travel & Adventure — Coming Soon
+- Food & Dining — Playable (online bank)
+- Travel & Adventure — Playable (online bank)
 - Home & Interior Design — Coming Soon
 - Cars & Luxury Vehicles — Coming Soon
-- Music & Entertainment — Coming Soon
+- Music & Entertainment — Playable (online bank)
 - Hobbies & Leisure — Coming Soon
 
 ### Life & Aspirations

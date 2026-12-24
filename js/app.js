@@ -4,11 +4,12 @@
    Rebuilt Application
 ========================================== */
 
-import { SECTIONS, renderHomePage, renderSection, choose, play, countPlay, ALIASES } from "./sections.js?v=25";
-import { renderHub, playCategory, hubNames, openCategory } from "./hub.js?v=15";
+import { SECTIONS, renderHomePage, renderSection, choose, play, countPlay, ALIASES, chooseOnline } from "./sections.js?v=26";
+import { renderHub, playCategory, hubNames, openCategory } from "./hub.js?v=16";
 import { BANKS, loadBank } from "./banks/index.js?v=7";
 import { BANK } from "./content.js?v=4";
 import { CATALOG, LINKS } from "./catalog.js?v=2";
+import { ONLINE } from "./online.js?v=1";
 import { findQuizzes, suggest } from "./search.js?v=1";
 
 
@@ -604,6 +605,12 @@ function allQuizzes() {
     const all = new Map(list.map(item => [item.title.toLowerCase(), item]));
     const thisOrThat = BANK.find(quiz => quiz.id === "this-or-that-1");
     if (thisOrThat) all.set("this or that", entry("This or That", "", () => { navigate("explore"); start("This or That", thisOrThat); }));
+    for (const title of Object.keys(ONLINE)) {
+        all.set(title.toLowerCase(), entry(title, "", () => {
+            navigate("explore");
+            chooseOnline(view, title, "trend", () => { navigate("explore"); filterExplore(title); });
+        }));
+    }
     // Then every other title on the section pages, marked Coming Soon
     for (const [key, groups] of Object.entries(CATALOG)) {
         for (const title of groups.flatMap(([, names]) => names)) {

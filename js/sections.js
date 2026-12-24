@@ -1,6 +1,7 @@
 /* Home, the six sections and one player that runs every quiz in content.js */
 import { BANK } from "./content.js?v=4";
 import { BANKS, LEVELS, draw, loadBank } from "./banks/index.js?v=7";
+import { ONLINE, CREDIT, fetchQuestions } from "./online.js?v=1";
 import { CATALOG, LINKS } from "./catalog.js?v=2";
 
 export const SECTIONS = {
@@ -126,6 +127,11 @@ export function renderSection(view, key) {
             tileButton.append(el("strong", "", name), el("span", "tag-play", "▶ Play"));
             return tileButton;
         }
+        if (!quiz && ONLINE[name]) {
+            const card = button("tile", "", () => chooseOnline(view, name, key, () => renderSection(view, key)));
+            card.append(el("strong", "", name), el("span", "tag-play", "▶ Play"));
+            return card;
+        }
         const href = LINKS[key]?.[name];
         const card = quiz ? button("tile", "", () => open(quiz)) : el(href ? "a" : "div", href ? "tile" : "tile soon");
         if (quiz) used.add(quiz);
@@ -198,6 +204,73 @@ function setup(view, quiz, key, back) {
     return box;
 }
 
+// Online banks: same choices as the other quizzes, questions downloaded on Play
+export function chooseOnline(view, title, key, back) {
+    window.vlyneBackTo(back);
+    const names = ["easy", "medium", "hard"];
+    const ticked = new Set(names);
+    let count = 20, seconds = 0;
+    const box = el("div", "choose bank-setup");
+    const chip = (text, on, run) => {
+        const node = button(on ? "btn btn-primary" : "btn btn-secondary", text, run);
+        node.setAttribute("aria-pressed", on);
+        return node;
+    };
+    const status = el("p");
+    status.setAttribute("role", "status");
+    async function get(amount) {
+        const controls = box.querySelectorAll("button, select");
+        controls.forEach(c => { c.disabled = true; });
+        status.textContent = "Getting questions...";
+        try {
+            const list = await fetchQuestions(title, amount, [...ticked], n => { status.textContent = `Got ${n} of ${amount} questions...`; });
+            return box.isConnected ? list : null;     // the player may have left while it loaded
+        } catch (error) {
+            console.warn(error);
+            status.textContent = "Could not get the questions. Check your connection and try again.";
+            return null;
+        } finally { controls.forEach(c => { c.disabled = false; }); }
+    }
+    async function start() {
+        const questions = await get(count);
+        if (!questions) return;
+        status.textContent = "";
+        play(view, { title, photo: ONLINE[title].photo, questions, seconds, menuBack: back,
+            fresh: () => { view.replaceChildren(box); window.vlyneBackTo(back); start(); },
+            menu: () => chooseOnline(view, title, key, back) }, key);
+    }
+    async function send() {
+        const questions = await get(20);
+        if (!questions) return;
+        window.VLYNE_PRESET = { e: "🧠", n: title, z: 1, q: questions.map(q => [q.q, q.options, q.answer]) };
+        location.hash = "new/zz";
+    }
+    function paint() {
+        const levels = el("div", "q-actions"), amounts = el("div", "q-actions");
+        levels.append(...names.map(name => chip(name[0].toUpperCase() + name.slice(1), ticked.has(name), () => {
+            ticked.has(name) ? ticked.delete(name) : ticked.add(name);
+            paint();
+        })));
+        amounts.append(...[10, 20, 50, 100, 250, 500].map(n => chip(n, n === count, () => { count = n; paint(); })));
+        const time = el("select", "timer-pick");
+        for (const s of [0, 10, 20, 30]) time.append(new Option(s ? `${s} seconds per question` : "No timer", s));
+        time.value = seconds;
+        time.onchange = () => { seconds = Number(time.value); };
+        const go = button("btn btn-primary", "▶ Play", start);
+        const share = button("btn btn-secondary", "Create and send to friends", send);
+        go.disabled = share.disabled = !ticked.size;
+        const [name, url] = CREDIT[ONLINE[title].trivia ? "trivia" : "opentdb"];
+        const credit = el("small", "", "Questions from ");
+        const link = el("a", "", name);
+        link.href = url; link.target = "_blank"; link.rel = "noopener";
+        credit.append(link);
+        box.replaceChildren(el("h1", "", title), el("h2", "", "Difficulty"), levels,
+            el("h2", "", "Number of questions"), amounts, time, go, share, status, credit);
+    }
+    paint();
+    view.replaceChildren(box);
+}
+
 export function choose(view, quiz, key, back) {
     window.vlyneBackTo(back);
     if (quiz.pool) return setup(view, quiz, key, back);
@@ -227,7 +300,7 @@ export function play(view, quiz, key) {
     // A quiz opened from a Play button goes back to the previous page instead
     window.vlyneBackTo(quiz.direct ? null : () => {
         clearInterval(timer);
-        choose(view, quiz, key, quiz.menuBack || (() => renderSection(view, key)));
+        quiz.menu ? quiz.menu() : choose(view, quiz, key, quiz.menuBack || (() => renderSection(view, key)));
     });
     const go = i => { at = i; at < total ? ask() : finish(); };
 
@@ -290,7 +363,7 @@ export function play(view, quiz, key) {
         countPlay();
         const end = window.VUI.result({ rows, total: graded ? total : 0,
             score: quiz.questions.filter((q, i) => picks[i] === q.answer).length,
-            again: () => play(view, quiz, key) });
+            again: quiz.fresh || (() => play(view, quiz, key)) });
         box.replaceChildren(el("h2", "", quiz.title), end);
         if (quiz.results) {
             const tally = quiz.results.map((_, i) => picks.filter(p => p === i).length);
