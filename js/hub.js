@@ -1,5 +1,5 @@
 import { HUB } from "./hub-bank.js?v=1";
-import { el, button, photo, choose, play, chooseOnline } from "./sections.js?v=37";
+import { el, button, photo, choose, play, chooseOnline } from "./sections.js?v=38";
 import { cover } from "./covers.js?v=6";
 import { ONLINE } from "./online.js?v=2";
 import { loadBank } from "./banks/index.js?v=7";

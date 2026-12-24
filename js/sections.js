@@ -121,27 +121,28 @@ const BUDDIES = `<svg class="buddies" viewBox="0 0 220 140" role="img" aria-labe
 <path class="heart" d="M118 30c-16-10-11-24 0-15 11-9 16 5 0 15Z" fill="#ff6fb5"/>
 </svg>`;
 
-// The hero's taster question: one tap shows what Vlyne is about
-const TASTERS = [
-    ["Which country's jollof started this argument? Trick question. Pick your side.", ["Nigeria", "Ghana"], 0, "Correct. We will not be taking questions."],
-    ["How many players from one team are on a football pitch?", ["11", "9"], 0],
-    ["What is Naruto's village called?", ["Hidden Leaf", "Hidden Sand"], 0],
-    ["Who wrote Things Fall Apart?", ["Chinua Achebe", "Wole Soyinka"], 0],
-    ["Which planet is known as the red planet?", ["Venus", "Mars"], 1]
-];
-function taster() {
-    const [q, options, answer, cheer] = TASTERS[Math.floor(Math.random() * TASTERS.length)];
-    const card = el("div", "taster");
-    const reply = el("p", "taster-reply");
-    reply.setAttribute("role", "status");
-    const choices = options.map((text, i) => button("taster-choice", text, () => {
-        choices.forEach((c, n) => { c.disabled = true; c.classList.add(n === answer ? "ok" : "no"); });
-        reply.textContent = i === answer ? cheer || "Correct! Now prove it on a full round." : `Not quite, it's ${options[answer]}. Redeem yourself below.`;
-    }));
-    const row = el("div", "taster-row");
-    row.append(...choices);
-    card.append(el("small", "", "QUICK ONE"), el("strong", "", q), row, reply);
-    return card;
+// What the two friends say to each other, one line at a time
+const CHATTER = ["Bet you don't know my favourite food 👀", "Say less. I know you too well.", "Messi or Ronaldo? Choose carefully.",
+    "If you fail my quiz, we need to talk.", "Loser buys the jollof 🍛", "Best friends? Prove it."];
+function scene() {
+    const stage = el("div", "stage");
+    const bubble = el("p", "bubble", CHATTER[0]);
+    stage.innerHTML = BUDDIES;
+    for (const [n, emoji] of ["⚽", "🎌", "🎬", "🎵", "🌍"].entries()) {
+        const orb = el("span", `orb orb-${n}`, emoji);
+        orb.setAttribute("aria-hidden", "true");
+        stage.append(orb);
+    }
+    stage.prepend(bubble);
+    let at = 0;
+    const talk = setInterval(() => {
+        if (!stage.isConnected) return clearInterval(talk);     // the player left the homepage
+        bubble.textContent = CHATTER[++at % CHATTER.length];
+        bubble.classList.remove("pop");
+        void bubble.offsetWidth;     // restarts the pop animation
+        bubble.classList.add("pop");
+    }, 3200);
+    return stage;
 }
 
 export function renderHomePage(view) {
@@ -157,10 +158,7 @@ export function renderHomePage(view) {
     const words = el("div", "vhero-words");
     words.append(title, el("p", "", "Football, anime, movies and more. Play solo, or find out which friend really knows you."),
         actions, el("small", "", "Free. No account needed."));
-    const side = el("div", "vhero-side");
-    side.innerHTML = BUDDIES;
-    side.append(taster());
-    hero.append(words, side);
+    hero.append(words, scene());
     view.replaceChildren(hero, playSection(view));
     view.insertAdjacentHTML("beforeend", HOME_INFO);
 }

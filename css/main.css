@@ -473,18 +473,9 @@ canvas.cf { position: fixed; inset: 0; pointer-events: none; z-index: 99; }
 .vhero p { color: #e8dcff; }
 .vhero small { color: #cbb8ee; }
 .vhero .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 8px; }
-.taster { background: #fff; color: #1a1230; border-radius: 18px; padding: 18px; box-shadow: 0 8px 0 rgba(0,0,0,.25); transform: rotate(1.5deg); }
-.taster small { color: #5b2a9e; font-weight: 800; }
-.taster strong { display: block; margin: 6px 0 12px; font-size: 1.15rem; }
-.taster-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.taster-choice { min-height: 48px; border: 2px solid #5b2a9e; border-radius: 12px; background: #fff; color: #5b2a9e; font: inherit; font-weight: 700; cursor: pointer; }
-.taster-choice:disabled.ok { background: #1c7c43; border-color: #1c7c43; color: #fff; }
-.taster-choice:disabled.no { opacity: .5; }
-.taster-reply { color: #1a1230 !important; margin: 10px 0 0; min-height: 1.4em; font-weight: 600; }
 /* Loading spinner */
 [aria-busy="true"]::after { content: ""; display: inline-block; width: 1em; height: 1em; margin-left: .5em; vertical-align: -.15em; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: vspin .7s linear infinite; }
 @keyframes vspin { to { transform: rotate(360deg); } }
-.taster-choice:disabled.ok { opacity: 1; }
 
 /* Hugging buddies */
 .buddies { display: block; width: min(240px, 80%); margin: 0 auto -6px; position: relative; z-index: 1; }
@@ -499,3 +490,19 @@ canvas.cf { position: fixed; inset: 0; pointer-events: none; z-index: 99; }
 @keyframes float { 50% { transform: translateY(-12px) scale(1.15); } }
 @media (prefers-reduced-motion: reduce) { .buddies * { animation: none !important; } }
 .buddies { overflow: visible; }
+/* The friends' stage */
+.stage { position: relative; min-height: 260px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding-bottom: 8px; }
+.stage .buddies { width: min(280px, 82%); }
+.vhero .bubble { position: relative; background: #fff; color: #25104a; font-weight: 700; padding: 12px 16px; border-radius: 18px; margin: 0 0 30px; max-width: 280px; text-align: center; box-shadow: 0 6px 0 rgba(0,0,0,.22); }
+.bubble::after { content: ""; position: absolute; left: 50%; bottom: -9px; width: 18px; height: 18px; margin-left: -9px; background: #fff; transform: rotate(45deg); }
+.bubble.pop { animation: pop .4s ease-out; }
+.orb { position: absolute; font-size: 1.5rem; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,.14); animation: drift 4s ease-in-out infinite; }
+.orb-0 { left: 0; top: 40%; } .orb-1 { right: 0; top: 34%; animation-delay: -1s; }
+.orb-2 { left: 4%; bottom: 4%; animation-delay: -2s; } .orb-3 { right: 4%; bottom: 8%; animation-delay: -3s; }
+.orb-4 { right: 2%; top: 0; animation-delay: -1.5s; }
+@keyframes pop { from { transform: scale(.85); opacity: 0; } }
+@keyframes drift { 50% { transform: translateY(-10px) rotate(8deg); } }
+@media (prefers-reduced-motion: reduce) { .orb, .bubble.pop { animation: none; } }
+.stage .orb-4 { top: 92px; right: 14%; }
+.vhero .bubble { max-width: 240px; margin-bottom: 56px; }
+.stage .orb-4 { left: 12%; right: auto; top: 88px; }
