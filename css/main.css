@@ -443,6 +443,8 @@ canvas.cf { position: fixed; inset: 0; pointer-events: none; z-index: 99; }
 .suggest button:hover, .suggest button[aria-selected="true"] { background: var(--surface-2); }
 .suggest small { flex: none; color: var(--purple-light); font-weight: 700; }
 
-/* Quiz card photos */
-.quiz-photo { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; margin-bottom: 8px; background: rgba(127,127,127,.2); }
-.quiz-photo:not([src]) { visibility: hidden; }
+/* Quiz card photos: the whole picture, over a blurred copy of itself */
+.quiz-photo { display: block; position: relative; overflow: hidden; width: 100%; aspect-ratio: 4 / 3; border-radius: 12px; margin-bottom: 8px; background: rgba(127,127,127,.2); }
+.quiz-photo::before { content: ""; position: absolute; inset: -20px; background: var(--shot) center / cover; filter: blur(14px) brightness(.75); }
+.quiz-photo img { position: relative; display: block; width: 100%; height: 100%; object-fit: contain; }
+.quiz-photo img:not([src]) { visibility: hidden; }

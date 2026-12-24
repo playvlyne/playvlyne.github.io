@@ -147,7 +147,7 @@ const COVERS = {
  "Personal Values & Standards": "Compass",
  "Life Priorities": "Hourglass",
  "home:Anime": "Tokyo",
- "home:Football": "Football pitch",
+ "home:Football": "Camp Nou",
  "home:General Knowledge": "Library",
  "home:Movies": "Film stock",
  "home:Geography": "Globe",
@@ -183,18 +183,29 @@ function next() {
     const [article, done] = queue.shift();
     ask(article).then(done).finally(() => { running--; next(); });
 }
+const API = "https://en.wikipedia.org/api/rest_v1/page/";
+const isPhoto = src => !!src && /\.jpe?g$/i.test(new URL(src, "https://en.wikipedia.org").pathname);
+
+// Used when the article's main picture is missing or is a drawing: the first photo inside the article
+async function another(article) {
+    const reply = await fetch(API + "media-list/" + encodeURIComponent(article));
+    if (!reply.ok) return null;
+    const found = (await reply.json()).items?.find(item => item.type === "image" && /\.jpe?g$/i.test(item.title || ""));
+    const src = found?.srcset?.[0]?.src;
+    return src ? new URL(src, "https://en.wikipedia.org").href : null;
+}
 async function ask(article) {
     try {
         let reply;
         for (let tries = 0; tries < 3; tries++) {
-            reply = await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(article));
+            reply = await fetch(API + "summary/" + encodeURIComponent(article));
             if (reply.status !== 429) break;
             await wait(2000 * (tries + 1));
         }
         if (!reply.ok) throw new Error(`Wikipedia returned ${reply.status}`);
         const src = (await reply.json()).thumbnail?.source;
         // Photographs only. The address may end in ?something, so check the file name alone
-        return src && /\.jpe?g$/i.test(new URL(src).pathname) ? src : null;
+        return isPhoto(src) ? src : await another(article);
     } catch (error) {
         console.warn("No photo for " + article, error);
         seen.delete(article);
@@ -213,15 +224,22 @@ const watch = new IntersectionObserver(entries => {
         if (!isIntersecting) continue;
         watch.unobserve(target);
         const [img, article] = waiting.get(target);
-        find(article).then(src => { if (src) img.src = src; });
+        find(article).then(src => {
+            if (!src) return;
+            img.onload = () => img.parentElement.style.setProperty("--shot", `url("${img.src}")`);
+            img.onerror = () => { if (img.src !== src) img.src = src; };     // the larger size does not exist
+            img.src = src.replace(/\/\d+px-/, "/500px-");
+        });
     }
 }, { rootMargin: "200px" });
 
 export function cover(card, title, place) {
     const img = document.createElement("img");
-    img.className = "quiz-photo";
     img.alt = "";
-    card.prepend(img);
+    const frame = document.createElement("span");
+    frame.className = "quiz-photo";
+    frame.append(img);
+    card.prepend(frame);
     waiting.set(card, [img, COVERS[`${place}:${title}`] || COVERS[title] || title]);
     watch.observe(card);
 }
