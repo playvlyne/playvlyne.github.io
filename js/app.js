@@ -4,15 +4,15 @@
    Rebuilt Application
 ========================================== */
 
-import { SECTIONS, renderHomePage, renderSection, choose, play, countPlay, ALIASES, chooseOnline } from "./sections.js?v=41";
-import { renderHub, playCategory, hubNames, openCategory } from "./hub.js?v=31";
+import { SECTIONS, renderHomePage, renderSection, choose, play, countPlay, ALIASES, chooseOnline } from "./sections.js?v=43";
+import { renderHub, playCategory, hubNames, openCategory } from "./hub.js?v=33";
 import { BANKS, loadBank } from "./banks/index.js?v=8";
-import { BANK } from "./content.js?v=4";
-import { CATALOG, LINKS } from "./catalog.js?v=2";
-import { ONLINE } from "./online.js?v=2";
+import { BANK } from "./content.js?v=5";
+import { CATALOG, LINKS } from "./catalog.js?v=3";
+import { ONLINE } from "./online.js?v=4";
 import { cover } from "./covers.js?v=7";
 import { findQuizzes, suggest } from "./search.js?v=1";
-import { rankedSize, boardId, submit, openRanking } from "./ranking.js?v=2";
+import { rankedSize, boardId, submit, openRanking } from "./ranking.js?v=3";
 
 
 /* ==========================================
@@ -483,7 +483,7 @@ function allQuizzes() {
                 ["bf", "lv"].includes(card.make) ? "＋ Create" : "▶ Play"),
             card
         })),
-        ...Object.keys(BANKS).map(title => entry(title, "", () => {
+        ...Object.keys(BANKS).filter(title => title !== "Moral Dilemmas: What Would You Do?").map(title => entry(title, "", () => {
             navigate("explore");
             showToast("Loading the quiz...");
             loadBank(title).then(quiz => start(title, quiz))
@@ -492,7 +492,7 @@ function allQuizzes() {
         ...BANK.map(quiz => entry(quiz.title, "", () => { navigate("explore"); start(quiz.title, quiz); })),
         ...Object.values(LINKS).flatMap(Object.entries).map(([title, href]) => link(title, "", href)),
         ...hubNames.map(title => entry(title, "", () => { navigate("explore"); openCategory(view, title); })),
-        ...(window.VLYNE_CATS || []).map(c => link(c.n, "", c.z ? `#play/${c.id}` : `#new/${c.id}`))
+        ...(window.VLYNE_CATS || []).map(c => link(c.n, "", `#new/${c.id}`))
     ];
     const all = new Map(list.map(item => [item.title.toLowerCase(), item]));
     const thisOrThat = BANK.find(quiz => quiz.id === "this-or-that-1");
@@ -646,7 +646,10 @@ function animeRanking() {
     const amount = animeQuizState.mode === "setup"
         ? Math.min(animeQuizState.settings.amount || 0, getSelectedPool().length)
         : animeQuizState.questions.length;
-    openRanking({ title: ANIME_BOARD, bank: validAnimeQuestions.length, size: rankedSize(amount, validAnimeQuestions.length),
+    const chosen = animeQuizState.settings.difficulties;
+    const level = chosen.length === 1 ? difficulties.indexOf(chosen[0]) : 0;
+    openRanking({ title: ANIME_BOARD, levels: difficulties.map(d => ({ name: difficultyLabels[d], bank: getDifficultyCount(d) })), level,
+        size: rankedSize(amount, getDifficultyCount(difficulties[level])),
         alive: () => !!view.querySelector(".anime-setup, .anime-game, .anime-results") });
 }
 const rankingButton = `<button type="button" class="rank-open" data-anime-ranking>🏆 Ranking</button>`;
@@ -848,9 +851,10 @@ function startAnimeQuiz() {
     animeQuizState.mode = "playing";
     animeQuizState.startedAt = Date.now();
     animeQuizState.saved = null;
-    // Only rounds that use every difficulty are ranked
-    animeQuizState.ranked = animeQuizState.settings.difficulties.length === difficulties.length
-        ? rankedSize(amount, validAnimeQuestions.length) : null;
+    // Only single-difficulty rounds are ranked
+    const only = animeQuizState.settings.difficulties.length === 1 ? animeQuizState.settings.difficulties[0] : null;
+    animeQuizState.level = only;
+    animeQuizState.ranked = only ? rankedSize(amount, getDifficultyCount(only)) : null;
 
     animeQuizState.timerEnabled =
         document.getElementById("anime-timer-toggle")?.checked || false;
@@ -1440,7 +1444,7 @@ function renderAnimeResults() {
     if (animeQuizState.ranked) {
         const note = document.getElementById("anime-rank-note");
         note.textContent = "Checking the leaderboard...";
-        animeQuizState.saved ||= submit(boardId(ANIME_BOARD, validAnimeQuestions.length, animeQuizState.ranked), correct, total, Math.max(5, elapsed));
+        animeQuizState.saved ||= submit(boardId(`${ANIME_BOARD} ${difficultyLabels[animeQuizState.level]}`, getDifficultyCount(animeQuizState.level), animeQuizState.ranked), correct, total, Math.max(5, elapsed));
         animeQuizState.saved.catch(error => { console.warn(error); return "Your score could not be added to the leaderboard."; })
             .then(text => { note.textContent = text; });
     }

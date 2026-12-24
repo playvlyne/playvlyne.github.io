@@ -557,3 +557,11 @@ canvas.cf { position: fixed; inset: 0; pointer-events: none; z-index: 99; }
 .rank-who small { opacity: .75; }
 .rank-score { display: flex; flex-direction: column; align-items: flex-end; white-space: nowrap; font-weight: 800; }
 .rank-score small { font-weight: 400; opacity: .75; }
+
+/* Streak and About */
+.streak{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin:0 0 1rem;padding:1rem 1.2rem;border-radius:22px;background:linear-gradient(120deg,#ff7a18,#ff3d7f);color:#fff}
+.streak .flame{font-size:3rem;line-height:1}.streak strong{display:block;font-size:1.5rem}.streak p{margin:0;flex:1 1 200px}
+.streak.off{background:#4a4458}.streak.off .flame{filter:grayscale(1);opacity:.55}
+.profile-card+.streak{margin-top:1rem}
+.about{display:flex;gap:1.2rem;align-items:flex-start;flex-wrap:wrap;padding:1.4rem;border-radius:24px;background:#fff;color:#1a1230;border-top:8px solid #ffc933}
+.about img{border-radius:16px;background:#000}.about div{flex:1 1 240px;max-width:65ch}.about h2,.about p{color:#1a1230}

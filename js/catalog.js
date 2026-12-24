@@ -219,18 +219,5 @@ export const CATALOG = {
 
 // Titles that already have questions elsewhere in the app
 export const LINKS = {
- "trend": {
-  "The Ultimate Movie Quiz": "#play/mv",
-  "How Well Do You Know Naruto?": "#play/nr",
-  "How Well Do You Know Your World?": "#play/ge",
-  "Can You Solve These Riddles?": "#play/rd",
-  "Science Knowledge Challenge": "#play/sc",
-  "The History Challenge": "#play/hi",
-  "How Well Do You Know Technology?": "#play/tc",
-  "The Ultimate Music Quiz": "#play/mu"
- },
- "subjective": {
-  "Love & Relationships": "#new/lv",
-  "Friendship": "#new/bf"
- }
+ "subjective": { "Love & Relationships": "#new/lv", "Friendship": "#new/bf" }
 };

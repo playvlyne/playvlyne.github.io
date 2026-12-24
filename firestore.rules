@@ -35,6 +35,8 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['name','username','photo','score','total','secs','points','at'])
         && request.resource.data.name is string && request.resource.data.name.size() <= 40
         && request.resource.data.username == get(/databases/$(db)/documents/users/$(uid)).data.username
+        // the username must be the one this player has reserved
+        && get(/databases/$(db)/documents/usernames/$(request.resource.data.username)).data.uid == uid
         && request.resource.data.photo is string && request.resource.data.photo.size() < 60000
         && request.resource.data.total is int
         && request.resource.data.total >= 50 && request.resource.data.total <= 5000

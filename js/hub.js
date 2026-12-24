@@ -1,7 +1,7 @@
 import { HUB } from "./hub-bank.js?v=1";
-import { el, button, photo, choose, play, chooseOnline } from "./sections.js?v=41";
+import { el, button, photo, choose, play, chooseOnline } from "./sections.js?v=43";
 import { cover } from "./covers.js?v=7";
-import { ONLINE } from "./online.js?v=2";
+import { ONLINE } from "./online.js?v=4";
 import { loadBank } from "./banks/index.js?v=8";
 
 // Categories filled by the app's own larger banks: [bank title, size]
@@ -33,10 +33,11 @@ export function playCategory(view, id) {
         return { q, options, answer: options.indexOf(right) };
     });
     // Sets about one person have no right answers: they are for making and sending
-    if (!questions.length && found) return location.replace("#new/" + id);
-    if (!questions.length) return renderHub(view);
-    play(view, { title: found?.n || names[0], direct: true, photo: cats.find(c => names.includes(c.name))?.pic, back: () => { location.hash = "hub"; },
-        questions: mix(questions).slice(0, 10) }, "hub");
+    const cat = cats.find(c => c.name === names[0]);
+    if (!cat && found) return location.replace("#new/" + id);
+    if (cat) return open(view, cat);
+    return renderHub(view);
+
 }
 
 export const hubNames = cats.map(c => c.name);
@@ -46,8 +47,9 @@ export function renderHub(view) {
     window.vlyneBackTo(null);
     const grid = el("div", "tile-grid");
     for (const cat of cats) {
-        const card = button("tile", "", () => open(view, cat));
-        card.append(el("strong", "", cat.name), el("small", "", size(cat)));
+        const soon = locked(cat);
+        const card = soon ? el("div", "tile soon") : button("tile", "", () => open(view, cat));
+        card.append(el("strong", "", cat.name), el("small", "", soon ? "Coming Soon" : size(cat)));
         cover(card, cat.name, "hub");
         grid.append(card);
     }
@@ -56,7 +58,11 @@ export function renderHub(view) {
     view.replaceChildren(head, grid);
 }
 
+// Fewer than 200 questions means Coming Soon
+const locked = cat => cat.name !== "Anime" && !OWN[cat.name] && !ONLINE[cat.name] && all(cat).length < 200;
+
 function open(view, cat) {
+    if (locked(cat)) return renderHub(view);
     const back = () => renderHub(view);
     if (cat.name === "Anime") { location.hash = "quiz"; return; }
     if (ONLINE[cat.name]) return chooseOnline(view, cat.name, "hub", back);

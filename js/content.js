@@ -14,4 +14,4 @@ export const BANK = [
             { q: "Pick one", options: ["Owambe party", "Quiet night in"] }
         ]
     }
-];
+].filter(quiz => quiz.questions.length >= 200);   // smaller quizzes stay Coming Soon

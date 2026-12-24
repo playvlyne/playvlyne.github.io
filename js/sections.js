@@ -1,10 +1,10 @@
 /* Home, the six sections and one player that runs every quiz in content.js */
 import { cover } from "./covers.js?v=7";
-import { BANK } from "./content.js?v=4";
+import { BANK } from "./content.js?v=5";
 import { BANKS, LEVELS, draw, loadBank } from "./banks/index.js?v=8";
-import { ONLINE, CREDIT, fetchQuestions } from "./online.js?v=2";
-import { rankedSize, boardId, submit, openRanking } from "./ranking.js?v=2";
-import { CATALOG, LINKS } from "./catalog.js?v=2";
+import { ONLINE, CREDIT, fetchQuestions } from "./online.js?v=4";
+import { rankedSize, boardId, submit, openRanking } from "./ranking.js?v=3";
+import { CATALOG, LINKS } from "./catalog.js?v=3";
 
 export const SECTIONS = {
     trend: ["🔥", "Trending", "What's popular"],
@@ -146,6 +146,21 @@ function scene() {
     return stage;
 }
 
+function aboutSection() {
+    const about = el("section", "home-block about");
+    about.innerHTML = `
+      <img src="lordsgarden.png" alt="LORDSGARDEN logo" width="72" height="72">
+      <div>
+        <h2>About Vlyne</h2>
+        <p>Vlyne is a quiz game for having fun, testing what you know and finding out how well your friends know you.</p>
+        <p><strong>Who built it.</strong> Vlyne is built and run by LORDSGARDEN, a founder-led software studio started in Nigeria in 2026 by Chisom Valentine Louis.</p>
+        <p><strong>How it was made.</strong> It is a web app written in HTML, CSS and JavaScript, with Google Firebase handling accounts, friend quizzes and leaderboards.</p>
+        <p><strong>About LORDSGARDEN.</strong> The studio builds custom software, websites and mobile apps, with the aim of improving daily life in Nigeria, across Africa and beyond.</p>
+        <a class="btn btn-primary" href="https://lordsgarden.github.io" target="_blank" rel="noopener">Visit LORDSGARDEN</a>
+      </div>`;
+    return about;
+}
+
 export function renderHomePage(view) {
     const hero = el("section", "vhero");
     const make = el("a", "btn btn-secondary", "Make a quiz for friends");
@@ -160,7 +175,7 @@ export function renderHomePage(view) {
     words.append(title, el("p", "", "Football, anime, movies and more. Play solo, or find out which friend really knows you."),
         actions, el("small", "", "Free. No account needed."));
     hero.append(words, scene());
-    view.replaceChildren(hero, playSection(view));
+    view.replaceChildren(hero, aboutSection(), playSection(view));
     view.insertAdjacentHTML("beforeend", HOME_INFO);
 }
 
@@ -240,8 +255,11 @@ function setup(view, quiz, key, back) {
         b.setAttribute("aria-pressed", on);
         return b;
     };
-    const ranking = () => openRanking({ title: quiz.title, bank: quiz.pool.length, size: rankedSize(Math.min(count, chosen().length), quiz.pool.length),
-        alive: () => box.isConnected });
+    const ranking = () => {
+        const level = ticked.size === 1 ? [...ticked][0] : 0;
+        openRanking({ title: quiz.title, levels: LEVELS.map((name, n) => ({ name, bank: quiz.levels[n].length })), level,
+            size: rankedSize(Math.min(count, quiz.levels[level].length), quiz.levels[level].length), alive: () => box.isConnected });
+    };
     function paint() {
         const pool = chosen();
         box.replaceChildren(quiz.levels ? button("rank-open", "🏆 Ranking", ranking) : "",
@@ -263,7 +281,7 @@ function setup(view, quiz, key, back) {
             ticked: [...ticked], seconds: Number(time.value), used: false, questions: draw(pool, picked), menuBack: back }, key));
         start.disabled = !pool.length;
         box.append(el("h2", "", "Number of questions"), amounts, time, start,
-            quiz.levels ? el("small", "", "Ranked: 50 questions or more with all difficulties. Signed-in players' name, username and photo show publicly on the leaderboard.") : "",
+            quiz.levels ? el("small", "", "Ranked: tick one difficulty only and play 50 questions or more. Signed-in players' name, username and photo show publicly on the leaderboard.") : "",
             button("btn btn-secondary", "Create and send to friends", () => {
                 const questions = draw(pool.length ? pool : quiz.pool);
                 window.VLYNE_PRESET = { e: "🧠", n: quiz.title, z: quiz.levels ? 1 : 0,
@@ -369,9 +387,12 @@ export function play(view, quiz, key) {
     const total = quiz.questions.length, picks = [], ends = [];
     let at = 0, timer, saved;
     const began = Date.now();
-    const size = quiz.levels && quiz.ticked?.length === 3 ? rankedSize(total, quiz.pool.length) : null;
+    // Each difficulty has its own leaderboard
+    const level = quiz.levels && quiz.ticked?.length === 1 ? quiz.ticked[0] : null;
+    const size = level === null ? null : rankedSize(total, quiz.levels[level].length);
     const rankButton = () => quiz.levels ? button("rank-open", "🏆 Ranking",
-        () => openRanking({ title: quiz.title, bank: quiz.pool.length, size, alive: () => box.isConnected })) : "";
+        () => openRanking({ title: quiz.title, levels: LEVELS.map((name, n) => ({ name, bank: quiz.levels[n].length })),
+            level: level ?? 0, size, alive: () => box.isConnected })) : "";
     const box = el("section", "player");
     view.replaceChildren(box);
     // A quiz opened from a Play button goes back to the previous page instead
@@ -452,7 +473,7 @@ export function play(view, quiz, key) {
             note.setAttribute("aria-busy", "true");
             end.prepend(note);
             const score = quiz.questions.filter((q, i) => picks[i] === q.answer).length;
-            saved ||= submit(boardId(quiz.title, quiz.pool.length, size), score, total, Math.max(5, Math.round((Date.now() - began) / 1000)));
+            saved ||= submit(boardId(`${quiz.title} ${LEVELS[level]}`, quiz.levels[level].length, size), score, total, Math.max(5, Math.round((Date.now() - began) / 1000)));
             saved.catch(error => { console.warn(error); return "Your score could not be added to the leaderboard."; })
                 .then(text => { note.textContent = text; note.removeAttribute("aria-busy"); });
         }

@@ -67,7 +67,10 @@ export const closeRanking = () => shut?.();
 
 /* The ranking sidebar. It sits beside the quiz, so the round carries on.
    alive() says whether the quiz that opened it is still on screen. */
-export function openRanking({ title, bank, size, alive = () => true }) {
+export function openRanking(options) {
+    const { size, levels, level = 0, alive = () => true } = options;
+    const title = levels ? `${options.title} ${levels[level].name}` : options.title;
+    const bank = levels ? levels[level].bank : options.bank;
     closeRanking();
     const sizes = SIZES.filter(s => s === "all" ? bank >= 50 : s < bank);
     const panel = el("aside", "rank-panel");
@@ -82,7 +85,15 @@ export function openRanking({ title, bank, size, alive = () => true }) {
     const tabs = el("div", "rank-tabs");
     const body = el("div", "rank-body");
     body.setAttribute("role", "status");
-    panel.append(head, tabs, body);
+    const levelTabs = el("div", "rank-tabs");
+    levelTabs.append(...(levels || []).map((item, n) => {
+        const tab = el("button", "rank-tab", item.name);
+        tab.type = "button";
+        tab.setAttribute("aria-pressed", n === level);
+        tab.onclick = () => openRanking({ ...options, level: n });
+        return tab;
+    }));
+    panel.append(head, levelTabs, tabs, body);
     document.body.append(panel);
     document.body.classList.add("ranking-open");
 
