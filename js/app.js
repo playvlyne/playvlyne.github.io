@@ -4,13 +4,13 @@
    Rebuilt Application
 ========================================== */
 
-import { SECTIONS, renderHomePage, renderSection, choose, play, countPlay, ALIASES, chooseOnline } from "./sections.js?v=31";
-import { renderHub, playCategory, hubNames, openCategory } from "./hub.js?v=21";
+import { SECTIONS, renderHomePage, renderSection, choose, play, countPlay, ALIASES, chooseOnline } from "./sections.js?v=32";
+import { renderHub, playCategory, hubNames, openCategory } from "./hub.js?v=22";
 import { BANKS, loadBank } from "./banks/index.js?v=7";
 import { BANK } from "./content.js?v=4";
 import { CATALOG, LINKS } from "./catalog.js?v=2";
 import { ONLINE } from "./online.js?v=2";
-import { cover } from "./covers.js?v=3";
+import { cover } from "./covers.js?v=4";
 import { findQuizzes, suggest } from "./search.js?v=1";
 
 
@@ -652,7 +652,7 @@ function renderAnimeSetup() {
         <section class="anime-setup">
 
             <div class="anime-setup-hero">
-                <div class="hero-face" data-wiki="Akihabara"></div>
+                <div class="hero-face" data-cover="Anime Hero"></div>
                 <span class="anime-eyebrow">VLYNE ORIGINAL</span>
 
                 <h1>

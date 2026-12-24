@@ -1,5 +1,5 @@
 /* Home, the six sections and one player that runs every quiz in content.js */
-import { cover } from "./covers.js?v=3";
+import { cover } from "./covers.js?v=4";
 import { BANK } from "./content.js?v=4";
 import { BANKS, LEVELS, draw, loadBank } from "./banks/index.js?v=7";
 import { ONLINE, CREDIT, fetchQuestions } from "./online.js?v=2";
@@ -16,7 +16,7 @@ export const SECTIONS = {
 };
 
 // Wikipedia article whose picture each place uses. Change a name to change the photo.
-const PHOTOS = { trend: "Concert", subjective: "Conversation", fun: "Carnival", hub: "Library", kdrama: "Seoul", challenge: "Trophy", lifestyle: "Shopping" };
+const PHOTOS = { trend: "Taylor Swift", subjective: "Oprah Winfrey", fun: "Will Smith", hub: "Albert Einstein", kdrama: "Lee Min-ho", challenge: "Usain Bolt", lifestyle: "Rihanna" };
 
 export async function photo(node, title, width = 500) {
     try {
