@@ -171,13 +171,38 @@ const COVERS = {
  "Do you know your geography?": "Mountain"
 };
 
+const wait = ms => new Promise(done => setTimeout(done, ms));
 const seen = new Map();
+let running = 0;
+const queue = [];
+
+// Only a few requests at a time: Wikipedia refuses large bursts
+function next() {
+    if (running >= 4 || !queue.length) return;
+    running++;
+    const [article, done] = queue.shift();
+    ask(article).then(done).finally(() => { running--; next(); });
+}
+async function ask(article) {
+    try {
+        let reply;
+        for (let tries = 0; tries < 3; tries++) {
+            reply = await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(article));
+            if (reply.status !== 429) break;
+            await wait(2000 * (tries + 1));
+        }
+        if (!reply.ok) throw new Error(`Wikipedia returned ${reply.status}`);
+        const src = (await reply.json()).thumbnail?.source;
+        // Photographs only. The address may end in ?something, so check the file name alone
+        return src && /\.jpe?g$/i.test(new URL(src).pathname) ? src : null;
+    } catch (error) {
+        console.warn("No photo for " + article, error);
+        seen.delete(article);
+        return null;
+    }
+}
 function find(article) {
-    if (!seen.has(article)) seen.set(article, fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(article))
-        .then(reply => reply.json()).then(page => {
-            const src = page.thumbnail?.source;
-            return src && /\.jpe?g$/i.test(src) ? src : null;     // photographs only, no drawings or diagrams
-        }).catch(() => { seen.delete(article); return null; }));
+    if (!seen.has(article)) seen.set(article, new Promise(done => { queue.push([article, done]); next(); }));
     return seen.get(article);
 }
 
