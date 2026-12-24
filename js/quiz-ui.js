@@ -8,11 +8,34 @@
   function hint(text) { return el("p", "q-hint", "💡 " + text); }
   // Names mentioned in the question itself, longest first. The answer is never used.
   var SKIP = /^(?:(?:Which|Who|What|Where|When|Why|How|In|On|At|Is|Are|Was|The|A|An|Would|Do|Does|Did|Can|If|Identify|Complete|Name|You|Your|For|From|Of|By|During|After|Before|Right|Wrong|True|False|His|Her|Its|This|That)\b[ :,]*)+/;
+  // A club question shows that club's stadium
+  var GROUNDS = { "Arsenal": "Emirates Stadium", "Chelsea": "Stamford Bridge (stadium)", "Liverpool": "Anfield", "Manchester United": "Old Trafford",
+    "Manchester City": "City of Manchester Stadium", "Tottenham": "Tottenham Hotspur Stadium", "Newcastle": "St James' Park", "Leicester": "King Power Stadium",
+    "Barcelona": "Camp Nou", "Real Madrid": "Santiago Bernabéu Stadium", "Atletico Madrid": "Metropolitano Stadium", "Bayern": "Allianz Arena",
+    "Borussia Dortmund": "Westfalenstadion", "Juventus": "Juventus Stadium", "AC Milan": "San Siro", "Inter Milan": "San Siro", "Napoli": "Stadio Diego Armando Maradona",
+    "Paris Saint-Germain": "Parc des Princes", "PSG": "Parc des Princes", "Ajax": "Johan Cruyff Arena", "Porto": "Estádio do Dragão", "Benfica": "Estádio da Luz",
+    "Al Nassr": "Al-Awwal Park", "Inter Miami": "Chase Stadium" };
+  var TROPHIES = { "World Cup": "FIFA World Cup Trophy", "Champions League": "European Champion Clubs' Cup", "Ballon d'Or": "Ballon d'Or" };
+  // For questions that name nothing: a picture of the thing being asked about
+  var THINGS = [["planet", "Solar System"], ["moon", "Moon"], ["organ", "Human body"], ["bone", "Human skeleton"], ["brain|memory", "Human brain"], ["plant", "Plant"],
+    ["ocean|sea", "Ocean"], ["river", "River"], ["mountain", "Mountain"], ["volcano", "Volcano"], ["desert", "Desert"], ["animal|mammal", "Wildlife"], ["bird", "Bird"],
+    ["goal|goalkeeper|penalty", "Goal (sport)"], ["film|movie", "Movie theater"], ["song|album|singer", "Microphone"], ["computer", "Computer"], ["sleep|dream", "Sleep"],
+    ["child|children", "Child"], ["number|multiplied|sum", "Mathematics"]];
+  var PLACE = /^(Spain|England|France|Italy|Germany|Portugal|Brazil|Argentina|Nigeria|Africa|Europe|Asia|America|United States|United Kingdom|Netherlands|Japan|China|India|London|Paris|Madrid|Rome)$/;
   function subjects(question, answer) {
-    var found = String(question || "").match(/[\p{Lu}][\p{L}\p{N}'’.-]*(?:\s+(?:(?:of|the|and|de|da|van)\s+)*[\p{Lu}\p{N}][\p{L}\p{N}'’.-]*)*/gu) || [];
-    return found.map(function (s) { return s.replace(SKIP, "").replace(/['’]s\b.*$/, "").replace(/\.$/, "").trim(); })
-      .filter(function (s) { return s.length > 2 && !leaks(s, answer); })
-      .sort(function (a, b) { return b.split(" ").length - a.split(" ").length; }).slice(0, 3);
+    var q = String(question || ""), football = /club|football|footballer|goal|scor|league|stadium|transfer|manag|coach|sign|join|Cup/i.test(q);
+    var found = q.match(/[\p{Lu}][\p{L}\p{N}'’.-]*(?:\s+(?:(?:of|the|and|de|da|van)\s+)*[\p{Lu}\p{N}][\p{L}\p{N}'’.-]*)*/gu) || [];
+    var ranked = found.map(function (s) { return s.replace(SKIP, "").replace(/['’]s\b.*$/, "").replace(/\.$/, "").trim(); })
+      .filter(function (s) { return s.length > 2; })
+      .map(function (s) {
+        if (football && GROUNDS[s]) return [1, GROUNDS[s], s + " F.C."];
+        if (TROPHIES[s]) return [2, TROPHIES[s]];
+        return [PLACE.test(s) ? 3 : s.indexOf(" ") > -1 ? 0 : 1.5, s];
+      }).sort(function (a, b) { return a[0] - b[0]; });
+    var names = [];
+    ranked.forEach(function (r) { names.push.apply(names, r.slice(1)); });
+    THINGS.forEach(function (t) { if (new RegExp("\\b(" + t[0] + ")s?\\b", "i").test(q)) names.push(t[1]); });
+    return names.filter(function (s) { return !leaks(s.replace(/ F\.C\.$/, ""), answer); }).slice(0, 4);
   }
   function media(area, title, text, question, answer) {
     area.className = "q-media"; area.replaceChildren(hint(text));
