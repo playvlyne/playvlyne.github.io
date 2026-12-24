@@ -1,7 +1,7 @@
 {
   "name": "Vlyne by LORDSGARDEN",
   "short_name": "Vlyne",
-  "description": "Make a quiz about yourself and see which friend knows you best.",
+  "description": "Play quizzes on football, anime, movies and more, or make your own and challenge your friends.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -4,11 +4,12 @@
    Rebuilt Application
 ========================================== */
 
-import { SECTIONS, renderHomePage, renderSection, choose, play } from "./sections.js?v=23";
-import { renderHub, playCategory, hubNames, openCategory } from "./hub.js?v=13";
+import { SECTIONS, renderHomePage, renderSection, choose, play } from "./sections.js?v=24";
+import { renderHub, playCategory, hubNames, openCategory } from "./hub.js?v=14";
 import { BANKS, loadBank } from "./banks/index.js?v=7";
 import { BANK } from "./content.js?v=4";
 import { LINKS } from "./catalog.js?v=2";
+import { findQuizzes, suggest } from "./search.js?v=1";
 
 
 /* ==========================================
@@ -585,35 +586,51 @@ function renderExplore() {
 }
 
 
-// Everything playable outside the nine cards above
-function everyQuiz() {
-    const open = (title, quiz) => choose(view, quiz, "trend", () => {
-        renderExplore();
-        window.vlyneBackTo(null);
+// Every quiz in the app: the cards above, the banks, the lists, the hub and the quiz makers
+function allQuizzes() {
+    // Friend pages have their own addresses; everything else is drawn here
+    const go = href => {
+        const route = href.slice(1);
+        if (!route.startsWith("new")) return navigate(route);
+        if (location.hash === href) window.dispatchEvent(new HashChangeEvent("hashchange"));
+        else location.hash = route;
+    };
+    const start = (title, quiz) => choose(view, quiz, "trend", () => {
+        navigate("explore");
         document.getElementById("explore-search-input").value = title;
         filterExplore(title);
     });
+    const entry = (title, keywords, open, tag = "▶ Play") => ({ title, keywords, open, tag });
+    const link = (title, keywords, href) =>
+        ({ ...entry(title, keywords, () => go(href), href.startsWith("#new") ? "＋ Create" : "▶ Play"), href });
+
     const list = [
-        ...Object.keys(BANKS).map(title => ({ title, run: button => loadBank(title).then(q => open(title, q))
-            .catch(() => { button.lastElementChild.textContent = "Could not load. Tap to retry"; }) })),
-        ...BANK.map(q => ({ title: q.title, run: () => open(q.title, q) })),
-        ...Object.values(LINKS).flatMap(Object.entries).map(([title, href]) => ({ title, href })),
-        ...hubNames.map(title => ({ title, run: () => openCategory(view, title) })),
-        ...(window.VLYNE_CATS || []).map(c => ({ title: c.n, href: c.z ? `#play/${c.id}` : `#new/${c.id}` }))
+        ...quizzes.map(card => ({
+            ...entry(card.title, card.category,
+                () => card.make ? go(`#${["bf", "lv"].includes(card.make) ? "new" : "play"}/${card.make}`) : navigate("quiz"),
+                ["bf", "lv"].includes(card.make) ? "＋ Create" : "▶ Play"),
+            card
+        })),
+        ...Object.keys(BANKS).map(title => entry(title, "", () => {
+            navigate("explore");
+            showToast("Loading the quiz...");
+            loadBank(title).then(quiz => start(title, quiz))
+                .catch(() => showToast("Could not load that quiz. Check your connection and try again."));
+        })),
+        ...BANK.map(quiz => entry(quiz.title, "", () => { navigate("explore"); start(quiz.title, quiz); })),
+        ...Object.values(LINKS).flatMap(Object.entries).map(([title, href]) => link(title, "", href)),
+        ...hubNames.map(title => entry(title, "", () => { navigate("explore"); openCategory(view, title); })),
+        ...(window.VLYNE_CATS || []).map(c => link(c.n, "", c.z ? `#play/${c.id}` : `#new/${c.id}`))
     ];
     return [...new Map(list.map(item => [item.title.toLowerCase(), item])).values()];
 }
 
 
 function filterExplore(query) {
-    const search = query.toLowerCase().trim();
-
-    const results = quizzes.filter(quiz =>
-        quiz.title.toLowerCase().includes(search) ||
-        quiz.category.toLowerCase().includes(search)
-    );
-
-    const more = search ? everyQuiz().filter(item => item.title.toLowerCase().includes(search)) : [];
+    const search = query.trim();
+    const found = search ? findQuizzes(allQuizzes(), search) : [];
+    const results = search ? found.filter(item => item.card).map(item => item.card) : quizzes;
+    const more = found.filter(item => !item.card);
 
     const container = document.getElementById("explore-results");
 
@@ -634,12 +651,12 @@ function filterExplore(query) {
         const tile = document.createElement(item.href ? "a" : "button");
         tile.className = "tile";
         if (item.href) tile.href = item.href;
-        else { tile.type = "button"; tile.onclick = () => item.run(tile); }
+        else { tile.type = "button"; tile.onclick = item.open; }
         const title = document.createElement("strong");
         title.textContent = item.title;
         const tag = document.createElement("span");
         tag.className = "tag-play";
-        tag.textContent = item.href?.startsWith("#new") ? "＋ Create" : "▶ Play";
+        tag.textContent = item.tag;
         tile.append(title, tag);
         return tile;
     }));
@@ -1909,15 +1926,8 @@ document.addEventListener("click", event => {
 const globalSearch = document.getElementById("global-search");
 
 if (globalSearch) {
-    globalSearch.addEventListener("keydown", event => {
-        if (event.key !== "Enter") return;
-
-        event.preventDefault();
-
-        const query = globalSearch.value.trim();
-
+    suggest(globalSearch, allQuizzes, query => {
         navigate("explore");
-
         filterExplore(query);
     });
 }

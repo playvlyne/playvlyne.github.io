@@ -84,8 +84,8 @@ export function renderHomePage(view) {
         document.getElementById("play-now").scrollIntoView({ behavior: "smooth" }));
     const actions = el("div", "hero-actions");
     actions.append(playNow, make);
-    hero.append(el("h1", "", "How well do your friends know you?"),
-        el("p", "", "Make a quiz about yourself, share the link and see who scores highest."), actions,
+    hero.append(el("h1", "", "Think you know? Prove it."),
+        el("p", "", "Play quizzes on football, anime, movies and more, or make your own and challenge your friends."), actions,
         el("small", "", "Free. No account needed."));
     // Header slideshow: free Pexels photos (swap the numbers to change them)
     hero.prepend(...[18692940, 6147067, 7972663].map(id => {
