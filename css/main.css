@@ -428,3 +428,5 @@ img.brand-mark { background: none; object-fit: cover; }
 .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:99}
 .confetti i{position:absolute;top:-20px;width:8px;height:13px;animation:fall 2.8s ease-in forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.bank-setup{text-align:center}
+.bank-setup .btn:disabled{opacity:.5}

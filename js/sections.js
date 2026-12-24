@@ -1,6 +1,6 @@
 /* Home, the six sections and one player that runs every quiz in content.js */
 import { BANK } from "./content.js?v=4";
-import { BANKS, draw, loadBank } from "./banks/index.js?v=3";
+import { BANKS, LEVELS, draw, loadBank } from "./banks/index.js?v=4";
 import { CATALOG, LINKS } from "./catalog.js?v=2";
 
 export const SECTIONS = {
@@ -144,8 +144,55 @@ export function renderSection(view, key) {
     view.replaceChildren(head, ...blocks);
 }
 
+// Banked quizzes: tick difficulty levels, then pick how many questions
+function setup(view, quiz, key, back) {
+    const ticked = new Set(quiz.ticked || [0, 1, 2]);
+    let count = quiz.count || 20;
+    const box = el("div", "choose bank-setup");
+    const time = el("select", "timer-pick");
+    for (const s of [0, 10, 20, 30]) time.append(new Option(s ? `${s} seconds per question` : "No timer", s));
+    time.value = quiz.seconds || 0;
+    const chosen = () => quiz.levels ? [...ticked].flatMap(n => quiz.levels[n]) : quiz.pool;
+    const chip = (text, on, run) => {
+        const b = button(on ? "btn btn-primary" : "btn btn-secondary", text, run);
+        b.setAttribute("aria-pressed", on);
+        return b;
+    };
+    function paint() {
+        const pool = chosen();
+        box.replaceChildren(el("h1", "", quiz.title), el("p", "", `${quiz.pool.length} questions available`));
+        if (quiz.levels) {
+            const row = el("div", "q-actions");
+            row.append(...LEVELS.map((name, n) => chip(`${name} (${quiz.levels[n].length})`, ticked.has(n), () => {
+                ticked.has(n) ? ticked.delete(n) : ticked.add(n);
+                paint();
+            })));
+            box.append(el("h2", "", "Difficulty"), row);
+        }
+        const amounts = el("div", "q-actions");
+        const sizes = [10, 20, 50, 100, 200, 500].filter(n => n < pool.length);
+        if (pool.length) sizes.push(pool.length);
+        const picked = Math.min(count, pool.length);
+        amounts.append(...sizes.map(n => chip(n === pool.length ? `All ${n}` : n, n === picked, () => { count = n; paint(); })));
+        const start = button("btn btn-primary", "▶ Play", () => play(view, { ...quiz, chosen: pool, count: picked,
+            ticked: [...ticked], seconds: Number(time.value), used: false, questions: draw(pool, picked), menuBack: back }, key));
+        start.disabled = !pool.length;
+        box.append(el("h2", "", "Number of questions"), amounts, time, start,
+            button("btn btn-secondary", "Create and send to friends", () => {
+                const questions = draw(pool.length ? pool : quiz.pool);
+                window.VLYNE_PRESET = { e: "🧠", n: quiz.title, z: quiz.levels ? 1 : 0,
+                    q: questions.map(q => [q.q, q.options, q.answer]) };
+                location.hash = "new/zz";
+            }));
+    }
+    paint();
+    view.replaceChildren(box);
+    return box;
+}
+
 export function choose(view, quiz, key, back) {
     window.vlyneBackTo(back);
+    if (quiz.pool) return setup(view, quiz, key, back);
     const time = el("select", "timer-pick");
     for (const s of [0, 10, 20, 30]) time.append(new Option(s ? `${s} seconds per question` : "No timer", s));
     const actions = el("div", "choose");
@@ -163,7 +210,7 @@ export function choose(view, quiz, key, back) {
 
 export function play(view, quiz, key) {
     // Banked quizzes get a new set on "Play again"
-    if (quiz.used) quiz.questions = draw(quiz.pool);
+    if (quiz.used) quiz.questions = draw(quiz.chosen || quiz.pool, quiz.count);
     if (quiz.pool) quiz.used = true;
     const total = quiz.questions.length, picks = [], ends = [];
     let at = 0, timer;

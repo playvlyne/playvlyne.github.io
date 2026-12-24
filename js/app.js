@@ -4,8 +4,8 @@
    Rebuilt Application
 ========================================== */
 
-import { SECTIONS, renderHomePage, renderSection, play } from "./sections.js?v=19";
-import { renderHub, playCategory } from "./hub.js?v=9";
+import { SECTIONS, renderHomePage, renderSection, play } from "./sections.js?v=20";
+import { renderHub, playCategory } from "./hub.js?v=10";
 
 
 /* ==========================================
