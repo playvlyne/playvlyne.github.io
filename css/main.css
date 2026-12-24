@@ -507,13 +507,53 @@ canvas.cf { position: fixed; inset: 0; pointer-events: none; z-index: 99; }
 .vhero .bubble { max-width: 240px; margin-bottom: 56px; }
 .stage .orb-4 { left: 12%; right: auto; top: 88px; }
 
-/* Leaderboards */
-.rank-open { position: fixed; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 20; border: 0; border-radius: 999px; padding: 12px 16px; background: #e6b83c; color: #25104a; font: inherit; font-weight: 800; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.3); }
-.player { padding-bottom: 70px; }
-.rank-box { width: min(440px, 94vw); max-height: 85vh; overflow: auto; }
-.rank-list { list-style: none; padding: 0; }
-.rank-row { display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 10px; }
+/* Quiz cards: the picture fills the whole card and the words sit on top of it */
+.tile:has(> .quiz-photo), .featured-card:has(> .quiz-photo), .quiz-card:has(> .quiz-photo) { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 4 / 5; justify-content: flex-end; color: #fff; background: #1c0f38; text-shadow: 0 1px 4px rgba(0,0,0,.9); }
+.tile > .quiz-photo, .featured-card > .quiz-photo, .quiz-card > .quiz-photo { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; margin: 0; border-radius: 0; aspect-ratio: auto; }
+.tile > .quiz-photo::after, .featured-card > .quiz-photo::after, .quiz-card > .quiz-photo::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(transparent 38%, rgba(12,5,28,.72) 66%, rgba(12,5,28,.96)); }
+.quiz-photo img, .quiz-photo.two img { object-fit: cover; object-position: center 20%; }
+/* A wide picture keeps to the top, so less of its sides is cut off */
+.quiz-photo:not(.two) img.wide { height: 76%; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+.tile:has(> .quiz-photo) > :last-child, .featured-card:has(> .quiz-photo) > :last-child { margin-top: 0; }
+.quiz-card:has(> .quiz-photo) { aspect-ratio: 1; }
+.tile:has(> .quiz-photo) small, .featured-card:has(> .quiz-photo) small, .quiz-card:has(> .quiz-photo) :is(.quiz-desc, .quiz-card-meta) { color: #e8dcff; }
+.quiz-card:has(> .quiz-photo) .quiz-card-content { flex: none; padding: 12px; }
+.tile .tag-play, .tile .tag-soon, .featured-card .play-btn { text-shadow: none; }
+.hero-face > .quiz-photo { width: 100%; height: 100%; margin: 0; border-radius: 0; aspect-ratio: auto; }
+
+/* Ranking sidebar */
+.rank-open { display: block; margin: 0 0 10px auto; border: 0; border-radius: 999px; padding: 10px 16px; background: linear-gradient(120deg, #ffd45c, #ff7ab0); color: #25104a; font: inherit; font-weight: 800; cursor: pointer; }
+.rank-panel { position: fixed; top: 0; right: 0; bottom: 0; z-index: 60; width: min(360px, 90vw); display: flex; flex-direction: column; background: linear-gradient(180deg, #2b1260, #12072b 45%); color: #fff; border-left: 3px solid #ffd45c; box-shadow: -12px 0 40px rgba(0,0,0,.55); animation: rank-in .25s ease-out; }
+@keyframes rank-in { from { transform: translateX(100%); } }
+@media (min-width: 1100px) { body.ranking-open { padding-right: 360px; } }
+.rank-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 16px; background: linear-gradient(120deg, #7b2ff7, #f107a3 70%, #ff8a3d); }
+.rank-head h2, .rank-head p { margin: 0; color: #fff; }
+.rank-close { flex: none; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(255,255,255,.22); color: #fff; font: inherit; cursor: pointer; }
+.rank-tabs { display: flex; gap: 6px; padding: 12px 12px 4px; }
+.rank-tab { flex: 1; padding: 9px 0; border: 1px solid #5b34a8; border-radius: 999px; background: none; color: #e8dcff; font: inherit; font-weight: 700; cursor: pointer; }
+.rank-tab[aria-pressed="true"] { border-color: transparent; background: #ffd45c; color: #25104a; }
+.rank-body { flex: 1; overflow-y: auto; padding: 8px 12px calc(20px + env(safe-area-inset-bottom, 0px)); }
+.rank-note { text-align: center; color: #e8dcff; }
+.podium, .rank-list { list-style: none; padding: 0; margin: 0; }
+.podium { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; align-items: end; margin: 14px 0; }
+.podium-step { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; padding: 10px 4px; border-radius: 16px; text-align: center; overflow-wrap: anywhere; color: #25104a; }
+.podium-step small { font-size: .7rem; opacity: .8; }
+.podium-step strong { font-size: .85rem; line-height: 1.2; }
+.place-1 { grid-column: 2; grid-row: 1; padding-block: 16px 22px; background: linear-gradient(#ffe680, #ffb01f); }
+.place-2 { grid-column: 1; grid-row: 1; background: linear-gradient(#e9f4ff, #9fc0e8); }
+.place-3 { grid-column: 3; grid-row: 1; background: linear-gradient(#ffd3b0, #f08a4b); }
+.podium-medal { font-size: 1.4rem; }
+.rank-face { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; border: 3px solid #fff; background: #7b3fd0 center / cover; color: #fff; font-weight: 800; box-shadow: 0 0 0 3px var(--ring, #ffd45c); }
+.podium .rank-face { width: 54px; height: 54px; margin: 4px 0 6px; --ring: #fff; border-color: #7b2ff7; }
+.place-1 .rank-face { width: 68px; height: 68px; font-size: 1.5rem; }
+.tone-0 { --ring: #ff5ca8; background-color: #c2257a; } .tone-1 { --ring: #31d9c8; background-color: #0f8f84; }
+.tone-2 { --ring: #9b6bff; background-color: #6236c9; } .tone-3 { --ring: #ff9f43; background-color: #c96a10; }
+.tone-4 { --ring: #4dabff; background-color: #1b6fc2; } .tone-5 { --ring: #7ee04a; background-color: #3f8f19; }
+.rank-row { display: flex; align-items: center; gap: 10px; padding: 9px 10px; margin-bottom: 8px; border-radius: 14px; background: rgba(255,255,255,.09); }
 .rank-row.me { background: #ffe9ad; color: #25104a; }
-.rank-face { flex: none; width: 36px; height: 36px; border-radius: 50%; background: #7b3fd0 center / cover; color: #fff; display: grid; place-items: center; }
+.podium-step.me { outline: 3px solid #fff; }
+.rank-place { width: 1.6em; text-align: center; }
 .rank-who { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow-wrap: anywhere; }
-.rank-score { white-space: nowrap; font-weight: 700; }
+.rank-who small { opacity: .75; }
+.rank-score { display: flex; flex-direction: column; align-items: flex-end; white-space: nowrap; font-weight: 800; }
+.rank-score small { font-weight: 400; opacity: .75; }

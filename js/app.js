@@ -4,14 +4,15 @@
    Rebuilt Application
 ========================================== */
 
-import { SECTIONS, renderHomePage, renderSection, choose, play, countPlay, ALIASES, chooseOnline } from "./sections.js?v=39";
-import { renderHub, playCategory, hubNames, openCategory } from "./hub.js?v=29";
+import { SECTIONS, renderHomePage, renderSection, choose, play, countPlay, ALIASES, chooseOnline } from "./sections.js?v=40";
+import { renderHub, playCategory, hubNames, openCategory } from "./hub.js?v=30";
 import { BANKS, loadBank } from "./banks/index.js?v=7";
 import { BANK } from "./content.js?v=4";
 import { CATALOG, LINKS } from "./catalog.js?v=2";
 import { ONLINE } from "./online.js?v=2";
-import { cover } from "./covers.js?v=6";
+import { cover } from "./covers.js?v=7";
 import { findQuizzes, suggest } from "./search.js?v=1";
+import { rankedSize, boardId, submit, openRanking } from "./ranking.js?v=2";
 
 
 /* ==========================================
@@ -639,6 +640,18 @@ function getSelectedPool() {
    ANIME QUIZ — SETUP SCREEN
 ========================================== */
 
+// Anime has one ranking per round length, like the other quizzes
+const ANIME_BOARD = "Anime Universe";
+function animeRanking() {
+    const amount = animeQuizState.mode === "setup"
+        ? Math.min(animeQuizState.settings.amount || 0, getSelectedPool().length)
+        : animeQuizState.questions.length;
+    openRanking({ title: ANIME_BOARD, bank: validAnimeQuestions.length, size: rankedSize(amount, validAnimeQuestions.length),
+        alive: () => !!view.querySelector(".anime-setup, .anime-game, .anime-results") });
+}
+const rankingButton = `<button type="button" class="rank-open" data-anime-ranking>🏆 Ranking</button>`;
+document.addEventListener("click", event => { if (event.target.closest("[data-anime-ranking]")) animeRanking(); });
+
 function renderAnimeSetup() {
     stopAnimeTimer();
     window.vlyneBackTo(null);
@@ -650,6 +663,7 @@ function renderAnimeSetup() {
 
     view.innerHTML = `
         <section class="anime-setup">
+            ${rankingButton}
 
             <div class="anime-setup-hero">
                 <div class="hero-face" data-cover="Anime Hero"></div>
@@ -833,6 +847,10 @@ function startAnimeQuiz() {
     animeQuizState.review = null;
     animeQuizState.mode = "playing";
     animeQuizState.startedAt = Date.now();
+    animeQuizState.saved = null;
+    // Only rounds that use every difficulty are ranked
+    animeQuizState.ranked = animeQuizState.settings.difficulties.length === difficulties.length
+        ? rankedSize(amount, validAnimeQuestions.length) : null;
 
     animeQuizState.timerEnabled =
         document.getElementById("anime-timer-toggle")?.checked || false;
@@ -943,6 +961,7 @@ function renderAnimeQuiz() {
 
     view.innerHTML = `
         <section class="anime-game">
+            ${rankingButton}
 
             <div class="anime-game-top">
 
@@ -1298,6 +1317,8 @@ function renderAnimeResults() {
 
     view.innerHTML = `
         <section class="anime-results">
+            ${rankingButton}
+            <p class="load-status" id="anime-rank-note" role="status"></p>
 
             <div class="anime-results-header">
                 <span class="eyebrow">QUIZ COMPLETED</span>
@@ -1415,6 +1436,14 @@ function renderAnimeResults() {
 
         </section>
     `;
+
+    if (animeQuizState.ranked) {
+        const note = document.getElementById("anime-rank-note");
+        note.textContent = "Checking the leaderboard...";
+        animeQuizState.saved ||= submit(boardId(ANIME_BOARD, validAnimeQuestions.length, animeQuizState.ranked), correct, total, Math.max(5, elapsed));
+        animeQuizState.saved.catch(error => { console.warn(error); return "Your score could not be added to the leaderboard."; })
+            .then(text => { note.textContent = text; });
+    }
 
     const full = view.firstElementChild;
     full.hidden = true;

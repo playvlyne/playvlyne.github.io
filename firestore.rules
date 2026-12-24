@@ -36,9 +36,13 @@ service cloud.firestore {
         && request.resource.data.name is string && request.resource.data.name.size() <= 40
         && request.resource.data.username == get(/databases/$(db)/documents/users/$(uid)).data.username
         && request.resource.data.photo is string && request.resource.data.photo.size() < 60000
-        && request.resource.data.total == 20
+        && request.resource.data.total is int
+        && request.resource.data.total >= 50 && request.resource.data.total <= 5000
+        // the board name ends in the round length (-50, -100, ...) or in "-<bank size>-all"
+        && ((request.resource.data.total in [50, 100, 200, 500] && board.matches('.*-' + string(request.resource.data.total)))
+            || board.matches('.*-' + string(request.resource.data.total) + '-all'))
         && request.resource.data.score is int
-        && request.resource.data.score >= 0 && request.resource.data.score <= 20
+        && request.resource.data.score >= 0 && request.resource.data.score <= request.resource.data.total
         && request.resource.data.secs is int
         && request.resource.data.secs >= 5 && request.resource.data.secs <= 86400
         && request.resource.data.points == request.resource.data.score * 100000 - request.resource.data.secs

@@ -246,7 +246,7 @@ const watch = new IntersectionObserver(entries => {
         for (const img of target.querySelectorAll(".quiz-photo img")) find(img.dataset.value).then(src => {
             if (!src) return;
             const shot = new Image();
-            shot.onload = () => { img.src = src; img.parentElement.style.setProperty("--shot", `url("${src}")`); };
+            shot.onload = () => { img.classList.toggle("wide", shot.naturalWidth > shot.naturalHeight * 1.25); img.src = src; img.parentElement.style.setProperty("--shot", `url("${src}")`); };
             shot.onerror = () => { delete urls[img.dataset.value]; keep(); };
             shot.src = src;
         });

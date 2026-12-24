@@ -1,9 +1,9 @@
 /* Home, the six sections and one player that runs every quiz in content.js */
-import { cover } from "./covers.js?v=6";
+import { cover } from "./covers.js?v=7";
 import { BANK } from "./content.js?v=4";
 import { BANKS, LEVELS, draw, loadBank } from "./banks/index.js?v=7";
 import { ONLINE, CREDIT, fetchQuestions } from "./online.js?v=2";
-import { boardId, isRanked, submit, showBoard } from "./ranking.js?v=1";
+import { rankedSize, boardId, submit, openRanking } from "./ranking.js?v=2";
 import { CATALOG, LINKS } from "./catalog.js?v=2";
 
 export const SECTIONS = {
@@ -240,9 +240,12 @@ function setup(view, quiz, key, back) {
         b.setAttribute("aria-pressed", on);
         return b;
     };
+    const ranking = () => openRanking({ title: quiz.title, bank: quiz.pool.length, size: rankedSize(Math.min(count, chosen().length), quiz.pool.length),
+        alive: () => box.isConnected });
     function paint() {
         const pool = chosen();
-        box.replaceChildren(el("h1", "", quiz.title), el("p", "", `${quiz.pool.length} questions available`));
+        box.replaceChildren(quiz.levels ? button("rank-open", "🏆 Ranking", ranking) : "",
+            el("h1", "", quiz.title), el("p", "", `${quiz.pool.length} questions available`));
         if (quiz.levels) {
             const row = el("div", "q-actions");
             row.append(...LEVELS.map((name, n) => chip(`${name} (${quiz.levels[n].length})`, ticked.has(n), () => {
@@ -260,7 +263,7 @@ function setup(view, quiz, key, back) {
             ticked: [...ticked], seconds: Number(time.value), used: false, questions: draw(pool, picked), menuBack: back }, key));
         start.disabled = !pool.length;
         box.append(el("h2", "", "Number of questions"), amounts, time, start,
-            quiz.levels ? el("small", "", "Ranked: 20 questions with all difficulties. Signed-in players' name, username and photo show publicly on the leaderboard.") : "",
+            quiz.levels ? el("small", "", "Ranked: 50 questions or more with all difficulties. Signed-in players' name, username and photo show publicly on the leaderboard.") : "",
             button("btn btn-secondary", "Create and send to friends", () => {
                 const questions = draw(pool.length ? pool : quiz.pool);
                 window.VLYNE_PRESET = { e: "🧠", n: quiz.title, z: quiz.levels ? 1 : 0,
@@ -366,7 +369,9 @@ export function play(view, quiz, key) {
     const total = quiz.questions.length, picks = [], ends = [];
     let at = 0, timer, saved;
     const began = Date.now();
-    const rankButton = () => quiz.levels ? button("rank-open", "🏆 Ranking", () => showBoard(quiz)) : "";
+    const size = quiz.levels && quiz.ticked?.length === 3 ? rankedSize(total, quiz.pool.length) : null;
+    const rankButton = () => quiz.levels ? button("rank-open", "🏆 Ranking",
+        () => openRanking({ title: quiz.title, bank: quiz.pool.length, size, alive: () => box.isConnected })) : "";
     const box = el("section", "player");
     view.replaceChildren(box);
     // A quiz opened from a Play button goes back to the previous page instead
@@ -379,7 +384,7 @@ export function play(view, quiz, key) {
     function ask() {
         clearInterval(timer);
         const item = quiz.questions[at], done = at < picks.length, graded = item.answer !== undefined;
-        box.replaceChildren(el("small", "", `${at + 1} of ${total}${done ? " (review)" : ""}`), el("h2", "", item.q));
+        box.replaceChildren(rankButton(), el("small", "", `${at + 1} of ${total}${done ? " (review)" : ""}`), el("h2", "", item.q));
         const media = el("div");
         box.append(media);
         const answer = graded ? item.options[item.answer] : "";
@@ -411,7 +416,7 @@ export function play(view, quiz, key) {
         const nav = el("div", "q-actions");
         if (at) nav.append(button("btn btn-secondary", "← Previous question", () => go(at - 1)));
         if (done) nav.append(button("btn btn-primary", at + 1 < total ? "Next" : "See results", () => go(at + 1)));
-        box.append(nav, rankButton());
+        box.append(nav);
         if (done || !quiz.seconds) return;
         ends[at] ||= Date.now() + quiz.seconds * 1000;
         const clock = el("strong");
@@ -441,13 +446,13 @@ export function play(view, quiz, key) {
         const end = window.VUI.result({ rows, total: graded ? total : 0,
             score: quiz.questions.filter((q, i) => picks[i] === q.answer).length,
             again: quiz.fresh || (() => play(view, quiz, key)) });
-        box.replaceChildren(el("h2", "", quiz.title), end, rankButton());
-        if (isRanked(quiz)) {
+        box.replaceChildren(rankButton(), el("h2", "", quiz.title), end);
+        if (size) {
             const note = el("p", "load-status", "Checking the leaderboard...");
             note.setAttribute("aria-busy", "true");
             end.prepend(note);
             const score = quiz.questions.filter((q, i) => picks[i] === q.answer).length;
-            saved ||= submit(boardId(quiz), score, Math.max(5, Math.round((Date.now() - began) / 1000)));
+            saved ||= submit(boardId(quiz.title, quiz.pool.length, size), score, total, Math.max(5, Math.round((Date.now() - began) / 1000)));
             saved.catch(error => { console.warn(error); return "Your score could not be added to the leaderboard."; })
                 .then(text => { note.textContent = text; note.removeAttribute("aria-busy"); });
         }
