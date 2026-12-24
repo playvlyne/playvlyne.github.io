@@ -1,5 +1,6 @@
 import { HUB } from "./hub-bank.js?v=1";
-import { el, button, photo, choose, play, chooseOnline } from "./sections.js?v=28";
+import { el, button, photo, choose, play, chooseOnline } from "./sections.js?v=29";
+import { cover } from "./covers.js?v=1";
 import { ONLINE } from "./online.js?v=2";
 import { loadBank } from "./banks/index.js?v=7";
 
@@ -47,7 +48,7 @@ export function renderHub(view) {
     for (const cat of cats) {
         const card = button("tile", "", () => open(view, cat));
         card.append(el("strong", "", cat.name), el("small", "", size(cat)));
-        photo(card, cat.pic);
+        cover(card, cat.name, "hub");
         grid.append(card);
     }
     const head = el("div", "section-heading");

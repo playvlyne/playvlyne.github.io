@@ -4,12 +4,13 @@
    Rebuilt Application
 ========================================== */
 
-import { SECTIONS, renderHomePage, renderSection, choose, play, countPlay, ALIASES, chooseOnline } from "./sections.js?v=28";
-import { renderHub, playCategory, hubNames, openCategory } from "./hub.js?v=18";
+import { SECTIONS, renderHomePage, renderSection, choose, play, countPlay, ALIASES, chooseOnline } from "./sections.js?v=29";
+import { renderHub, playCategory, hubNames, openCategory } from "./hub.js?v=19";
 import { BANKS, loadBank } from "./banks/index.js?v=7";
 import { BANK } from "./content.js?v=4";
 import { CATALOG, LINKS } from "./catalog.js?v=2";
 import { ONLINE } from "./online.js?v=2";
+import { cover } from "./covers.js?v=1";
 import { findQuizzes, suggest } from "./search.js?v=1";
 
 
@@ -308,123 +309,11 @@ function sectionHeading(title, subtitle, action = "") {
 }
 
 
-const cardPhotos = {
-    "Sports": "Lionel Messi",
-    "Love & Relationships": "The Kiss (Klimt)",
-    "Movies & TV": "Clapperboard",
-    "Naija Life": "Lagos",
-    "Best Friends": "High five"
-};
-
-function quizArtwork(quiz) {
-    const title = cardPhotos[quiz.category];
-    const html = drawnArtwork(quiz);
-    return title
-        ? html.replace('<span class="art-label">', `<div class="card-photo" data-wiki="${escapeHTML(title)}"></div><span class="art-label">`)
-        : html;
-}
-
-function drawnArtwork(quiz) {
-    const type = `${quiz.category} ${quiz.title}`.toLowerCase();
-
-    if (/anime|manga|naruto|character/.test(type)) {
-        return `
-            <div class="quiz-card-art art-anime">
-                <span class="art-label">ANIME UNIVERSE</span>
-                <div class="card-photo" data-art="Naruto Uzumaki|Naruto"></div>
-
-                <svg viewBox="0 0 600 270" aria-hidden="true">
-                    <circle cx="460" cy="90" r="66"
-                        fill="#e6a7ff" opacity=".85"/>
-
-                    <circle cx="460" cy="90" r="49"
-                        fill="#21143f"/>
-
-                    <path d="M0 230 L120 105 L205 220
-                    L310 65 L450 230 L520 145 L600 230Z"
-                    fill="#32215f"/>
-
-                    <path d="M0 250 L170 175 L260 250
-                    L390 155 L510 250Z"
-                    fill="#17102e"/>
-
-                    <path d="M245 270 L275 145 L310 115
-                    L345 145 L375 270Z"
-                    fill="#0b0918"/>
-
-                    <path d="M270 153 L290 100 L320 100
-                    L350 153 L329 177 L290 177Z"
-                    fill="#f3c5ad"/>
-
-                    <path d="M260 145 L285 88 L335 95
-                    L357 155 L326 128 L298 132 L273 165Z"
-                    fill="#171020"/>
-
-                    <path d="M290 185 L325 185 L350 270
-                    L260 270Z"
-                    fill="#8b4dce"/>
-                </svg>
-
-                <span class="art-caption">ENTER ANOTHER WORLD</span>
-            </div>
-        `;
-    }
-
-    if (/football|sport/.test(type)) {
-        return `
-            <div class="quiz-card-art art-football">
-                <span class="art-label">THE BEAUTIFUL GAME</span>
-                <svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="#123d2a"/><path d="M0 130h320v50H0z" fill="#1f7a43"/><circle cx="160" cy="130" r="45" fill="none" stroke="#fff" opacity=".4"/><g stroke="#fff" stroke-width="13" stroke-linecap="round" fill="none"><path d="M140 65l-5 45M135 110l-25 45M135 110l35 15 5 30M140 72l-30 20M140 72l35 12"/></g><circle cx="145" cy="42" r="15" fill="#fff"/><circle cx="220" cy="148" r="17" fill="#fff"/><path d="M220 139l9 7-4 11h-10l-4-11z" fill="#111"/></svg>
-                <span class="art-caption">PROVE YOUR KNOWLEDGE</span>
-            </div>
-        `;
-    }
-
-    if (/movie|film|tv|series/.test(type)) {
-        return `
-            <div class="quiz-card-art art-movies">
-                <span class="art-label">CINEMA COLLECTION</span>
-                <div class="art-symbol">🎬</div>
-                <span class="art-caption">HOW MUCH DO YOU KNOW?</span>
-            </div>
-        `;
-    }
-
-    if (/love|relationship|crush|friend/.test(type)) {
-        return `
-            <div class="quiz-card-art art-love">
-                <span class="art-label">LOVE & CONNECTION</span>
-                <svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="#5a1d63"/><circle cx="160" cy="115" r="75" fill="#ff8f7a" opacity=".75"/><g fill="#170a26" stroke="#170a26" stroke-linecap="round"><circle cx="115" cy="62" r="17"/><circle cx="205" cy="68" r="16"/><path d="M98 85h34l-4 55h-26zM205 86l26 62h-52z" stroke-width="6"/><path d="M108 140l-6 35M122 140l8 35M196 148v27M214 148v27M130 92l30 28M195 94l-35 26" stroke-width="9" fill="none"/></g><path d="M160 52c-30-18-14-40 0-24 14-16 30 6 0 24z" fill="#ff5c9a"/></svg>
-                <span class="art-caption">KNOW EACH OTHER BETTER</span>
-            </div>
-        `;
-    }
-
-    if (/naija|nigeria/.test(type)) {
-        return `
-            <div class="quiz-card-art art-naija">
-                <span class="art-label">NAIJA CULTURE</span>
-                <div class="art-symbol"><i class="ng"></i></div>
-                <span class="art-caption">HOW WELL DO YOU KNOW NAIJA?</span>
-            </div>
-        `;
-    }
-
-    return `
-        <div class="quiz-card-art art-general">
-            <span class="art-label">TEST YOUR MIND</span>
-            <div class="art-symbol">✦</div>
-            <span class="art-caption">LET'S SEE WHAT YOU KNOW</span>
-        </div>
-    `;
-}
-
-
 function quizCard(quiz) {
     return `
-        <article class="quiz-card">
+        <article class="quiz-card" data-cover="${escapeHTML(quiz.title)}">
 
-            ${quizArtwork(quiz)}
+            
 
             <div class="quiz-card-content">
 
@@ -559,6 +448,8 @@ function renderExplore() {
         </section>
     `;
 
+    loadCardArt();
+
     document.getElementById("explore-search-input")
         ?.addEventListener("input", event => {
             filterExplore(event.target.value);
@@ -655,6 +546,7 @@ function filterExplore(query) {
         tag.className = item.soon ? "tag-soon" : "tag-play";
         tag.textContent = item.tag;
         tile.append(title, tag);
+        cover(tile, item.title, "explore");
         return tile;
     }));
     loadCardArt();
@@ -760,7 +652,7 @@ function renderAnimeSetup() {
         <section class="anime-setup">
 
             <div class="anime-setup-hero">
-                <div class="hero-face" data-eren></div>
+                <div class="hero-face" data-wiki="Akihabara"></div>
                 <span class="anime-eyebrow">VLYNE ORIGINAL</span>
 
                 <h1>
@@ -1304,37 +1196,9 @@ async function fillPhoto(area, title) {
     }
 }
 
-// Put your own picture at images/eren.jpg to replace this one
-async function fillEren(area) {
-    const show = url => new Promise((done, fail) => {
-        const img = new Image();
-        img.alt = "Attack on Titan artwork featuring Eren";
-        img.onload = () => { if (area.isConnected) area.replaceChildren(img); done(); };
-        img.onerror = fail;
-        img.src = url;
-    });
-    try { return await show("images/eren.jpg"); } catch {}
-    try {
-        // The series poster is much larger and sharper than the small character portrait
-        const reply = await fetch("https://graphql.anilist.co", {
-            method: "POST",
-            headers: { "Content-Type": "application/json", Accept: "application/json" },
-            body: JSON.stringify({ query: "{ Media(id: 16498) { coverImage { extraLarge } } }" })
-        });
-        await show((await reply.json()).data.Media.coverImage.extraLarge);
-    } catch (error) {
-        console.warn("Could not load the Eren picture:", error);
-        fillArt(area, "Eren Yeager", "Attack on Titan");
-    }
-}
-
 function loadCardArt() {
-    view.querySelectorAll("[data-eren]").forEach(fillEren);
     view.querySelectorAll("[data-wiki]").forEach(area => fillPhoto(area, area.dataset.wiki));
-    view.querySelectorAll("[data-art]").forEach(area => {
-        const [character, anime] = area.dataset.art.split("|");
-        fillArt(area, character, anime);
-    });
+    view.querySelectorAll("[data-cover]:not(:has(.quiz-photo))").forEach(card => cover(card, card.dataset.cover, "explore"));
 }
 
 

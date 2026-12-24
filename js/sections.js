@@ -1,4 +1,5 @@
 /* Home, the six sections and one player that runs every quiz in content.js */
+import { cover } from "./covers.js?v=1";
 import { BANK } from "./content.js?v=4";
 import { BANKS, LEVELS, draw, loadBank } from "./banks/index.js?v=7";
 import { ONLINE, CREDIT, fetchQuestions } from "./online.js?v=2";
@@ -81,7 +82,8 @@ function playSection(view) {
         }) : el("a", "btn play-btn", "▶ Play");
         if (!banks) open.href = "#quiz";
         open.setAttribute("aria-label", `Play ${title}`);
-        card.append(el("span", "featured-icon", emoji), el("strong", "", title), el("small", "", `${size} questions`), open);
+        card.append(el("strong", "", title), el("small", "", `${size} questions`), open);
+        cover(card, title, "home");
         grid.append(card);
     }
     block.append(el("h2", "", "Play now"), el("p", "lead", "Pick your difficulty and how many questions. No account needed."), grid);
@@ -131,6 +133,11 @@ export function renderSection(view, key) {
     const ready = BANK.filter(quiz => key === "trend" ? quiz.trending : [].concat(quiz.section).some(s => (s === "personality" ? "fun" : s) === key));
     const used = new Set();
     function tile(name) {
+        const node = makeTile(name);
+        cover(node, name, key);
+        return node;
+    }
+    function makeTile(name) {
         const bank = ALIASES[name] || name;
         const quiz = BANK.find(q => key === "subjective" && name === "This or That" && q.id === "this-or-that-1")
             || ready.find(q => q.title === name);
@@ -168,6 +175,7 @@ export function renderSection(view, key) {
     if (extra.length && blocks.length) blocks[0].lastChild.append(...extra.map(quiz => {
         const card = button("tile", "", () => open(quiz));
         card.append(el("strong", "", quiz.title), el("span", "tag-play", "▶ Play"));
+        cover(card, quiz.title, key);
         return card;
     }));
     view.replaceChildren(head, ...blocks);

@@ -442,3 +442,7 @@ canvas.cf { position: fixed; inset: 0; pointer-events: none; z-index: 99; }
 .suggest button { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; padding: 11px 12px; border-radius: 10px; text-align: left; }
 .suggest button:hover, .suggest button[aria-selected="true"] { background: var(--surface-2); }
 .suggest small { flex: none; color: var(--purple-light); font-weight: 700; }
+
+/* Quiz card photos */
+.quiz-photo { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; margin-bottom: 8px; background: rgba(127,127,127,.2); }
+.quiz-photo:not([src]) { visibility: hidden; }
