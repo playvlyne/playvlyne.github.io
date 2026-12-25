@@ -33,7 +33,7 @@ const blanks = titles.flatMap(t => {
 export const complete = unique(blanks.map((b, n) => {
     const words = b.t.split(" ");
     words[b.i] = words[b.i].replace(b.word, "_____");
-    return [`Complete the title: ${words.join(" ")}`, [b.word, ...wrong(blanks.map(x => x.word), n, b.t.split(/[^\p{L}\p{N}'-]+/u))], 0, `The drama is ${b.t}.`, show(b.t)];
+    return [`Complete the title: ${words.join(" ")}`, [b.word, ...wrong(blanks.map(x => x.word), n, b.t.split(/[^\p{L}\p{N}'-]+/u))], 0, `The drama is ${b.t}.`, face(cast(b.t)[0].actor)];
 }));
 
 // Every other statement is made false by swapping in an actor who is not in that drama

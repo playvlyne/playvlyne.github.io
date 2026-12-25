@@ -4,7 +4,9 @@
   function btn(text, run, cls) { var b = el("button", "btn " + (cls || "btn-secondary"), text); b.type = "button"; b.onclick = run; return b; }
   function words(t) { return String(t || "").toLowerCase().split(/[^a-z0-9]+/).filter(function (w) { return w.length > 2; }); }
   // True when a picture or hint would give the answer away
-  function leaks(text, answer) { var a = words(answer); return words(text).some(function (w) { return a.indexOf(w) > -1; }); }
+  // Shared surnames and filler words give nothing away
+  var COMMON = /^(kim|lee|park|choi|jung|shin|the|actor|actress|series|south|korean)$/;
+  function leaks(text, answer) { var a = words(answer); return words(text).some(function (w) { return !COMMON.test(w) && a.indexOf(w) > -1; }); }
   function hint(text) { return el("p", "q-hint", "💡 " + text); }
   // Names mentioned in the question itself, longest first. The answer is never used.
   var SKIP = /^(?:(?:Which|Who|What|Where|When|Why|How|In|On|At|Is|Are|Was|The|A|An|Would|Do|Does|Did|Can|If|Identify|Complete|Name|You|Your|For|From|Of|By|During|After|Before|Right|Wrong|True|False|His|Her|Its|This|That)\b[ :,]*)+/;
@@ -39,7 +41,7 @@
   }
   function media(area, title, text, question, answer) {
     area.className = "q-media"; area.replaceChildren(hint(text));
-    var tries = subjects(question, answer).concat(title ? [title] : []);
+    var tries = subjects(question, answer).concat(title || []);
     (function next() {
     var name = tries.shift();
     if (!name) return;
