@@ -1,5 +1,11 @@
 /* title: [file, Wikipedia picture]. Each bank loads only when its quiz is opened. */
 export const BANKS = {
+ "K-Drama Romance Quiz": ["kdrama-romance", "Korean drama"],
+ "K-Drama Comedy Quiz": ["kdrama-comedy", "Korean drama"],
+ "K-Drama Mystery Quiz": ["kdrama-mystery", "Korean drama"],
+ "K-Drama School Stories": ["kdrama-school", "Korean drama"],
+ "Famous K-Drama Characters": ["kdrama-characters", "Korean drama"],
+ "How Well Do You Know K-Dramas?": ["kdrama-how-well", "Korean drama"],
  "Guess the Drama from Its Plot": ["kdrama-plot", "Korean drama"],
  "Guess the Drama by Its Main Cast": ["kdrama-cast", "Korean drama"],
  "Complete the K-Drama Title": ["kdrama-title", "Korean drama"],
