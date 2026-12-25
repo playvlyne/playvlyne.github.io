@@ -76,7 +76,7 @@ Kang Ha-neul|Hwang Yong-sik,When the Camellia Blooms
 Han Suk-kyu|Kim Sa-bu,Dr. Romantic`.trim().split("\n").filter(line => line.includes("|") && !line.includes(",skip")).map(line => line.split("|"));
 
 // Titles can contain commas, so split each role at the first comma only
-const ROLES = DATA.flatMap(([actor, list]) => list.split(";").map(r => {
+export const ROLES = DATA.flatMap(([actor, list]) => list.split(";").map(r => {
     const i = r.indexOf(",");
     return { actor, who: r.slice(0, i), drama: r.slice(i + 1) };
 }));
