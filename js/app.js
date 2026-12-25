@@ -4,9 +4,9 @@
    Rebuilt Application
 ========================================== */
 
-import { SECTIONS, renderHomePage, renderSection, choose, play, countPlay, ALIASES, chooseOnline } from "./sections.js?v=46";
-import { renderHub, playCategory, hubNames, openCategory } from "./hub.js?v=36";
-import { BANKS, loadBank } from "./banks/index.js?v=8";
+import { SECTIONS, renderHomePage, renderSection, choose, play, countPlay, ALIASES, chooseOnline } from "./sections.js?v=48";
+import { renderHub, playCategory, hubNames, openCategory } from "./hub.js?v=38";
+import { BANKS, loadBank } from "./banks/index.js?v=10";
 import { BANK } from "./content.js?v=5";
 import { CATALOG, LINKS } from "./catalog.js?v=3";
 import { ONLINE } from "./online.js?v=5";

@@ -1,5 +1,7 @@
 /* title: [file, Wikipedia picture]. Each bank loads only when its quiz is opened. */
 export const BANKS = {
+ "Guess the Korean Actor": ["kdrama-actor", "Korean drama"],
+ "Guess the K-Drama": ["kdrama-guess", "Korean drama"],
  "Moral Dilemmas: What Would You Do?": ["moral-dilemmas", "Conversation"],
  "Messi vs Ronaldo: The GOAT Debate": [
   "messi-ronaldo",

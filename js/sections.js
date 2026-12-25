@@ -1,7 +1,7 @@
 /* Home, the six sections and one player that runs every quiz in content.js */
 import { cover } from "./covers.js?v=7";
 import { BANK } from "./content.js?v=5";
-import { BANKS, LEVELS, draw, loadBank } from "./banks/index.js?v=8";
+import { BANKS, LEVELS, draw, loadBank } from "./banks/index.js?v=10";
 import { ONLINE, CREDIT, fetchQuestions } from "./online.js?v=5";
 import { rankedSize, boardId, submit, openRanking } from "./ranking.js?v=3";
 import { CATALOG, LINKS } from "./catalog.js?v=3";
