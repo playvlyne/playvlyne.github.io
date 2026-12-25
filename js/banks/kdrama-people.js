@@ -1,7 +1,7 @@
 import { ROLES as MEN } from "./kdrama-actor.js?v=9";
 import DRAMA_DATA from "./kdrama-guess.js?v=9";
 
-const WOMEN = `
+export const WOMEN = `
 Son Ye-jin:Yoon Se-ri,Crash Landing on You;Yoon Jin-a,Something in the Rain;Cha Mi-jo,Thirty-Nine
 Kim Go-eun:Ji Eun-tak,Goblin;Jung Tae-eul,The King: Eternal Monarch;Hong Seol,Cheese in the Trap;Kim Yu-mi,Yumi's Cells;Oh In-joo,Little Women
 Song Hye-kyo:Kang Mo-yeon,Descendants of the Sun;Moon Dong-eun,The Glory;Han Ji-eun,Full House;Oh Young,That Winter, the Wind Blows;Cha Soo-hyun,Encounter;Choi Eun-suh,Autumn in My Heart

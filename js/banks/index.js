@@ -1,5 +1,9 @@
 /* title: [file, Wikipedia picture]. Each bank loads only when its quiz is opened. */
 export const BANKS = {
+ "Guess the Drama from Its Plot": ["kdrama-plot", "Korean drama"],
+ "Guess the Drama by Its Main Cast": ["kdrama-cast", "Korean drama"],
+ "Complete the K-Drama Title": ["kdrama-title", "Korean drama"],
+ "K-Drama True or False": ["kdrama-truefalse", "Korean drama"],
  "Guess the Korean Actress": ["kdrama-actress", "Korean drama"],
  "Guess the Character": ["kdrama-character", "Korean drama"],
  "Who Played This Character?": ["kdrama-who-played", "Korean drama"],
@@ -53,11 +57,30 @@ export const BANKS = {
  ]
 };
 const mix = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(p => p[1]);
-// A fresh round of 20, with the answer options shuffled
-export const draw = (pool, amount = 20) => mix(pool).slice(0, amount).map(([q, o, a, why, photo]) => {
-    const options = o.length > 2 ? mix(o) : o;
-    return { q, options, answer: a === null ? undefined : options.indexOf(o[a]), why, photo };
-});
+// Facts this browser has already been asked, oldest first, shared by all quizzes
+let memory = [];
+const recall = () => { try { memory = JSON.parse(localStorage.getItem("vlyne-seen")) || []; } catch (e) {} };
+const remember = keys => {
+    memory = memory.filter(k => !keys.includes(k)).concat(keys).slice(-3000);
+    try { localStorage.setItem("vlyne-seen", JSON.stringify(memory)); } catch (e) {}
+};
+// Questions that share an explanation test the same fact
+const fact = row => row[3] || row[0];
+
+// A round of 20: unseen facts first, then the longest ago, never one fact twice
+export const draw = (pool, amount = 20) => {
+    recall();
+    const age = new Map(memory.map((k, i) => [k, i + 1]));
+    const order = mix(pool).sort((x, y) => (age.get(fact(x)) || 0) - (age.get(fact(y)) || 0));
+    const used = new Set(), picked = [], spare = [];
+    for (const row of order) (used.has(fact(row)) ? spare : (used.add(fact(row)), picked)).push(row);
+    const round = mix(picked.concat(spare).slice(0, amount));
+    remember(round.map(fact));
+    return round.map(([q, o, a, why, photo]) => {
+        const options = o.length > 2 ? mix(o) : o;
+        return { q, options, answer: a === null ? undefined : options.indexOf(o[a]), why, photo };
+    });
+};
 // Automatic estimate: long wording, numbers and rarely seen answers count as harder
 export const LEVELS = ["Easy", "Medium", "Hard"];
 function levels(pool) {
@@ -70,7 +93,7 @@ function levels(pool) {
 }
 export async function loadBank(title) {
     const [slug, photo] = BANKS[title];
-    const pool = (await import(`./${slug}.js?v=9`)).default;
+    const pool = (await import(`./${slug}.js?v=10`)).default;
     const graded = pool.every(row => row[2] !== null);
     return { title, photo, pool, levels: graded ? levels(pool) : null, questions: draw(pool) };
 }
