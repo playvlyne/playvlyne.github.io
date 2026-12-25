@@ -1,5 +1,9 @@
 /* title: [file, Wikipedia picture]. Each bank loads only when its quiz is opened. */
 export const BANKS = {
+ "Famous K-Drama Villains": ["kdrama-villains", "Korean drama"],
+ "K-Drama Best Friends": ["kdrama-friends", "Korean drama"],
+ "K-Drama Love Stories": ["kdrama-love", "Korean drama"],
+ "K-Drama General Knowledge": ["kdrama-knowledge", "Korean drama"],
  "K-Drama Romance Quiz": ["kdrama-romance", "Korean drama"],
  "K-Drama Comedy Quiz": ["kdrama-comedy", "Korean drama"],
  "K-Drama Mystery Quiz": ["kdrama-mystery", "Korean drama"],

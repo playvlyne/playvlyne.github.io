@@ -34,5 +34,15 @@ export const romance = build(d => ROMANCE.has(d));
 export const comedy = build(d => COMEDY.has(d));
 export const mystery = build(d => MYSTERY.has(d));
 export const school = build(d => SCHOOL.has(d));
-export const characters = build(() => true).filter((_, i) => i % 4 < 2);
-export const howWell = build(() => true);
+// One question per role, worded differently from the genre quizzes
+const single = (keep, asks) => [MEN, WOMEN].flatMap(list => list.map((r, n) => {
+    const why = `${r.actor} played ${r.who} in ${r.drama}.`;
+    const same = list.filter(x => x.drama === r.drama);
+    const k = keep[n % keep.length];
+    const answer = k === 0 ? r.actor : r.who;
+    const others = k === 0 ? wrong(list.map(x => x.actor), n + 9, same.map(x => x.actor)) : wrong(list.map(x => x.who), n + 9, same.map(x => x.who));
+    return [asks[k](r), [answer, ...others], 0, why, k === 0 ? show(r.drama) : face(r.actor)];
+}));
+export const characters = single([1, 0], [r => `The character ${r.who} in ${r.drama} is brought to life by which star?`, r => `In ${r.drama}, ${r.actor} takes on which role?`]);
+export const howWell = single([0, 1], [r => `${r.drama} fans: which actor was cast as ${r.who}?`, r => `Name ${r.actor}'s character in ${r.drama}.`]);
+export const everyRole = build(() => true);

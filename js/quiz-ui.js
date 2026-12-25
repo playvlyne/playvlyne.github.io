@@ -39,17 +39,26 @@
     THINGS.forEach(function (t) { if (new RegExp("\\b(" + t[0] + ")s?\\b", "i").test(q)) names.push(t[1]); });
     return names.filter(function (s) { return !leaks(s.replace(/ F\.C\.$/, ""), answer); }).slice(0, 4);
   }
+  var cache = {};
+  function summary(name) {
+    return cache[name] || (cache[name] = fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(name))
+      .then(function (r) { return r.json(); }).then(function (j) {
+        if (j.thumbnail) new Image().src = j.thumbnail.source;
+        return j;
+      }).catch(function () { delete cache[name]; return {}; }));
+  }
+  function candidates(title, question, answer) { return subjects(question, answer).concat(title || []); }
+  function warm(title, question, answer) { if (!leaks(title, answer) || question) candidates(leaks(title, answer) ? "" : title, question, answer).forEach(summary); }
   function media(area, title, text, question, answer) {
     area.className = "q-media"; area.replaceChildren(hint(text));
-    var tries = subjects(question, answer).concat(title || []);
+    var tries = candidates(title, question, answer).map(summary);
     (function next() {
-    var name = tries.shift();
-    if (!name) return;
-    fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(name))
-      .then(function (r) { return r.json(); }).then(function (j) {
+      var request = tries.shift();
+      if (!request) return;
+      request.then(function (j) {
         if (!j.thumbnail || leaks(j.title, answer)) return next();
-        var img = new Image(); img.alt = ""; img.onload = function () { var shot = el("div", "q-shot"); shot.style.setProperty("--shot", "url(\"" + img.src.replace(/"/g, "%22") + "\")"); shot.append(img); area.replaceChildren(shot); }; img.alt = j.title; img.src = j.thumbnail.source;
-      }).catch(next);
+        var img = new Image(); img.alt = j.title; img.onload = function () { var shot = el("div", "q-shot"); shot.style.setProperty("--shot", "url(\"" + img.src.replace(/"/g, "%22") + "\")"); shot.append(img); area.replaceChildren(shot); }; img.onerror = next; img.src = j.thumbnail.source;
+      });
     })();
   }
   function confetti() {
@@ -96,5 +105,5 @@
     if (!o.total || pct >= 50) confetti();
     return box;
   }
-  window.VUI = { el: el, btn: btn, leaks: leaks, hint: hint, media: media, result: result };
+  window.VUI = { el: el, btn: btn, leaks: leaks, hint: hint, media: media, warm: warm, result: result };
 })();
