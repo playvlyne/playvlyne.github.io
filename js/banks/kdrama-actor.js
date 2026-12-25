@@ -73,19 +73,23 @@ Jang Hyuk|Lee Dae-gil,The Slave Hunters
 Ji Jin-hee|Min Jung-ho,Jewel in the Palace
 Song Il-kook|Jumong,Jumong
 Kang Ha-neul|Hwang Yong-sik,When the Camellia Blooms
-Han Suk-kyu|Kim Sa-bu,Dr. Romantic`.trim().split("\n").filter(line => !line.includes(",skip")).map(line => line.split("|"));
+Han Suk-kyu|Kim Sa-bu,Dr. Romantic`.trim().split("\n").filter(line => line.includes("|") && !line.includes(",skip")).map(line => line.split("|"));
 
 // Titles can contain commas, so split each role at the first comma only
 const ROLES = DATA.flatMap(([actor, list]) => list.split(";").map(r => {
     const i = r.indexOf(",");
     return { actor, who: r.slice(0, i), drama: r.slice(i + 1) };
 }));
+// Wikipedia pages to try for a picture, most specific first
+const face = name => [`${name} (actor)`, `${name} (actress)`, name];
+const show = title => title === "Goblin" ? ["Guardian: The Lonely and Great God"]
+    : [`${title} (South Korean TV series)`, `${title} (TV series)`, title];
 const ASK = [r => `Who played ${r.who} in ${r.drama}?`, r => `In ${r.drama}, which actor brought ${r.who} to life?`];
 const BY_ROLE = ROLES.map((r, n) => {
     const taken = ROLES.filter(x => x.drama === r.drama).map(x => x.actor);
     const others = DATA.map(d => d[0]).filter(a => !taken.includes(a));
     const wrong = [0, 1, 2].map(k => others[(n * 7 + k * 19) % others.length]);
-    return [ASK[n % 2](r), [r.actor, ...wrong], 0, `${r.actor} played ${r.who} in ${r.drama}.`];
+    return [ASK[n % 2](r), [r.actor, ...wrong], 0, `${r.actor} played ${r.who} in ${r.drama}.`, show(r.drama)];
 });
 // Two harder styles: which drama stars them, and which one does not
 const otherDramas = (actor, n, count) => {
@@ -96,11 +100,11 @@ const otherDramas = (actor, n, count) => {
 const names = [...new Set(ROLES.map(r => r.actor))];
 const STARS = names.map((actor, n) => {
     const roles = ROLES.filter(r => r.actor === actor), role = roles[roles.length - 1];
-    return [`Which of these dramas stars ${actor}?`, [role.drama, ...otherDramas(actor, n, 3)], 0, `${actor} played ${role.who} in ${role.drama}.`];
+    return [`Which of these dramas stars ${actor}?`, [role.drama, ...otherDramas(actor, n, 3)], 0, `${actor} played ${role.who} in ${role.drama}.`, face(actor)];
 });
 const ODD = names.flatMap((actor, n) => {
     const mine = ROLES.filter(r => r.actor === actor).map(r => r.drama);
     return mine.length < 3 ? [] : [[`${actor}: which of these dramas is the odd one out?`, [otherDramas(actor, n + 5, 1)[0], ...mine.slice(0, 3)], 0,
-        `The other three all feature ${actor}.`]];
+        `The other three all feature ${actor}.`, face(actor)]];
 });
 export default [...BY_ROLE, ...STARS, ...ODD];

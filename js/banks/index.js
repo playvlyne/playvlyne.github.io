@@ -50,9 +50,9 @@ export const BANKS = {
 };
 const mix = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(p => p[1]);
 // A fresh round of 20, with the answer options shuffled
-export const draw = (pool, amount = 20) => mix(pool).slice(0, amount).map(([q, o, a, why]) => {
+export const draw = (pool, amount = 20) => mix(pool).slice(0, amount).map(([q, o, a, why, photo]) => {
     const options = o.length > 2 ? mix(o) : o;
-    return { q, options, answer: a === null ? undefined : options.indexOf(o[a]), why };
+    return { q, options, answer: a === null ? undefined : options.indexOf(o[a]), why, photo };
 });
 // Automatic estimate: long wording, numbers and rarely seen answers count as harder
 export const LEVELS = ["Easy", "Medium", "Hard"];
@@ -66,7 +66,7 @@ function levels(pool) {
 }
 export async function loadBank(title) {
     const [slug, photo] = BANKS[title];
-    const pool = (await import(`./${slug}.js?v=7`)).default;
+    const pool = (await import(`./${slug}.js?v=8`)).default;
     const graded = pool.every(row => row[2] !== null);
     return { title, photo, pool, levels: graded ? levels(pool) : null, questions: draw(pool) };
 }
