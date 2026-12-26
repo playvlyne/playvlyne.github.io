@@ -1,9 +1,9 @@
 /* Home, the six sections and one player that runs every quiz in content.js */
 import { cover } from "./covers.js?v=9";
 import { BANK } from "./content.js?v=7";
-import { BANKS, LEVELS, draw, loadBank } from "./banks/index.js?v=20";
+import { BANKS, LEVELS, draw, loadBank } from "./banks/index.js?v=21";
 import { ONLINE, CREDIT, fetchQuestions } from "./online.js?v=9";
-import { rankedSize, boardId, submit, openRanking } from "./ranking.js?v=11";
+import { rankedSize, boardId, submit, openRanking } from "./ranking.js?v=12";
 import { CATALOG, LINKS } from "./catalog.js?v=5";
 
 export const SECTIONS = {

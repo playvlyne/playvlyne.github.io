@@ -1,10 +1,10 @@
 /* Public profiles, friends, player search, Inbox and the pages they live on */
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { auth, fs, ref, col, rows, millis, me, pair, el, button, toast, face, getPlayer, levelOf, levelBar, socialLinks, ago, signIn } from "./fb.js?v=3";
-import { openChallenge, randomOpponent, renderMatch, answerChallenge, notify, myMatches } from "./match.js?v=8";
-import { renderHistory, record, shareActivity } from "./history.js?v=8";
+import { openChallenge, randomOpponent, renderMatch, answerChallenge, notify, myMatches } from "./match.js?v=9";
+import { renderHistory, record, shareActivity } from "./history.js?v=9";
 import { syncClock, isOpen, timeLeft, inviteStatus } from "./clock.js?v=3";
-import { renderChat } from "./chat.js?v=2";
+import { renderChat } from "./chat.js?v=3";
 import { pushButton, showBadge, startPush } from "./push.js?v=3";
 
 const view = document.getElementById("view");

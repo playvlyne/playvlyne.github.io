@@ -1,5 +1,6 @@
 /* title: [file, Wikipedia picture]. Each bank loads only when its quiz is opened. */
 export const BANKS = {
+ "Match the Character to Their Show": ["character-show", "Television"],
  "Famous K-Drama Villains": ["kdrama-villains", "Korean drama"],
  "K-Drama Best Friends": ["kdrama-friends", "Korean drama"],
  "K-Drama Love Stories": ["kdrama-love", "Korean drama"],

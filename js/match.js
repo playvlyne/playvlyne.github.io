@@ -1,8 +1,8 @@
 /* Challenges, matchmaking and multiplayer matches */
 import { fs, db, ref, col, rows, millis, me, el, button, toast, face, getPlayer, levelOf, ago } from "./fb.js?v=3";
-import { BANKS, LEVELS, draw, loadBank } from "./banks/index.js?v=20";
+import { BANKS, LEVELS, draw, loadBank } from "./banks/index.js?v=21";
 import { ringPhone } from "./ring.js?v=3";
-import { record, awardXP, shareActivity } from "./history.js?v=8";
+import { record, awardXP, shareActivity } from "./history.js?v=9";
 import { ONLINE, fetchQuestions } from "./online.js?v=9";
 import { DAY, PLAY, serverNow, syncClock, born, isOpen, isOver, timeLeft, inviteStatus } from "./clock.js?v=3";
 

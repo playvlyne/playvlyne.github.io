@@ -1,6 +1,6 @@
 /* Private messages between friends. The database rules allow only the two friends to read or write them. */
 import { fs, ref, col, rows, millis, me, pair, el, button, toast, face, getPlayer, ago } from "./fb.js?v=3";
-import { notify } from "./match.js?v=8";
+import { notify } from "./match.js?v=9";
 
 export function renderChat(box, uid, isFriend) {
     if (!isFriend) {
