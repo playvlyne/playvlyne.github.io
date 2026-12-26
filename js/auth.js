@@ -8,7 +8,9 @@ import { getFirestore, doc, getDoc, setDoc, serverTimestamp, runTransaction }
 const app = initializeApp({
     apiKey: "AIzaSyDGD4UanW5QBKr4-38QqdVhxpkGAmbKI8g",
     authDomain: "vlyne-3e07c.firebaseapp.com",
-    projectId: "vlyne-3e07c"
+    projectId: "vlyne-3e07c",
+    messagingSenderId: "153456335216",
+    appId: "1:153456335216:web:d9614db8c0a8eed76957b5"
 });
 const auth = getAuth(app);
 const db = getFirestore(app);
