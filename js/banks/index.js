@@ -62,6 +62,13 @@ export const BANKS = {
   "world",
   "Globe"
  ],
+ "Guess the Cartoon": ["cartoon", "Animation"],
+ "Guess the Logo": ["logos", "Neon sign"],
+ "Guess the Famous Person": ["famous-person", "Portrait"],
+ "Complete the Lyrics": ["lyrics", "Sheet music"],
+ "Complete the Famous Quote": ["famous-quote", "Typewriter"],
+ "Two Truths and a Lie": ["two-truths", "Playing card"],
+ "What's in the Picture?": ["picture", "Camera"],
  "Guess the Flag": ["flags", "Flag"],
  "Guess the Country": ["countries", "Globe"],
  "Fill in the Missing Word": ["proverbs", "Proverb"],
@@ -112,7 +119,7 @@ function levels(pool) {
 }
 export async function loadBank(title) {
     const [slug, photo] = BANKS[title];
-    const pool = (await import(`./${slug}.js?v=13`)).default;
+    const pool = (await import(`./${slug}.js?v=14`)).default;
     const graded = pool.every(row => row[2] !== null);
     return { title, photo, pool, levels: graded ? levels(pool) : null, questions: draw(pool) };
 }

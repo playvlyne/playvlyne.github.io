@@ -49,9 +49,21 @@
   }
   function candidates(title, question, answer) { return subjects(question, answer).concat(title || []); }
   function direct(title) { return typeof title === "string" && /^https:/.test(title); }
-  function warm(title, question, answer) { if (direct(title)) new Image().src = title; else if (!leaks(title, answer) || question) candidates(leaks(title, answer) ? "" : title, question, answer).forEach(summary); }
+  function article(title) { return typeof title === "string" && title.indexOf("wiki:") === 0 ? title.slice(5) : ""; }
+  function warm(title, question, answer) { if (article(title)) summary(article(title)); else if (direct(title)) new Image().src = title; else if (!leaks(title, answer) || question) candidates(leaks(title, answer) ? "" : title, question, answer).forEach(summary); }
   function media(area, title, text, question, answer) {
     area.className = "q-media"; area.replaceChildren(hint(text));
+    var exact = article(title);
+    if (exact) {
+      var failed = function () { area.replaceChildren(hint("The picture could not load. Check your connection.")); };
+      summary(exact).then(function (j) {
+        if (!j.thumbnail) return failed();
+        var img = new Image(); img.alt = "Picture for this question"; img.className = "q-exact";
+        img.onload = function () { var shot = el("div", "q-shot"); shot.style.setProperty("--shot", "url(\"" + img.src.replace(/"/g, "%22") + "\")"); shot.append(img); area.replaceChildren(shot); };
+        img.onerror = failed; img.src = j.thumbnail.source;
+      });
+      return;
+    }
     // A full image address (such as a flag) is shown as it is
     if (direct(title)) {
       var pic = new Image(); pic.alt = "Picture for this question"; pic.className = "q-exact";

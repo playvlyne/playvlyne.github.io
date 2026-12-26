@@ -1,9 +1,9 @@
 /* Home, the six sections and one player that runs every quiz in content.js */
 import { cover } from "./covers.js?v=9";
 import { BANK } from "./content.js?v=7";
-import { BANKS, LEVELS, draw, loadBank } from "./banks/index.js?v=23";
+import { BANKS, LEVELS, draw, loadBank } from "./banks/index.js?v=24";
 import { ONLINE, CREDIT, fetchQuestions } from "./online.js?v=9";
-import { rankedSize, boardId, submit, openRanking } from "./ranking.js?v=14";
+import { rankedSize, boardId, submit, openRanking } from "./ranking.js?v=15";
 import { CATALOG, LINKS } from "./catalog.js?v=5";
 
 export const SECTIONS = {
@@ -274,7 +274,7 @@ function setup(view, quiz, key, back) {
         start.disabled = !pool.length;
         box.append(el("h2", "", "Number of questions"), amounts, time, start,
             quiz.levels ? el("small", "", "Ranked: tick one difficulty only and play 50 questions or more. Signed-in players' name, username and photo show publicly on the leaderboard.") : "",
-            button("btn btn-secondary", "Create and send to friends", () => {
+            quiz.pool.some(row => row[4]) ? "" : button("btn btn-secondary", "Create and send to friends", () => {
                 const questions = draw(pool.length ? pool : quiz.pool);
                 window.VLYNE_PRESET = { e: "🧠", n: quiz.title, z: quiz.levels ? 1 : 0,
                     q: questions.map(q => [q.q, q.options, q.answer]) };
@@ -362,7 +362,7 @@ export function choose(view, quiz, key, back) {
     const actions = el("div", "choose");
     actions.append(el("h1", "", quiz.title), time,
         button("btn btn-primary", "▶ Play", () => play(view, { ...quiz, seconds: Number(time.value), menuBack: back }, key)),
-        button("btn btn-secondary", "Create and send to friends", () => {
+        quiz.questions.some(q => q.photo) ? "" : button("btn btn-secondary", "Create and send to friends", () => {
             const graded = quiz.questions.every(q => q.answer !== undefined);
             window.VLYNE_PRESET = { e: "🧠", n: quiz.title, z: graded ? 1 : 0,
                 q: quiz.questions.slice(0, 20).map(q => [q.q, q.options, q.answer]) };
@@ -403,7 +403,7 @@ export function play(view, quiz, key) {
         box.append(media);
         const answer = graded ? item.options[item.answer] : "";
         const topic = item.photo || quiz.photo || PHOTOS[key];
-        const hidden = window.VUI.leaks(topic, answer);
+        const hidden = !String(topic).startsWith("wiki:") && window.VUI.leaks(topic, answer);
         const pictures = Array.isArray(topic) ? (hidden ? [] : topic).concat("Korean drama") : hidden ? "" : topic;
         window.VUI.media(media, pictures,
             item.hint || (graded ? "Rule out the options you know are wrong first." : "No right answer. Go with your first instinct."), item.photo ? "" : item.q, answer);

@@ -1,13 +1,13 @@
 /* Challenges, matchmaking and multiplayer matches */
 import { fs, db, ref, col, rows, millis, me, el, button, toast, face, getPlayer, levelOf, ago } from "./fb.js?v=3";
-import { BANKS, LEVELS, draw, loadBank } from "./banks/index.js?v=23";
+import { BANKS, LEVELS, draw, loadBank } from "./banks/index.js?v=24";
 import { ringPhone } from "./ring.js?v=3";
-import { record, awardXP, shareActivity } from "./history.js?v=11";
+import { record, awardXP, shareActivity } from "./history.js?v=12";
 import { ONLINE, fetchQuestions } from "./online.js?v=9";
 import { DAY, PLAY, serverNow, syncClock, born, isOpen, isOver, timeLeft, inviteStatus } from "./clock.js?v=3";
 
 const MAX_BYTES = 850000;       // a Firestore record holds about 1 MB
-const OPINION = ["Moral Dilemmas: What Would You Do?", "Would You Rather?", "Guess the Flag"];
+const OPINION = ["Moral Dilemmas: What Would You Do?", "Would You Rather?", "Guess the Flag", "What's in the Picture?"];
 const ANIME = "Anime Knowledge Challenge";
 const category = title => title === ANIME ? "Anime" : /k-?drama/i.test(BANKS[title]?.[0] || "") || /k-?drama/i.test(title) ? "K-Drama"
     : /football|messi/i.test(title) ? "Sports" : /movie/i.test(title) ? "Movies" : /world/i.test(title) ? "Geography" : /celeb/i.test(title) ? "Celebrities" : "Knowledge";
