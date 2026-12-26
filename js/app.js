@@ -4,15 +4,15 @@
    Rebuilt Application
 ========================================== */
 
-import { SECTIONS, renderHomePage, renderSection, choose, play, countPlay, ALIASES, chooseOnline } from "./sections.js?v=65";
-import { renderHub, playCategory, hubNames, openCategory } from "./hub.js?v=55";
-import { BANKS, loadBank } from "./banks/index.js?v=22";
+import { SECTIONS, renderHomePage, renderSection, choose, play, countPlay, ALIASES, chooseOnline } from "./sections.js?v=66";
+import { renderHub, playCategory, hubNames, openCategory } from "./hub.js?v=56";
+import { BANKS, loadBank } from "./banks/index.js?v=23";
 import { BANK } from "./content.js?v=7";
 import { CATALOG, LINKS } from "./catalog.js?v=5";
 import { ONLINE } from "./online.js?v=9";
 import { cover } from "./covers.js?v=9";
 import { findQuizzes, suggest } from "./search.js?v=3";
-import { rankedSize, boardId, submit, openRanking } from "./ranking.js?v=13";
+import { rankedSize, boardId, submit, openRanking } from "./ranking.js?v=14";
 
 
 /* ==========================================

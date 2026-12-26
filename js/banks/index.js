@@ -2,6 +2,9 @@
 export const BANKS = {
  "Match the Character to Their Show": ["character-show", "Television"],
  "Who Am I?": ["who-am-i", "Question mark"],
+ "Guess the Football Club": ["football-club", "Association football"],
+ "Guess the Brand": ["brands", "Shopping mall"],
+ "Emoji Quiz": ["emoji", "Emoji"],
  "Famous K-Drama Villains": ["kdrama-villains", "Korean drama"],
  "K-Drama Best Friends": ["kdrama-friends", "Korean drama"],
  "K-Drama Love Stories": ["kdrama-love", "Korean drama"],
