@@ -46,7 +46,7 @@ service cloud.firestore {
         && request.resource.data.score is int
         && request.resource.data.score >= 0 && request.resource.data.score <= request.resource.data.total
         && request.resource.data.secs is int
-        && request.resource.data.secs >= 5 && request.resource.data.secs <= 86400
+        && request.resource.data.secs >= request.resource.data.total && request.resource.data.secs <= 86400
         && request.resource.data.points == request.resource.data.score * 100000 - request.resource.data.secs
         && request.resource.data.at == request.time
         && (resource == null || request.resource.data.points > resource.data.points);
@@ -94,6 +94,7 @@ service cloud.firestore {
       allow get: if request.auth != null && request.auth.uid in id.split('_');
       allow list: if request.auth != null && request.auth.uid in resource.data.users;
       allow create: if request.auth != null
+        && request.resource.data.users[0] < request.resource.data.users[1]
         && request.resource.data.keys().hasOnly(['users','from','status','at'])
         && request.resource.data.users.size() == 2
         && id == request.resource.data.users[0] + '_' + request.resource.data.users[1]
