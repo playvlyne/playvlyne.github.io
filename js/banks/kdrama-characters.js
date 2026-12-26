@@ -1,1 +1,1 @@
-export { characters as default } from "./kdrama-genres.js?v=10";
+export { characters as default } from "./kdrama-genres.js?v=11";

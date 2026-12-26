@@ -37,8 +37,8 @@ Titles marked "Coming Soon" have no question bank yet. Quiz Hub is managed separ
 - Unpopular Opinions — Playable
 - The GOAT Debate — Coming Soon
 - This or That — Playable
-- Family & Loyalty — Coming Soon
-- Trust & Betrayal — Coming Soon
+- Family & Loyalty — Playable
+- Trust & Betrayal — Playable
 - Society & Culture — Coming Soon
 - Personality & Character — Coming Soon
 - Happiness & Success — Coming Soon
