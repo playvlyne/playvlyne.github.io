@@ -112,8 +112,11 @@
         badge.setAttribute("aria-label", `Streak: ${badge.textContent}`);
         place();
         let seen;
-        try { seen = localStorage.getItem("vlyne_streak_seen"); localStorage.setItem("vlyne_streak_seen", today()); } catch {}
-        if (note || seen !== String(today())) openNote();
+        try { seen = localStorage.getItem("vlyne_streak_seen"); } catch {}
+        // Opens by itself once a day, from the second day, and only on the homepage
+        const due = record.count > 1 && /^(#home)?$/.test(location.hash) && seen !== String(today());
+        if (due) try { localStorage.setItem("vlyne_streak_seen", today()); } catch {}
+        if (note || due) openNote();
     }
     new MutationObserver(place).observe(view, { childList: true });
     document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });

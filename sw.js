@@ -1,7 +1,7 @@
 /* Offline support. The network always wins, so updates show at once; the saved copy is used when offline. */
 const CACHE = "vlyne-v1";
 const SHELL = ["./", "index.html", "manifest.json", "css/main.css?v=49", "icon-192.png", "icon-512.png",
-    "js/nav.js?v=2", "js/about.js?v=4", "js/quiz-ui.js?v=10", "js/friend.js?v=18", "js/app.js?v=74", "js/streak.js?v=4", "js/install.js?v=2",
+    "js/nav.js?v=2", "js/about.js?v=4", "js/quiz-ui.js?v=10", "js/friend.js?v=18", "js/app.js?v=74", "js/streak.js?v=5", "js/install.js?v=2",
     "js/sections.js?v=62", "js/hub.js?v=52", "js/hub-bank.js?v=2", "js/banks/index.js?v=19", "js/content.js?v=6", "js/catalog.js?v=4",
     "js/online.js?v=8", "js/covers.js?v=8", "js/search.js?v=2", "js/ranking.js?v=10", "js/auth.js?v=11", "js/profile.js?v=5", "js/social.js?v=7", "js/fb.js?v=2", "js/clock.js?v=2", "js/push.js?v=2", "js/push-config.js?v=2", "js/ring.js?v=2", "js/clock.js?v=2", "js/push.js?v=2", "js/push-config.js?v=2", "js/ring.js?v=2", "js/match.js?v=7", "js/history.js?v=7"];
 self.addEventListener("install", event => {
