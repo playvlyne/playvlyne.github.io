@@ -898,6 +898,7 @@
       function fill(x) { sc.textContent = x; ring.style.setProperty("--p", Math.round(x / n * 100)); }
       var t = setInterval(function () { fill(k); if (++k > s) clearInterval(t); }, 120);
       if (p >= 60) confetti();
+      if (!demo && !practice) window.dispatchEvent(new CustomEvent("vlyne-finished", { detail: { title: cn + "’s Vlyne", score: s, total: n } }));
       var info = { f: you, c: cn, s: s, n: n, e: v.e, v: v.t };
       var wa = h("a", "btn wa", "Send my result");
       wa.href = "https://wa.me/?text=" + encodeURIComponent(you + " scored " + s + "/" + n + " on " + cn + "\u2019s Vlyne " + v.e + " " + v.t + " Think you can beat me? " + location.href);

@@ -28,7 +28,7 @@
 
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="css/main.css?v=43">
+    <link rel="stylesheet" href="css/main.css?v=44">
 </head>
 
 <body>
@@ -112,6 +112,12 @@
                 <span>Create Quiz</span>
             </a>
 
+            <a href="#friends" class="nav-item" data-social><span>👥</span><span>Friends</span></a>
+            <a href="#players" class="nav-item" data-social><span>🔍</span><span>Find Players</span></a>
+            <a href="#inbox" class="nav-item" data-social><span>✉️</span><span>Inbox</span><b class="badge-dot" data-badge="inbox"></b></a>
+            <a href="#history" class="nav-item" data-social><span>🗂</span><span>Personal History</span></a>
+            <a href="#install" class="nav-item" data-social><span>📲</span><span>Install App</span></a>
+
         </nav>
 
         <div class="sidebar-bottom">
@@ -157,7 +163,7 @@
                 <input
                     type="search"
                     id="global-search"
-                    placeholder="Search quizzes..."
+                    placeholder="Search quizzes and players..."
                     autocomplete="off"
                 >
             </div>
@@ -228,7 +234,7 @@ setTimeout(async () => {
             report.push("js/" + file + ": " + (reply.ok ? "found" : "MISSING (" + reply.status + ")"));
         } catch { report.push("js/" + file + ": could not be checked"); }
     }
-    try { await import("./js/app.js?v=67"); } catch (e) { report.push("Error: " + e.message); }
+    try { await import("./js/app.js?v=68"); } catch (e) { report.push("Error: " + e.message); }
     if (scriptError) report.push("Error: " + scriptError);
     box.style.whiteSpace = "pre-line";
     box.textContent = report.join("\n");
@@ -237,13 +243,15 @@ setTimeout(async () => {
 
 <!-- APPLICATION JAVASCRIPT -->
 <script defer src="js/nav.js?v=1"></script>
+<script defer src="js/install.js?v=1"></script>
 <script defer src="js/about.js?v=3"></script>
 <script defer src="js/quiz-ui.js?v=7"></script>
-<script defer src="js/friend.js?v=16"></script>
-<script type="module" src="js/app.js?v=67"></script>
+<script defer src="js/friend.js?v=17"></script>
+<script type="module" src="js/app.js?v=68"></script>
 <script type="module" src="js/auth.js?v=10"></script>
 <script defer src="js/streak.js?v=3"></script>
-<script type="module" src="js/profile.js?v=3"></script>
+<script type="module" src="js/profile.js?v=4"></script>
+<script type="module" src="js/social.js?v=1"></script>
 
 </body>
 </html>

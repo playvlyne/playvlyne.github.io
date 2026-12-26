@@ -2,6 +2,7 @@
 import { getApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged, updateProfile } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, doc, getDoc, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { socialLinks, brand, getPlayer, levelBar } from "./fb.js?v=1";
 
 const auth = getAuth(getApp());
 const db = getFirestore(getApp());
@@ -37,9 +38,19 @@ box.innerHTML = `
     <label>Username<input name="username" required pattern="[A-Za-z0-9_]{3,20}" title="3–20 letters, numbers or _" autocapitalize="none"></label>
     <label>Bio<textarea name="bio" maxlength="160" rows="3" placeholder="Tell your friends about you"></textarea><small data-count></small></label>
     <label>Location<input name="location" maxlength="40" placeholder="Lagos, Nigeria"></label>
-    <label>Instagram<input name="instagram" maxlength="30" pattern="@?[A-Za-z0-9._]+" placeholder="username"></label>
-    <label>TikTok<input name="tiktok" maxlength="30" pattern="@?[A-Za-z0-9._]+" placeholder="username"></label>
-    <label>Website<input name="website" type="url" maxlength="100" placeholder="https://"></label>
+    <fieldset class="social-edit"><legend>Social media</legend>
+      <div class="social-field" data-brand="instagram"><label>Instagram<input name="instagram" maxlength="100" placeholder="Username or profile link"></label><button type="button" class="link" data-clear="instagram" aria-label="Remove Instagram">✕</button></div>
+      <div class="social-field" data-brand="tiktok"><label>TikTok<input name="tiktok" maxlength="100" placeholder="Username or profile link"></label><button type="button" class="link" data-clear="tiktok" aria-label="Remove TikTok">✕</button></div>
+      <div class="social-field" data-brand="whatsapp"><label>WhatsApp<input name="whatsapp" maxlength="20" inputmode="tel" placeholder="2348012345678"></label><button type="button" class="link" data-clear="whatsapp" aria-label="Remove WhatsApp">✕</button></div>
+      <div class="social-field" data-brand="website"><label>Website<input name="website" maxlength="100" inputmode="url" placeholder="https://"></label><button type="button" class="link" data-clear="website" aria-label="Remove Website">✕</button></div>
+      <small>Anyone who opens your profile can see these. Leave WhatsApp empty to keep your number private.</small>
+    </fieldset>
+    <fieldset class="social-edit"><legend>Privacy</legend>
+      <label class="check"><input type="checkbox" name="listed"> Let players find me in search</label>
+      <label class="check"><input type="checkbox" name="challenges"> Accept challenges</label>
+      <label class="check"><input type="checkbox" name="showActivity"> Show my activity to friends</label>
+      <small>Your name, photo, username, bio, location and links are on your public profile.</small>
+    </fieldset>
     <p role="alert"></p>
     <button class="btn btn-primary" data-save>Save profile</button>
   </form>`;
@@ -47,6 +58,11 @@ document.body.append(box);
 
 const $ = s => box.querySelector(s);
 const form = $("form");
+box.querySelectorAll("[data-brand]").forEach(row => row.prepend(brand(row.dataset.brand)));
+box.querySelectorAll("[data-clear]").forEach(b => { b.onclick = () => { form.elements[b.dataset.clear].value = ""; }; });
+const TOGGLES = ["listed", "challenges", "showActivity"];
+// Accepts a username or a pasted profile link
+const handle = v => v.trim().replace(/^https?:\/\/(www\.)?(instagram|tiktok)\.com\//i, "").replace(/[?#].*$/, "").replace(/\/+$/, "").replace(/^@/, "");
 const say = t => { $("[role=alert]").textContent = t; };
 const initials = n => (n || "Player").split(" ").filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join("");
 const safePhoto = p => /^(data:image\/jpeg;base64,[A-Za-z0-9+/=]+|https:\/\/[^\s"')]+)$/.test(p || "") ? p : "";
@@ -92,15 +108,8 @@ function paint() {
     if (data.bio) add("p", data.bio, "profile-bio");
     if (data.animal) add("p", "Spirit animal: " + data.animal, "chip");
     if (data.location) add("p", "📍 " + data.location);
-    const links = add("div", "", "profile-links");
-    const link = (label, href) => {
-        const a = document.createElement("a");
-        a.textContent = label; a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer";
-        links.append(a);
-    };
-    if (data.instagram) link("Instagram", "https://instagram.com/" + encodeURIComponent(data.instagram));
-    if (data.tiktok) link("TikTok", "https://tiktok.com/@" + encodeURIComponent(data.tiktok));
-    if (/^https?:\/\//i.test(data.website || "")) link("Website", data.website);
+    info.append(socialLinks(data));
+    getPlayer(user.uid).then(p => { if (info.isConnected && !info.querySelector(".level-bar")) info.append(levelBar(p.xp)); }).catch(console.warn);
 }
 
 async function load(user) {
@@ -158,7 +167,8 @@ document.addEventListener("click", async event => {
     if (!auth.currentUser) return document.querySelector(".top-actions .btn-primary")?.click();
     await load(auth.currentUser);      // always edit the latest copy
     if (!data) return;
-    for (const key of ["animal", "mood", "theme", "username", "bio", "location", "instagram", "tiktok", "website"]) form.elements[key].value = data[key] || "";
+    for (const key of ["animal", "mood", "theme", "username", "bio", "location", "instagram", "tiktok", "website", "whatsapp"]) form.elements[key].value = data[key] || "";
+    for (const key of TOGGLES) form.elements[key].checked = data[key] !== false;
     form.elements.fullName.value = data.name;
     photo = data.photo || "";
     cover = data.cover || "";
@@ -173,12 +183,16 @@ form.addEventListener("submit", async event => {
     const value = key => form.elements[key].value.trim();
     const next = {
         name: value("fullName"), username: value("username").toLowerCase(), bio: value("bio"),
-        location: value("location"), instagram: value("instagram").replace(/^@/, ""),
-        tiktok: value("tiktok").replace(/^@/, ""), website: value("website"), photo, cover,
-        animal: value("animal"), mood: value("mood"), theme: value("theme")
+        location: value("location"), instagram: handle(value("instagram")),
+        tiktok: handle(value("tiktok")), website: value("website"), whatsapp: value("whatsapp").replace(/[\s()+-]/g, ""), photo, cover,
+        animal: value("animal"), mood: value("mood"), theme: value("theme"), shared: true
     };
+    for (const key of TOGGLES) next[key] = form.elements[key].checked;
     if (!next.name) return say("Add your name.");
-    if (next.website && !/^https?:\/\//i.test(next.website)) return say("Start the website with https://");
+    if (next.website && !/^https?:\/\/[^\s.]+\.[^\s]+$/i.test(next.website)) return say("Enter the website in full, like https://example.com");
+    for (const [key, label] of [["instagram", "Instagram"], ["tiktok", "TikTok"]])
+        if (next[key] && !/^[A-Za-z0-9._]{1,30}$/.test(next[key])) return say(`Check your ${label} username.`);
+    if (next.whatsapp && !/^[1-9]\d{7,14}$/.test(next.whatsapp)) return say("Enter your WhatsApp number with the country code and no leading 0, like 2348012345678.");
     const button = $("[data-save]");
     button.disabled = true; say("Saving...");
     try {

@@ -3,7 +3,7 @@ import { cover } from "./covers.js?v=7";
 import { BANK } from "./content.js?v=5";
 import { BANKS, LEVELS, draw, loadBank } from "./banks/index.js?v=17";
 import { ONLINE, CREDIT, fetchQuestions } from "./online.js?v=5";
-import { rankedSize, boardId, submit, openRanking } from "./ranking.js?v=3";
+import { rankedSize, boardId, submit, openRanking } from "./ranking.js?v=4";
 import { CATALOG, LINKS } from "./catalog.js?v=3";
 
 export const SECTIONS = {
@@ -153,7 +153,13 @@ export function renderHomePage(view) {
     const playNow = button("btn btn-primary", "▶ Play a quiz", () =>
         document.getElementById("play-now").scrollIntoView({ behavior: "smooth" }));
     const actions = el("div", "hero-actions");
-    actions.append(playNow, make);
+    const duel = el("a", "btn btn-duel", "⚔️ Challenge a Friend");
+    duel.href = "#friends";
+    duel.append(el("b", "badge-dot"));
+    duel.lastChild.dataset.badge = "challenge";
+    const find = el("a", "btn btn-secondary", "🔍 Find Players");
+    find.href = "#players";
+    actions.append(playNow, make, duel, find);
     const title = el("h1", "", "Think you know? ");
     title.append(el("em", "", "Prove it."));
     const words = el("div", "vhero-words");
@@ -162,6 +168,7 @@ export function renderHomePage(view) {
     hero.append(words, scene());
     view.replaceChildren(hero, playSection(view));
     view.insertAdjacentHTML("beforeend", HOME_INFO);
+    if (window.vlyneInstallCard) view.append(window.vlyneInstallCard());
 }
 
 // Listed titles whose question bank has a longer name
@@ -372,6 +379,7 @@ export function play(view, quiz, key) {
     const total = quiz.questions.length, picks = [], ends = [];
     let at = 0, timer, saved;
     const began = Date.now();
+    window.dispatchEvent(new CustomEvent("vlyne-started", { detail: quiz.title }));
     // Each difficulty has its own leaderboard
     const level = quiz.levels && quiz.ticked?.length === 1 ? quiz.ticked[0] : null;
     const size = level === null ? null : rankedSize(total, quiz.levels[level].length);
@@ -453,6 +461,8 @@ export function play(view, quiz, key) {
         const rows = quiz.questions.map((q, i) => ({ q: q.q, you: q.options[picks[i]],
             right: q.options[q.answer], why: q.why || q.explanation }));
         countPlay();
+        window.dispatchEvent(new CustomEvent("vlyne-finished", { detail: { title: quiz.title, total: graded ? total : 0,
+            score: graded ? quiz.questions.filter((q, i) => picks[i] === q.answer).length : 0 } }));
         const end = window.VUI.result({ rows, total: graded ? total : 0,
             score: quiz.questions.filter((q, i) => picks[i] === q.answer).length,
             again: quiz.fresh || (() => play(view, quiz, key)) });

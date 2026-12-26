@@ -2,6 +2,7 @@
   "name": "Vlyne by LORDSGARDEN",
   "short_name": "Vlyne",
   "description": "Play quizzes on football, anime, movies and more, or make your own and challenge your friends.",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

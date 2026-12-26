@@ -18,6 +18,7 @@ export const boardId = (title, bank, size) => `${title.toLowerCase().replace(/[^
 export async function submit(board, score, total, secs) {
     const { user, db, f } = await connect();
     if (!user) return "Sign in before your next round to appear on the leaderboard.";
+    if (board) f.setDoc(f.doc(db, "users", user.uid), { boards: { [board]: { title: board.replace(/-\d+-(\d+|all)$/, "").replace(/-/g, " ") } } }, { merge: true }).catch(console.warn);
     const profile = (await f.getDoc(f.doc(db, "users", user.uid))).data() || {};
     const ref = f.doc(db, "boards", board, "entries", user.uid);
     const points = score * 100000 - secs;
@@ -45,21 +46,42 @@ function face(entry, place) {
     return node;
 }
 // The first three stand on a podium
+// Shows the player's latest name and photo, not the copy saved with the score
+async function latest(entries, db, f) {
+    return Promise.all(entries.map(async entry => {
+        try {
+            const p = (await f.getDoc(f.doc(db, "players", entry.uid))).data();
+            return p ? { ...entry, name: p.name, username: p.username, photo: p.photo, level: Math.min(100, Math.floor(Math.sqrt((p.xp || 0) / 25)) + 1) } : entry;
+        } catch { return entry; }
+    }));
+}
+function open(item, entry) {
+    if (!entry.uid) return item;
+    item.tabIndex = 0;
+    item.setAttribute("role", "link");
+    item.classList.add("clickable");
+    // Opens over the leaderboard, so Back returns to it
+    item.onclick = () => import("./social.js?v=1").then(m => m.showProfile(entry.uid))
+        .catch(() => { location.hash = "u/" + entry.uid; });
+    item.onkeydown = event => { if (event.key === "Enter") item.onclick(); };
+    return item;
+}
+const handle = entry => "@" + entry.username + (entry.level ? ` · Lv ${entry.level}` : "");
 function step(entry, place, mine) {
     const item = el("li", `podium-step place-${place}${mine ? " me" : ""}`);
     item.append(el("span", "podium-medal", ["🥇", "🥈", "🥉"][place - 1]), face(entry, place),
-        el("strong", "", entry.name), el("small", "", "@" + entry.username),
+        el("strong", "", entry.name), el("small", "", handle(entry)),
         el("b", "", `${entry.score}/${entry.total}`), el("small", "", time(entry.secs)));
-    return item;
+    return open(item, entry);
 }
 function row(entry, place, mine) {
     const item = el("li", mine ? "rank-row me" : "rank-row");
     const who = el("span", "rank-who");
-    who.append(el("strong", "", entry.name), el("small", "", "@" + entry.username));
+    who.append(el("strong", "", entry.name), el("small", "", handle(entry)));
     const score = el("span", "rank-score", `${entry.score}/${entry.total}`);
     score.append(el("small", "", time(entry.secs)));
     item.append(el("b", "rank-place", `${place}`), face(entry, place), who, score);
-    return item;
+    return open(item, entry);
 }
 
 let shut = null;
@@ -127,15 +149,17 @@ export function openRanking(options) {
         try {
             const { user, db, f } = await connect();
             const entries = f.collection(db, "boards", boardId(title, bank, wanted), "entries");
-            const top = (await f.getDocs(f.query(entries, f.orderBy("points", "desc"), f.limit(20)))).docs;
+            const docs = (await f.getDocs(f.query(entries, f.orderBy("points", "desc"), f.limit(20)))).docs;
+            const top = await latest(docs.map(d => ({ ...d.data(), uid: d.id })), db, f);
             let mine, ahead;
-            if (user && !top.some(d => d.id === user.uid)) {
+            if (user && !top.some(d => d.uid === user.uid)) {
                 mine = (await f.getDoc(f.doc(entries, user.uid))).data();
+                if (mine) [mine] = await latest([{ ...mine, uid: user.uid }], db, f);
                 if (mine) ahead = (await f.getCountFromServer(f.query(entries, f.where("points", ">", mine.points)))).data().count;
             }
             if (shown !== wanted) return;     // another tab was tapped meanwhile
             const podium = el("ol", "podium"), list = el("ol", "rank-list");
-            top.forEach((d, i) => (i < 3 ? podium : list).append((i < 3 ? step : row)(d.data(), i + 1, d.id === user?.uid)));
+            top.forEach((d, i) => (i < 3 ? podium : list).append((i < 3 ? step : row)(d, i + 1, d.uid === user?.uid)));
             if (mine) list.append(row(mine, ahead + 1, true));
             body.replaceChildren(...(top.length ? [podium, list] : [el("p", "rank-note", "No scores yet. Be the first.")]));
             if (!user) body.append(el("p", "rank-note", "Sign in to get your own place."));

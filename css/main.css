@@ -586,3 +586,53 @@ canvas.cf { position: fixed; inset: 0; pointer-events: none; z-index: 99; }
 .about-box .about-foot{text-align:center;font-size:.85rem}.about-foot a{color:#ffc933}
 .about-close{position:sticky;top:0;float:right;width:38px;height:38px;border:0;border-radius:50%;background:#ffc933;color:#25104a;font-weight:700;cursor:pointer;z-index:1}
 @media (max-width:480px){.topbar .top-actions{gap:6px}.about-open{padding:.3rem .6rem;font-size:.8rem}}
+
+/* 9. Players, friends, Inbox, matches, history, install */
+.social, .stack { display: grid; gap: 12px; }
+.social { max-width: 720px; margin: 0 auto; }
+.card-row { display: flex; align-items: center; gap: 10px; padding: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
+.card-row.wrap { flex-wrap: wrap; }
+.card-row.unread { border-color: var(--gold); background: var(--surface-2); }
+.card-row.me { border-color: var(--purple-light); }
+.who { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 200px; }
+.grow { display: grid; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.muted { color: var(--muted); font-size: .85rem; }
+.row-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.row-actions .btn { padding: 7px 14px; font-size: .85rem; }
+.face-pic { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--purple) center / cover; color: #fff; font-weight: 800; }
+.face-pic.small { width: 28px; height: 28px; font-size: .7rem; }
+.face-pic.big { width: 120px; height: 120px; font-size: 2rem; border: 4px solid var(--gold); }
+.tag { padding: 3px 10px; border-radius: 99px; border: 1px solid var(--border); font-size: .8rem; }
+.tag.finished, .tag.playing, .tag.Win { color: var(--green); border-color: var(--green); }
+.tag.left, .tag.disconnected, .tag.declined, .tag.Loss { color: var(--red); border-color: var(--red); }
+.public-card { display: grid; justify-items: center; gap: 10px; padding: 24px; text-align: center; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.level-bar { display: grid; gap: 4px; width: 100%; max-width: 320px; margin: 4px auto; text-align: center; }
+.level-bar progress { width: 100%; height: 10px; accent-color: var(--gold); }
+.social-links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.social-links a { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--surface-2); border: 1px solid var(--border); }
+.brand-icon { display: inline-grid; place-items: center; flex: none; width: 22px; height: 22px; font-size: 18px; }
+.brand-instagram, .brand-tiktok, .brand-whatsapp { background: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+.social-links .brand-instagram, .social-edit .brand-instagram { color: #ff5c8d; }
+.social-links .brand-whatsapp, .social-edit .brand-whatsapp { color: #25d366; }
+.social-links .brand-tiktok, .social-edit .brand-tiktok { color: #fff; }
+.social-edit { display: grid; gap: 10px; border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
+.social-field { display: flex; align-items: end; gap: 8px; }
+.social-field > .brand-icon { margin-bottom: 13px; }
+.social-field label { flex: 1; }
+.social-edit label.check, .social label.check, .checks label { display: flex; align-items: center; gap: 8px; }
+.checks { max-height: 140px; overflow-y: auto; }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.badge { padding: 6px 12px; border-radius: 99px; border: 1px solid var(--border); color: var(--muted); font-size: .85rem; }
+.badge.got { color: var(--text); border-color: var(--gold); }
+.badge-dot[data-count]:not([data-count=""])::after { content: attr(data-count); display: inline-block; min-width: 20px; margin-left: 6px; padding: 0 6px; border-radius: 99px; background: var(--red); color: #25104a; font-size: .75rem; font-weight: 800; }
+.btn-duel { background: var(--gold); border-color: var(--gold); color: #25104a; animation: duel 2s infinite; }
+@keyframes duel { 0% { box-shadow: 0 0 0 0 rgba(229,184,59,.6); } 70% { box-shadow: 0 0 0 12px rgba(229,184,59,0); } 100% { box-shadow: 0 0 0 0 rgba(229,184,59,0); } }
+@media (prefers-reduced-motion: reduce) { .btn-duel { animation: none; } }
+.profile-menu { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.install-card { text-align: center; }
+.install-steps { padding-left: 22px; font-size: 1.05rem; }
+.clickable { cursor: pointer; }
+.suggest .suggest-player { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; padding: 8px 12px; }
+.suggest-player small { margin-left: auto; }
+.auth-box.profile-pop .social p { color: var(--text); font-size: 1rem; }
+.auth-box.profile-pop .social p.muted { color: var(--muted); }

@@ -4,15 +4,15 @@
    Rebuilt Application
 ========================================== */
 
-import { SECTIONS, renderHomePage, renderSection, choose, play, countPlay, ALIASES, chooseOnline } from "./sections.js?v=55";
-import { renderHub, playCategory, hubNames, openCategory } from "./hub.js?v=45";
+import { SECTIONS, renderHomePage, renderSection, choose, play, countPlay, ALIASES, chooseOnline } from "./sections.js?v=56";
+import { renderHub, playCategory, hubNames, openCategory } from "./hub.js?v=46";
 import { BANKS, loadBank } from "./banks/index.js?v=17";
 import { BANK } from "./content.js?v=5";
 import { CATALOG, LINKS } from "./catalog.js?v=3";
 import { ONLINE } from "./online.js?v=5";
 import { cover } from "./covers.js?v=7";
 import { findQuizzes, suggest } from "./search.js?v=1";
-import { rankedSize, boardId, submit, openRanking } from "./ranking.js?v=3";
+import { rankedSize, boardId, submit, openRanking } from "./ranking.js?v=4";
 
 
 /* ==========================================
@@ -560,8 +560,6 @@ function filterExplore(query) {
 
 function renderProfile() {
     const name = getName();
-    let mine = [];
-    try { mine = JSON.parse(localStorage.getItem("vlyne")) || []; } catch {}
     const username = name.toLowerCase().replace(/\s+/g, "");
 
     view.innerHTML = `
@@ -579,7 +577,7 @@ function renderProfile() {
             <div class="profile-details">
                 <h2>${escapeHTML(name)}</h2>
                 <p>@${escapeHTML(username)}</p>
-                <span class="profile-status">New to Vlyne</span>
+                <span class="profile-status">Sign in to build your profile</span>
             </div>
 
             <button class="btn btn-secondary"
@@ -589,23 +587,12 @@ function renderProfile() {
             <button class="btn btn-secondary" data-sign-out>Sign out</button>
         </div>
 
-        <section class="content-section perks">
-            <div><h3>Guest</h3><p>✅ Play quizzes<br>✅ Create and share<br>✅ Dashboards on this device<br>🔒 Profile, avatar, spirit animal<br>🔒 Quizzes saved to an account</p></div>
-            <div><h3>Signed in</h3><p>✅ Everything a guest can do<br>✅ Your own profile page<br>✅ Cartoon avatar and spirit animal<br>✅ Quizzes follow you to other devices</p></div>
-        </section>
-
-        <section class="content-section">
-            ${sectionHeading("Your quizzes", "Open a dashboard to see who answered.")}
-            <div class="stats-grid">
-                <div class="stat-card"><span class="stat-number">${mine.length}</span><span class="stat-label">Created</span></div>
-                <div class="stat-card"><span class="stat-number">${Number(localStorage.getItem("vlyne_played")) || 0}</span><span class="stat-label">Played on this device</span></div>
-            </div>
-            ${mine.map(q => `<div class="my-quiz"><strong>${escapeHTML(q.n)}’s Vlyne</strong>
-                <a class="btn btn-primary" href="#d=${escapeHTML(q.id)}">Dashboard</a>
-                <button class="btn btn-secondary" data-del="${escapeHTML(q.id)}">Remove from my list</button></div>`).join("")
-                || `<p>No quizzes yet. <a href="#new">Create your first one</a>.</p>`}
-            <p class="tiny-note">Not signed in? These are saved only in this browser. Sign in to keep them on your account.</p>
-        </section>
+        <nav class="profile-menu">
+            <a class="btn btn-primary" href="#history">🗂 Personal History</a>
+            <a class="btn btn-secondary" href="#friends">👥 Friends</a>
+            <a class="btn btn-secondary" href="#inbox">✉️ Inbox <b class="badge-dot" data-badge="inbox"></b></a>
+            <a class="btn btn-secondary" href="#players">🔍 Find Players</a>
+        </nav>
     `;
     window.dispatchEvent(new Event("vlyne-profile"));
 }
@@ -850,6 +837,7 @@ function startAnimeQuiz() {
     animeQuizState.review = null;
     animeQuizState.mode = "playing";
     animeQuizState.startedAt = Date.now();
+    window.dispatchEvent(new CustomEvent("vlyne-started", { detail: ANIME_BOARD }));
     animeQuizState.saved = null;
     // Only single-difficulty rounds are ranked
     const only = animeQuizState.settings.difficulties.length === 1 ? animeQuizState.settings.difficulties[0] : null;
@@ -1452,6 +1440,7 @@ function renderAnimeResults() {
     const full = view.firstElementChild;
     full.hidden = true;
     countPlay();
+    window.dispatchEvent(new CustomEvent("vlyne-finished", { detail: { title: ANIME_BOARD, score: correct, total } }));
     view.prepend(window.VUI.result({ score: correct, total, again: startAnimeQuiz,
         review: () => { full.hidden = false; full.scrollIntoView({ behavior: "smooth" }); } }));
 
@@ -1680,6 +1669,9 @@ document.addEventListener("click", event => {
 
 function handleRouting() {
     const hash = window.location.hash.replace("#", "").trim();
+
+    // social.js shows these
+    if (/^(friends|players|inbox|history(\/[a-z]+)?|install|u\/[A-Za-z0-9]+|match\/[A-Za-z0-9]+)$/.test(hash)) return stopAnimeTimer();
 
     // friend.js shows these
     if (/^(new(\/[a-z]{2})?|q=[\w-]+|[a-z0-9]{8}|d=[a-z0-9]{8}(\.[a-z0-9]{8})?)$/.test(hash)) return;

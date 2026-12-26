@@ -176,3 +176,11 @@ Titles marked "Coming Soon" have no question bank yet. Quiz Hub is managed separ
 - Modern Living — Coming Soon
 - Personal Values & Standards — Coming Soon
 - Life Priorities — Coming Soon
+
+## Publishing this version
+1. Firebase console → Firestore Database → Rules: paste `firestore.rules`, then Publish. Do this first.
+2. Upload every file in this folder to GitHub, keeping the folders (`js/`, `js/banks/`, `css/`).
+3. Each player appears in search after opening the new version while signed in.
+4. Player reports are in the `reports` collection in the Firebase console.
+
+New files: `sw.js` (offline), `js/fb.js`, `js/social.js`, `js/match.js`, `js/history.js`, `js/install.js`.
