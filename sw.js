@@ -1,9 +1,9 @@
 /* Offline support. The network always wins, so updates show at once; the saved copy is used when offline. */
 const CACHE = "vlyne-v1";
-const SHELL = ["./", "index.html", "manifest.json", "css/main.css?v=51", "icon-192.png", "icon-512.png",
-    "js/nav.js?v=4", "js/about.js?v=6", "js/quiz-ui.js?v=13", "js/friend.js?v=20", "js/app.js?v=80", "js/streak.js?v=7", "js/install.js?v=4",
-    "js/sections.js?v=68", "js/hub.js?v=58", "js/hub-bank.js?v=4", "js/banks/index.js?v=25", "js/content.js?v=8", "js/catalog.js?v=6",
-    "js/online.js?v=10", "js/covers.js?v=10", "js/search.js?v=4", "js/ranking.js?v=16", "js/auth.js?v=13", "js/profile.js?v=7", "js/social.js?v=13", "js/fb.js?v=4", "js/clock.js?v=4", "js/push.js?v=4", "js/push-config.js?v=4", "js/ring.js?v=4", "js/clock.js?v=4", "js/push.js?v=4", "js/push-config.js?v=4", "js/ring.js?v=4", "js/chat.js?v=7", "js/match.js?v=13", "js/history.js?v=13"];
+const SHELL = ["./", "index.html", "manifest.json", "css/main.css?v=53", "icon-192.png", "icon-512.png",
+    "js/nav.js?v=6", "js/about.js?v=8", "js/quiz-ui.js?v=15", "js/friend.js?v=22", "js/app.js?v=82", "js/streak.js?v=9", "js/install.js?v=6",
+    "js/sections.js?v=70", "js/hub.js?v=60", "js/hub-bank.js?v=6", "js/banks/index.js?v=27", "js/content.js?v=10", "js/catalog.js?v=8",
+    "js/online.js?v=12", "js/covers.js?v=12", "js/search.js?v=6", "js/ranking.js?v=18", "js/auth.js?v=15", "js/profile.js?v=9", "js/social.js?v=15", "js/fb.js?v=6", "js/clock.js?v=6", "js/push.js?v=6", "js/push-config.js?v=6", "js/ring.js?v=6", "js/clock.js?v=6", "js/push.js?v=6", "js/push-config.js?v=6", "js/ring.js?v=6", "js/chat.js?v=9", "js/match.js?v=15", "js/history.js?v=15"];
 self.addEventListener("install", event => {
     self.skipWaiting();
     event.waitUntil(caches.open(CACHE).then(cache => Promise.all(SHELL.map(url => cache.add(url).catch(() => {})))));

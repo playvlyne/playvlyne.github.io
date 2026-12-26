@@ -1,1 +1,1 @@
-export { comedy as default } from "./kdrama-genres.js?v=7";
+export { comedy as default } from "./kdrama-genres.js?v=9";

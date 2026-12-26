@@ -31,10 +31,10 @@ Titles marked "Coming Soon" have no question bank yet. Quiz Hub is managed separ
 - Moral Dilemmas — Playable
 - Love & Relationships — Playable
 - Friendship — Playable
-- Money & Wealth — Coming Soon
-- Life Decisions — Coming Soon
-- Hot Takes — Coming Soon
-- Unpopular Opinions — Coming Soon
+- Money & Wealth — Playable
+- Life Decisions — Playable
+- Hot Takes — Playable
+- Unpopular Opinions — Playable
 - The GOAT Debate — Coming Soon
 - This or That — Playable
 - Family & Loyalty — Coming Soon

@@ -1,8 +1,8 @@
-import { HUB } from "./hub-bank.js?v=4";
-import { el, button, photo, choose, play, chooseOnline } from "./sections.js?v=68";
-import { cover } from "./covers.js?v=10";
-import { ONLINE } from "./online.js?v=10";
-import { loadBank } from "./banks/index.js?v=25";
+import { HUB } from "./hub-bank.js?v=6";
+import { el, button, photo, choose, play, chooseOnline } from "./sections.js?v=70";
+import { cover } from "./covers.js?v=12";
+import { ONLINE } from "./online.js?v=12";
+import { loadBank } from "./banks/index.js?v=27";
 
 // Categories filled by the app's own larger banks: [bank title, size]
 const OWN = { Football: ["Guess the Footballer", 344], Movies: ["The Ultimate Movie Quiz", 486], Geography: ["How Well Do You Know Your World?", 645] };
