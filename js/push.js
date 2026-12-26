@@ -4,12 +4,15 @@ import { auth, fs, ref, me, el, button, toast } from "./fb.js?v=3";
 import { VAPID_KEY, SENDER_URL } from "./push-config.js?v=3";
 
 const possible = () => VAPID_KEY && SENDER_URL && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
-let current = "";
+let current = "", step = "";
 
 async function register() {
     if (!possible() || Notification.permission !== "granted" || !me() || !(await isSupported())) return false;
+    step = "starting the app's background worker";
     const worker = await navigator.serviceWorker.ready;
+    step = "getting this phone's address from Google";
     current = await getToken(getMessaging(auth.app), { vapidKey: VAPID_KEY, serviceWorkerRegistration: worker });
+    step = "saving it in the database";
     if (current) await fs.setDoc(ref("pushTokens", current), { uid: me(), at: fs.serverTimestamp() });
     return !!current;
 }
@@ -17,15 +20,21 @@ export const startPush = () => register().catch(console.warn);
 
 // Permission is only asked when the player taps the button
 export function pushButton() {
-    if (!possible() || Notification.permission === "granted") return el("span");
+    // Stays until this phone is saved, so a failed try can be repeated
+    if (!possible() || current) return el("span");
     if (Notification.permission === "denied") return el("p", "muted", "Notifications are blocked. Allow them for Vlyne in your browser settings.");
+    const box = el("div", "stack"), why = el("p", "muted");
     const ask = button("🔔 Turn on phone notifications", async () => {
         if (await Notification.requestPermission() !== "granted") return;
-        const ok = await register().catch(error => { console.warn(error); return false; });
+        why.textContent = "Turning on...";
+        let reason = "this browser does not support them";
+        const ok = await register().catch(error => { console.warn(error); reason = `failed while ${step}: ${error.code || error.message}`; return false; });
         toast(ok ? "Notifications are on." : "Notifications could not be turned on.");
+        why.textContent = ok ? "" : `Reason: ${reason}`;
         if (ok) ask.remove();
     }, "btn-primary");
-    return ask;
+    box.append(ask, why);
+    return box;
 }
 
 export function showBadge(unread) {
