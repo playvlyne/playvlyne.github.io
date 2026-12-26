@@ -636,3 +636,16 @@ canvas.cf { position: fixed; inset: 0; pointer-events: none; z-index: 99; }
 .suggest-player small { margin-left: auto; }
 .auth-box.profile-pop .social p { color: var(--text); font-size: 1rem; }
 .auth-box.profile-pop .social p.muted { color: var(--muted); }
+
+/* Profile card: whole cover in view, picture on its lower edge, even spacing */
+.profile-card { max-width: 640px; margin: 0 auto 20px; padding: 0 18px 20px; gap: 14px; background: var(--surface); }
+.profile-card::before { content: ""; align-self: stretch; margin: 0 -18px; aspect-ratio: 3 / 1; background: linear-gradient(135deg, var(--a, #ff7a59), var(--b, #c43cbd)); }
+.profile-card:has(.cover)::before { display: none; }
+.profile-card .cover { position: static; flex: none; width: calc(100% + 36px); max-width: none; height: auto; aspect-ratio: 3 / 1; margin: 0 -18px; }
+.profile-card .profile-avatar-large { width: 108px; height: 108px; margin-top: -68px; }
+.profile-details { display: grid; justify-items: center; gap: 8px; }
+.profile-details .social-links { margin: 10px 0 6px; }
+.profile-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.profile-menu { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; padding-top: 14px; border-top: 1px solid var(--border); }
+.profile-menu .btn { padding: 11px 8px; }
+.profile-card ~ .streak { max-width: 640px; margin-left: auto; margin-right: auto; }

@@ -580,19 +580,21 @@ function renderProfile() {
                 <span class="profile-status">Sign in to build your profile</span>
             </div>
 
+            <div class="profile-actions">
             <button class="btn btn-secondary"
                 data-edit-profile>
                 Edit profile
             </button>
             <button class="btn btn-secondary" data-sign-out>Sign out</button>
+            </div>
+            <nav class="profile-menu">
+                <a class="btn btn-primary" href="#history">🗂 Personal History</a>
+                <a class="btn btn-secondary" href="#friends">👥 Friends</a>
+                <a class="btn btn-secondary" href="#inbox">✉️ Inbox <b class="badge-dot" data-badge="inbox"></b></a>
+                <a class="btn btn-secondary" href="#players">🔍 Find Players</a>
+            </nav>
         </div>
 
-        <nav class="profile-menu">
-            <a class="btn btn-primary" href="#history">🗂 Personal History</a>
-            <a class="btn btn-secondary" href="#friends">👥 Friends</a>
-            <a class="btn btn-secondary" href="#inbox">✉️ Inbox <b class="badge-dot" data-badge="inbox"></b></a>
-            <a class="btn btn-secondary" href="#players">🔍 Find Players</a>
-        </nav>
     `;
     window.dispatchEvent(new Event("vlyne-profile"));
 }
