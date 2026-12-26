@@ -151,25 +151,51 @@ service cloud.firestore {
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read']);
     }
 
+    // Used to read the server's clock, so phone clocks do not matter
+    match /users/{uid}/clock/{id} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['at']) && request.resource.data.at == request.time;
+    }
+
+    // Phones that should receive notifications
+    match /pushTokens/{token} {
+      allow read, delete: if request.auth != null && resource.data.uid == request.auth.uid;
+      allow create, update: if request.auth != null && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid','at']);
+    }
+
     // MULTIPLAYER MATCHES: only the players can see them, and they are kept
     match /matches/{id} {
       allow read: if request.auth != null && request.auth.uid in resource.data.players;
       allow create: if request.auth != null
-        && request.resource.data.keys().hasOnly(['host','players','who','title','category','level','questions','at','expires'])
+        && request.resource.data.keys().hasOnly(['host','players','who','title','category','level','count','at','expires'])
         && request.resource.data.host == request.auth.uid
         && request.auth.uid in request.resource.data.players
         && request.resource.data.players.size() >= 2 && request.resource.data.players.size() <= 8
-        && request.resource.data.questions is string && request.resource.data.questions.size() < 100000
+        && request.resource.data.count is int && request.resource.data.count >= 1 && request.resource.data.count <= 5000
         && request.resource.data.at == request.time
         && request.resource.data.expires is timestamp;
+
+      // The questions are kept apart, so lists of matches stay small
+      match /data/{doc} {
+        allow read: if request.auth != null
+          && request.auth.uid in get(/databases/$(db)/documents/matches/$(id)).data.players;
+        allow create: if request.auth != null && doc == 'questions'
+          && getAfter(/databases/$(db)/documents/matches/$(id)).data.host == request.auth.uid
+          && request.resource.data.keys().hasOnly(['list'])
+          && request.resource.data.list is string;
+      }
 
       match /entries/{uid} {
         allow read: if request.auth != null
           && request.auth.uid in get(/databases/$(db)/documents/matches/$(id)).data.players;
+        // An invitation can be answered for 24 hours, by the server's clock
         allow create: if ownEntry()
-          && request.time < get(/databases/$(db)/documents/matches/$(id)).data.expires;
-        // A finished score can never be changed
-        allow update: if ownEntry() && resource.data.status != 'finished';
+          && request.time < get(/databases/$(db)/documents/matches/$(id)).data.at + duration.value(24, 'h');
+        // Play closes after 72 hours. A finished score or a rejection can never be changed
+        allow update: if ownEntry() && resource.data.status != 'finished' && resource.data.status != 'declined'
+          && request.time < get(/databases/$(db)/documents/matches/$(id)).data.at + duration.value(72, 'h');
 
         function ownEntry() {
           let d = request.resource.data;
@@ -177,7 +203,7 @@ service cloud.firestore {
             && uid in get(/databases/$(db)/documents/matches/$(id)).data.players
             && d.keys().hasOnly(['status','score','total','secs','answered','seen'])
             && d.status in ['joined','declined','playing','finished','left']
-            && d.total is int && d.total >= 1 && d.total <= 30
+            && d.total is int && d.total >= 1 && d.total <= 5000
             && d.score is int && d.score >= 0 && d.score <= d.total
             && d.secs is int && d.secs >= 0
             && d.answered is int && d.answered >= 0 && d.answered <= d.total;

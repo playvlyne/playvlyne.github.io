@@ -1,28 +1,39 @@
 /* Challenges, matchmaking and multiplayer matches */
-import { fs, ref, col, rows, millis, me, el, button, toast, face, getPlayer, levelOf, ago } from "./fb.js?v=1";
+import { fs, db, ref, col, rows, millis, me, el, button, toast, face, getPlayer, levelOf, ago } from "./fb.js?v=1";
 import { BANKS, LEVELS, draw, loadBank } from "./banks/index.js?v=18";
-import { record, awardXP, shareActivity } from "./history.js?v=3";
+import { record, awardXP, shareActivity } from "./history.js?v=4";
+import { ONLINE, fetchQuestions } from "./online.js?v=6";
+import { DAY, PLAY, serverNow, syncClock, born, isOpen, isOver, timeLeft, inviteStatus } from "./clock.js?v=1";
 
-const HOURS = 24;
+const MAX_BYTES = 850000;       // a Firestore record holds about 1 MB
 const OPINION = ["Moral Dilemmas: What Would You Do?", "Would You Rather?", "Guess the Flag"];
 const ANIME = "Anime Knowledge Challenge";
 const category = title => title === ANIME ? "Anime" : /k-?drama/i.test(BANKS[title]?.[0] || "") || /k-?drama/i.test(title) ? "K-Drama"
     : /football|messi/i.test(title) ? "Sports" : /movie/i.test(title) ? "Movies" : /world/i.test(title) ? "Geography" : /celeb/i.test(title) ? "Celebrities" : "Knowledge";
-const titles = () => [ANIME, ...Object.keys(BANKS).filter(t => !OPINION.includes(t) && !/would you rather|moral/i.test(t))];
+const titles = () => [...new Set([ANIME, ...Object.keys(BANKS).filter(t => !OPINION.includes(t) && !/would you rather|moral/i.test(t)), ...Object.keys(ONLINE)])];
 
 const shuffle = list => list.map(v => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map(v => v[1]);
-async function questionsFor(title, level, amount) {
+async function questionsFor(title, level, amount, progress) {
+    // amount 0 means every question there is
     if (title === ANIME) {
         const { animeQuestions } = await import("./anime-questions.js?v=2");
         const names = [["easy"], ["medium"], ["hard", "expert", "legendary"]];
-        return shuffle(animeQuestions.filter(q => level === "" || names[level].includes(q.difficulty))).slice(0, amount).map(q => {
+        return shuffle(animeQuestions.filter(q => level === "" || names[level].includes(q.difficulty))).slice(0, amount || undefined).map(q => {
             const options = shuffle(q.options);
             return [q.question, options, options.indexOf(q.options[q.answer])];
         });
     }
+    if (!BANKS[title]) {
+        const all = ["easy", "medium", "hard"];
+        const list = await fetchQuestions(title, amount || 5000, level === "" ? all : [all[level]], progress);
+        return list.map(q => [q.q, q.options, q.answer]);
+    }
     const bank = await loadBank(title);
-    return draw(level === "" ? bank.pool : bank.levels[level], amount).map(q => [q.q, q.options, q.answer]);
+    const pool = level === "" ? bank.pool : bank.levels[level];
+    return draw(pool, amount || pool.length).map(q => [q.q, q.options, q.answer]);
 }
+// Matches made before this change keep their questions on the match itself
+const loadQuestions = async match => JSON.parse(match.questions || (await fs.getDoc(ref("matches", match.id, "data", "questions"))).data().list);
 
 export async function myMatches() {
     const list = rows(await fs.getDocs(fs.query(col("matches"), fs.where("players", "array-contains", me()), fs.limit(200))));
@@ -35,8 +46,8 @@ export function rankEntries(match, entries) {
     const ranked = entries.filter(e => e.status === "finished").map(e => ({ uid: e.id, score: e.score, total: e.total, secs: e.secs }))
         .sort((a, b) => b.score - a.score || a.secs - b.secs);
     ranked.forEach((r, i) => { const p = ranked[i - 1]; r.place = p && p.score === r.score && p.secs === r.secs ? p.place : i + 1; });
-    const expired = millis(match.expires) < Date.now();
-    const complete = expired || match.players.every(p => ["finished", "declined", "left"].includes(by[p]?.status));
+    const open = isOpen(match);
+    const complete = isOver(match) || match.players.every(p => ["finished", "declined", "left"].includes(by[p]?.status) || (!by[p] && !open));
     const top = ranked.filter(r => r.place === 1);
     const winner = complete && ranked.length > 1 && top.length === 1 ? top[0].uid : null;
     const mineRow = ranked.find(r => r.uid === me());
@@ -48,28 +59,37 @@ export const standing = async match => rankEntries(match, rows(await fs.getDocs(
 export const notify = (to, type, about = "") => fs.setDoc(ref("users", to, "inbox", `${type}_${me()}_${about || "x"}`),
     { type, from: me(), match: about, read: false, at: fs.serverTimestamp() });
 
-async function createMatch(opponents, title, level, amount) {
+async function createMatch(opponents, title, level, amount, progress) {
     const uid = me();
+    await syncClock();
     const recent = await myMatches();
-    const open = recent.filter(m => m.host === uid && millis(m.expires) > Date.now());
+    const open = recent.filter(m => m.host === uid && isOpen(m));
     for (const match of open) {
         if (match.title !== title || !opponents.every(o => match.players.includes(o))) continue;
         const s = await standing(match);
         if (!s.complete) { toast("You already have this challenge waiting."); return match.id; }
     }
-    if (open.filter(m => millis(m.at) > Date.now() - 600000).length >= 5) { toast("Too many challenges. Wait a few minutes."); return null; }
-    const questions = await questionsFor(title, level, amount);
+    if (open.filter(m => born(m) > serverNow() - 600000).length >= 5) { toast("Too many challenges. Wait a few minutes."); return null; }
+    let questions;
+    try { questions = await questionsFor(title, level, amount, progress); }
+    catch (error) { console.warn(error); toast("Questions could not load. The question bank may be busy, so try again in a minute."); return null; }
     if (!questions.length) { toast("No questions for that choice."); return null; }
+    if (progress() === false) return null;     // the player closed the window
+    const size = () => new TextEncoder().encode(JSON.stringify(questions)).length;
+    while (size() > MAX_BYTES) questions = questions.slice(0, Math.floor(questions.length * .9));
     const players = [uid, ...opponents];
     const who = {};
     for (const p of players) { const player = await getPlayer(p); who[p] = { name: player.name, username: player.username }; }
     const match = fs.doc(col("matches"));
-    await fs.setDoc(match, { host: uid, players, who, title, category: category(title), level: level === "" ? "Mixed" : LEVELS[level],
-        questions: JSON.stringify(questions), at: fs.serverTimestamp(), expires: fs.Timestamp.fromMillis(Date.now() + HOURS * 3600000) });
+    const batch = fs.writeBatch(db);
+    batch.set(match, { host: uid, players, who, title, category: category(title), level: level === "" ? "Mixed" : LEVELS[level],
+        count: questions.length, at: fs.serverTimestamp(), expires: fs.Timestamp.fromMillis(serverNow() + DAY) });
+    batch.set(ref("matches", match.id, "data", "questions"), { list: JSON.stringify(questions) });
+    await batch.commit();
     await fs.setDoc(ref("matches", match.id, "entries", uid), { status: "joined", score: 0, total: questions.length, secs: 0, answered: 0, seen: Date.now() });
     const failed = [];
     for (const to of opponents) await notify(to, "challenge", match.id).catch(() => failed.push(who[to].name));
-    toast(failed.length ? `${failed.join(", ")} cannot be challenged right now.` : "Challenge sent.");
+    toast(failed.length ? `${failed.join(", ")} cannot be challenged right now.` : `Challenge sent: ${questions.length} questions.`);
     return match.id;
 }
 
@@ -80,7 +100,7 @@ export function openChallenge(target, friends = []) {
     const quiz = el("select"), level = el("select"), amount = el("select");
     quiz.append(...titles().map(t => new Option(`${category(t)} · ${t}`, t)));
     level.append(new Option("Mixed difficulty", ""), ...LEVELS.map((name, i) => new Option(name, i)));
-    amount.append(...[10, 20, 30].map(n => new Option(`${n} questions`, n)));
+    amount.append(...[10, 20, 30, 50, 100, 200, 500].map(n => new Option(`${n} questions`, n)), new Option("All questions", 0));
     const more = el("div", "checks");
     for (const friend of friends.filter(f => f.uid !== target.uid).slice(0, 30)) {
         const label = el("label"), tick = el("input");
@@ -90,11 +110,17 @@ export function openChallenge(target, friends = []) {
     }
     form.append(el("h2", "", `⚔️ Challenge ${target.name}`), quiz, level, amount);
     if (more.children.length) form.append(el("strong", "", "Invite more friends (up to 8 players)"), more);
-    form.append(button("Send challenge", async () => {
+    const note = el("small", "muted");
+    const send = button("Send challenge", async () => {
         const extra = [...more.querySelectorAll(":checked")].map(x => x.value);
-        const id = await createMatch([target.uid, ...extra].slice(0, 7), quiz.value, level.value === "" ? "" : Number(level.value), Number(amount.value));
-        if (id) { box.close(); location.hash = "match/" + id; }
-    }, "btn-primary"), button("Cancel", () => box.close()));
+        send.disabled = true; note.textContent = "Preparing questions...";
+        const progress = n => { if (n) note.textContent = `Loaded ${n} questions. Big sets take a few minutes.`; return box.open; };
+        const id = await createMatch([target.uid, ...extra].slice(0, 7), quiz.value, level.value === "" ? "" : Number(level.value), Number(amount.value), progress)
+            .catch(error => { console.warn(error); toast("Could not send the challenge."); });
+        send.disabled = false; note.textContent = "";
+        if (id && box.open) { box.close(); location.hash = "match/" + id; }
+    }, "btn-primary");
+    form.append(note, send, button("Cancel", () => box.close()));
     form.onsubmit = e => e.preventDefault();
     box.append(form);
     box.onclose = () => box.remove();
@@ -117,9 +143,10 @@ export async function randomOpponent() {
 }
 
 export async function answerChallenge(match, accept) {
-    if (millis(match.expires) < Date.now()) return toast("This challenge has expired.");
+    await syncClock();
+    if (!isOpen(match)) return toast("This challenge has expired.");
     const uid = me();
-    const total = JSON.parse(match.questions).length;
+    const total = match.count ?? JSON.parse(match.questions).length;
     const mine = ref("matches", match.id, "entries", uid);
     if (!(await fs.getDoc(mine)).exists()) {
         await fs.setDoc(mine, { status: accept ? "joined" : "declined", score: 0, total, secs: 0, answered: 0, seen: Date.now() });
@@ -150,8 +177,9 @@ export function renderMatch(box, id) {
             row.href = "#u/" + p.uid;
             const words = el("div", "grow");
             words.append(el("strong", "", p.name + (p.uid === uid ? " (you)" : "")), el("small", "muted", `@${p.username} · Level ${levelOf(p.xp)}`));
-            const state = statusOf(e);
-            row.append(face(p), words, el("span", "tag " + state, state === "playing" ? `playing ${e.answered}/${e.total}` : state));
+            const state = p.uid === match.host ? statusOf(e) : inviteStatus(match, e, statusOf(e));
+            const label = state === "playing" ? `playing ${e.answered}/${e.total}` : state === "pending" ? `pending · ${timeLeft(match)}` : state;
+            row.append(face(p), words, el("span", "tag " + state, label));
             return row;
         }));
     }
@@ -173,10 +201,12 @@ export function renderMatch(box, id) {
         if (playing || closed) return;
         const s = rankEntries(match, entries);
         const mine = s.by[uid];
-        const expired = millis(match.expires) < Date.now();
-        if (mine?.status === "finished" || (s.complete && s.ranked.length && (expired || !mine || mine.status === "declined"))) stage.replaceChildren(...results(s));
-        else if (expired) stage.replaceChildren(el("p", "", "This challenge has expired."));
+        const open = isOpen(match), over = isOver(match);
+        const accepted = match.players.some(p => p !== match.host && s.by[p] && s.by[p].status !== "declined");
+        if (mine?.status === "finished" || (s.complete && s.ranked.length && (over || !mine || mine.status === "declined"))) stage.replaceChildren(...results(s));
+        else if (over || (!open && (!mine || !accepted))) stage.replaceChildren(el("p", "", "This challenge has expired."));
         else if (!mine) stage.replaceChildren(el("p", "", `${match.who[match.host]?.name} challenged you.`),
+            el("p", "muted", `${match.count || ""} questions · ${timeLeft(match)} to answer`),
             button("Accept", () => answerChallenge(match, true), "btn-primary"), button("Reject", async () => { await answerChallenge(match, false); location.hash = "inbox"; }));
         else if (mine.status === "declined") stage.replaceChildren(el("p", "", "You rejected this challenge."));
         else {
@@ -188,7 +218,10 @@ export function renderMatch(box, id) {
         }
     }
     async function start() {
-        const questions = JSON.parse(match.questions);
+        if (isOver(match)) return paintStage();
+        let questions;
+        try { questions = await loadQuestions(match); }
+        catch (error) { console.warn(error); return toast("Questions could not load. Check your connection and try again."); }
         const state = read() || { picks: [], began: Date.now() };
         const keep = () => localStorage.setItem(saveKey, JSON.stringify(state));
         const score = () => state.picks.filter((p, i) => p === questions[i][2]).length;
@@ -237,6 +270,7 @@ export function renderMatch(box, id) {
         if (first || !playing) paintStage();
         first = false;
     };
+    syncClock().then(() => update());
     stops.push(fs.onSnapshot(ref("matches", id), snap => { if (!snap.exists()) return gone(); match = snap.data(); match.id = id; update(); }, gone));
     stops.push(fs.onSnapshot(col("matches", id, "entries"), snap => { entries = rows(snap); update(); }, gone));
     const refresh = setInterval(() => match && entries && paintPeople().catch(console.warn), 20000);

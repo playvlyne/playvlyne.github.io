@@ -652,3 +652,8 @@ canvas.cf { position: fixed; inset: 0; pointer-events: none; z-index: 99; }
 
 /* Flags are shown whole */
 .q-media img.q-exact{transform:none;padding:14px;box-sizing:border-box}
+
+/* Phones: nothing hides under the top bar, and notches are respected */
+@media (max-width: 860px) { .topbar { padding-top: max(10px, env(safe-area-inset-top)); } }
+@media (max-height: 500px) { .topbar { position: static; } }
+.tag.pending { color: var(--gold); } .tag.rejected, .tag.expired { color: #ff8f8f; } .tag.accepted { color: var(--green); }

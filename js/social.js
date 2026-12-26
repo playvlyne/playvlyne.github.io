@@ -1,8 +1,10 @@
 /* Public profiles, friends, player search, Inbox and the pages they live on */
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { auth, fs, ref, col, rows, millis, me, pair, el, button, toast, face, getPlayer, levelOf, levelBar, socialLinks, ago, signIn } from "./fb.js?v=1";
-import { openChallenge, randomOpponent, renderMatch, answerChallenge, notify } from "./match.js?v=3";
-import { renderHistory, record, shareActivity } from "./history.js?v=3";
+import { openChallenge, randomOpponent, renderMatch, answerChallenge, notify, myMatches } from "./match.js?v=4";
+import { renderHistory, record, shareActivity } from "./history.js?v=4";
+import { syncClock, isOpen, timeLeft, inviteStatus } from "./clock.js?v=1";
+import { pushButton, showBadge, startPush } from "./push.js?v=1";
 
 const view = document.getElementById("view");
 const ROUTE = /^(friends|players|inbox|history(\/[a-z]+)?|install|u\/[A-Za-z0-9]+|match\/[A-Za-z0-9]+)$/;
@@ -51,7 +53,8 @@ function badges() {
         node.dataset.count = count || "";
     });
     set("[data-badge=inbox]", unread.length);
-    set("[data-badge=challenge]", unread.filter(n => ["challenge", "accepted", "declined", "result"].includes(n.type)).length);
+    if (ready) showBadge(unread);
+    set("[data-badge=challenge]", unread.filter(n => ["challenge", "accepted", "declined", "result", "expired"].includes(n.type)).length);
 }
 new MutationObserver(badges).observe(view, { childList: true });
 
@@ -213,12 +216,38 @@ export function showProfile(uid) {
 }
 
 const MESSAGES = { request: "sent you a friend request", friend: "accepted your friend request", challenge: "challenged you",
-    accepted: "accepted your challenge", declined: "rejected your challenge", result: "finished your match" };
+    accepted: "accepted your challenge", declined: "rejected your challenge", result: "finished your match",
+    expired: "did not answer your challenge in time" };
+
+// Challenges this player sent, with what each invited player has done
+async function sentChallenges() {
+    const mine = (await myMatches()).filter(m => m.host === me()).slice(0, 8);
+    if (!mine.length) return null;
+    const section = el("div", "stack");
+    section.append(el("h2", "", "Sent challenges"));
+    for (const match of mine) {
+        const entries = Object.fromEntries(rows(await fs.getDocs(col("matches", match.id, "entries"))).map(e => [e.id, e]));
+        const link = el("a", "card-row wrap"), words = el("div", "grow");
+        link.href = "#match/" + match.id;
+        words.append(el("strong", "", match.title));
+        for (const uid of match.players.filter(p => p !== me())) {
+            const state = inviteStatus(match, entries[uid], entries[uid]?.status);
+            const label = state === "pending" ? `Pending · ${timeLeft(match)}` : ["accepted", "rejected", "expired"].includes(state) ? state[0].toUpperCase() + state.slice(1) : `Accepted · ${state}`;
+            words.append(el("small", "muted", `${match.who[uid]?.name || "Player"}: ${label}`));
+        }
+        link.append(words);
+        section.append(link);
+    }
+    return section;
+}
 
 async function inboxPage(box, alive) {
     const list = el("div", "stack");
     box.append(el("h1", "", "Inbox"), button("Mark all as read", () =>
-        Promise.all(inbox.filter(n => !n.read).map(n => fs.updateDoc(ref("users", me(), "inbox", n.id), { read: true })))), list);
+        Promise.all(inbox.filter(n => !n.read).map(n => fs.updateDoc(ref("users", me(), "inbox", n.id), { read: true })))), pushButton(), list);
+    await syncClock();
+    const sent = await sentChallenges().catch(error => { console.warn(error); return null; });
+    if (sent) box.append(sent);
     const items = [];
     for (const n of inbox) {
         if (!(n.type in MESSAGES)) continue;
@@ -241,7 +270,8 @@ async function inboxPage(box, alive) {
                 words.append(el("small", "muted", `${match.title} · ${match.category} · ${match.level}`));
                 const mine = await fs.getDoc(ref("matches", n.match, "entries", me()));
                 if (n.type === "challenge" && !mine.exists()) {
-                    if (millis(match.expires) < Date.now()) words.append(el("small", "muted", "Expired"));
+                    if (isOpen(match)) words.append(el("small", "muted", `Pending · ${timeLeft(match)}`));
+                    if (!isOpen(match)) words.append(el("small", "muted", "Expired"));
                     else acts.append(button("Accept", async () => { await read(); await answerChallenge(match, true); }, "btn-primary"),
                         button("Reject", async () => { await answerChallenge(match, false); await read(); }));
                 } else {
@@ -285,7 +315,7 @@ function route() {
     else if (page === "players") playersPage(box).catch(fail);
     else inboxPage(box, alive).catch(fail);
 }
-addEventListener("hashchange", route);
+addEventListener("hashchange", () => { if (ROUTE.test(location.hash.slice(1))) scrollTo(0, 0); route(); });
 const redraw = (...pages) => { if (pages.includes(location.hash.slice(1))) route(); };
 
 /* ---------- live data ---------- */
@@ -296,6 +326,7 @@ onAuthStateChanged(auth, user => {
     badges();
     route();
     if (!user) return;
+    startPush();
     stops.push(
         fs.onSnapshot(ref("users", user.uid), snap => { if (snap.data()) publish(user, snap.data()); }, console.warn),
         fs.onSnapshot(fs.query(col("friendships"), fs.where("users", "array-contains", user.uid)), snap => {

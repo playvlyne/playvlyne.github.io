@@ -48,17 +48,19 @@ async function fromOpenTdb(filter, amount, levels, progress) {
     while (found.length < amount && left.length) {
         const level = left[turn % left.length];
         const ask = Math.min(size, amount - found.length);
-        const reply = await openTdb(`api.php?amount=${ask}&difficulty=${level}${filter}&encode=url3986&token=${token}`);
+        let reply;
+        try { reply = await openTdb(`api.php?amount=${ask}&difficulty=${level}${filter}&encode=url3986&token=${token}`); }
+        catch (error) { if (found.length) break; throw error; }
         if (reply.response_code === 0) {
             const text = decodeURIComponent;
             found.push(...reply.results.map(x => question(text(x.question), text(x.correct_answer), x.incorrect_answers.map(text))));
-            progress(found.length);
-            turn++;
+            turn++; busy = 0;
+            if (progress(found.length) === false) break;
         } else if (reply.response_code === 1 || reply.response_code === 4) {
             // Fewer left than asked for: ask for less, then drop the level
             if (ask > 1) size = Math.floor(ask / 2);
             else { left.splice(left.indexOf(level), 1); size = 50; }
-        } else if (++busy > 3) throw new Error("Question bank is busy");
+        } else if (++busy > 3) { if (found.length) break; throw new Error("Question bank is busy"); }
     }
     return found;
 }
