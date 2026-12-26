@@ -1,5 +1,5 @@
-import { general as drama } from "./kdrama-stories.js?v=5";
-import { everyRole as roles } from "./kdrama-genres.js?v=6";
+import { general as drama } from "./kdrama-stories.js?v=6";
+import { everyRole as roles } from "./kdrama-genres.js?v=7";
 
 const face = n => [`${n} (actor)`, `${n} (actress)`, n];
 const show = t => [`${t} (South Korean TV series)`, `${t} (TV series)`, t];
@@ -56,7 +56,16 @@ Jin Mu|Jo Jae-yoon|Alchemy of Souls
 Yoon Dae-hyung|Kim Eung-soo|Moon Embracing the Sun
 Cho Hak-ju|Ryu Seung-ryong|Kingdom
 Baek Sung-mi|Cha Ji-yeon|Taxi Driver
-Choi Do-ha|Kim Joo-hun|Big Mouth`);
+Choi Do-ha|Kim Joo-hun|Big Mouth
+Yeon Min-jung|Lee Yoo-ri|Jang Bo-ri Is Here!
+Lee Jae-joon|Choi Won-young|Doctor Prisoner
+Kang Jin-mook|Lee Kyu-hoe|Beyond Evil
+Cha Moon-sook|Lee Hye-young|Lawless Lawyer
+Ahn Oh-joo|Choi Min-soo|Lawless Lawyer
+Imoogi|Lee Tae-ri|Tale of the Nine Tailed
+Sung Yo-han|Kwon Hwa-woon|Mouse
+Jin Sung-joon|Kim Nam-hee|Reborn Rich
+`);
 
 /* friend|friend|drama */
 const F = rows(`
@@ -104,7 +113,15 @@ Gil Ra-im|Im Ah-young|Secret Garden
 Nam Ha-neul|Lee Hong-ran|Doctor Slump
 Yoo Na-bi|Oh Bit-na|Nevertheless
 Hong Seol|Jang Bo-ra|Cheese in the Trap
-Yoon Jin-a|Seo Kyung-sun|Something in the Rain`);
+Yoon Jin-a|Seo Kyung-sun|Something in the Rain
+Yoon Ji-hoo|So Yi-jung|Boys Over Flowers
+Sung Deok-sun|Choi Taek|Reply 1988
+Chae Song-hwa|Kim Jun-wan|Hospital Playlist
+Yang Seok-hyeong|Lee Ik-jun|Hospital Playlist
+Im Ju-kyung|Choi Soo-ah|True Beauty
+Bae Ta-mi|Cha Hyeon|Search: WWW
+Park Sae-ro-yi|Ma Hyun-yi|Itaewon Class
+`);
 
 const col = (list, i) => list.map(r => r[i]);
 const villainsAll = V.flatMap(([who, actor, d], n) => {

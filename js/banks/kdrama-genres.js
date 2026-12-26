@@ -1,5 +1,5 @@
-import { ROLES as MEN } from "./kdrama-actor.js?v=12";
-import { WOMEN } from "./kdrama-people.js?v=5";
+import { ROLES as MEN } from "./kdrama-actor.js?v=13";
+import { WOMEN } from "./kdrama-people.js?v=6";
 
 const set = s => new Set(s.split("|"));
 const SCHOOL = set("Boys Over Flowers|The Heirs|Dream High|Sungkyunkwan Scandal|Reply 1997|Reply 1988|Reply 1994|Extraordinary You|True Beauty|Love Alarm|My ID is Gangnam Beauty|Weightlifting Fairy Kim Bok-joo|Cheese in the Trap|Playful Kiss|Sky Castle|Nevertheless|Twenty-Five Twenty-One|Lovely Runner|Who Are You: School 2015|School 2013|All of Us Are Dead|Moment at Eighteen");
@@ -15,7 +15,10 @@ const wrong = (list, n, banned) => {
 };
 
 // Four question styles for every role. They share one explanation, so a round never asks a role twice
-const build = keep => [MEN, WOMEN].flatMap(list => list.flatMap((r, n) => {
+const fresh = (base, add) => base.concat(add.filter(a => !base.some(b => b.who === a.who && b.drama === a.drama)));
+const MORE_MEN = [{who:"Yoon Ji-hoo",actor:"Kim Hyun-joong",drama:"Boys Over Flowers"},{who:"So Yi-jung",actor:"Kim Bum",drama:"Boys Over Flowers"},{who:"Song Woo-bin",actor:"Kim Joon",drama:"Boys Over Flowers"},{who:"Yoon Chan-young",actor:"Kang Min-hyuk",drama:"The Heirs"},{who:"Lee Hyo-shin",actor:"Kang Ha-neul",drama:"The Heirs"},{who:"Jin-guk",actor:"Ok Taec-yeon",drama:"Dream High"},{who:"Jason",actor:"Jang Wooyoung",drama:"Dream High"},{who:"Baek Kyung",actor:"Lee Jae-wook",drama:"Extraordinary You"},{who:"Kim Jung-hwan",actor:"Ryu Jun-yeol",drama:"Reply 1988"},{who:"Sung Sun-woo",actor:"Ko Kyung-pyo",drama:"Reply 1988"},{who:"Ryu Dong-ryong",actor:"Lee Dong-hwi",drama:"Reply 1988"},{who:"Kang Joon-hee",actor:"Hoya",drama:"Reply 1997"},{who:"Haitai",actor:"Son Ho-jun",drama:"Reply 1994"},{who:"Yeon Woo-young",actor:"Kwak Dong-yeon",drama:"My ID is Gangnam Beauty"},{who:"Yoon Se-won",actor:"Lee Kyu-hyung",drama:"Stranger"},{who:"Seo Dong-jae",actor:"Lee Joon-hyuk",drama:"Stranger"},{who:"Baek Hee-sung",actor:"Kim Ji-hoon",drama:"Flower of Evil"},{who:"Kim Moo-jin",actor:"Seo Hyun-woo",drama:"Flower of Evil"},{who:"Seo Moon-jo",actor:"Lee Dong-wook",drama:"Strangers from Hell"},{who:"Yoon Jong-woo",actor:"Im Si-wan",drama:"Strangers from Hell"},{who:"Kim Beom-joo",actor:"Jang Hyun-sung",drama:"Signal"}];
+const MORE_WOMEN = [{who:"Chu Ga-eul",actor:"Kim So-eun",drama:"Boys Over Flowers"},{who:"Ha Jae-kyung",actor:"Lee Min-jung",drama:"Boys Over Flowers"},{who:"Rachel Yoo",actor:"Kim Ji-won",drama:"The Heirs"},{who:"Lee Bo-na",actor:"Krystal Jung",drama:"The Heirs"},{who:"Yoon Baek-hee",actor:"Ham Eun-jung",drama:"Dream High"},{who:"Kim Pil-sook",actor:"IU",drama:"Dream High"},{who:"Kang Soo-jin",actor:"Park Yoo-na",drama:"True Beauty"},{who:"Yeo Ju-da",actor:"Lee Na-eun",drama:"Extraordinary You"},{who:"Sung Bo-ra",actor:"Ryu Hye-young",drama:"Reply 1988"},{who:"Do Hae-soo",actor:"Jang Hee-jin",drama:"Flower of Evil"}];
+const build = keep => [fresh(MEN, MORE_MEN), fresh(WOMEN, MORE_WOMEN)].flatMap(list => list.flatMap((r, n) => {
     if (!keep(r.drama)) return [];
     const why = `${r.actor} played ${r.who} in ${r.drama}.`;
     const same = list.filter(x => x.drama === r.drama);

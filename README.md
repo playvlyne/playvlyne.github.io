@@ -83,49 +83,46 @@ Titles marked "Coming Soon" have no question bank yet. Quiz Hub is managed separ
 - Guess the Anime Character — Playable
 - Guess the Movie — Playable (online bank)
 - Guess the Song — Playable (online bank)
-- Guess the Cartoon — Coming Soon
-- Guess the Logo — Coming Soon
-- Guess the Country — Coming Soon
-- Guess the Flag — Coming Soon
-- Guess the Football Club — Coming Soon
+- Guess the Cartoon — Playable
+- Guess the Logo — Playable
+- Guess the Country — Playable
+- Guess the Flag — Playable
+- Guess the Football Club — Playable
 - Guess the Video Game — Playable (online bank)
-- Guess the Famous Person — Coming Soon
-- Complete the Lyrics — Coming Soon
-- Finish the Movie Quote — Coming Soon
-- Who Am I? — Coming Soon
+- Guess the Famous Person — Playable
+- Complete the Lyrics — Playable
+- Who Am I? — Playable
 - True or False — Playable (online bank)
-- Fill in the Missing Word — Coming Soon
-- Guess the Year — Coming Soon
-- Emoji Quiz — Coming Soon
-- What's in the Picture? — Coming Soon
-- Guess the Character by Their Eyes — Coming Soon
-- Match the Character to Their Show — Coming Soon
-- Two Truths and a Lie — Coming Soon
-- Complete the Famous Quote — Coming Soon
-- Guess the Brand — Coming Soon
+- Fill in the Missing Word — Playable
+- Guess the Year — Playable
+- What's in the Picture? — Playable
+- Match the Character to Their Show — Playable
+- Two Truths and a Lie — Playable
+- Complete the Famous Quote — Playable
+- Guess the Brand — Playable
 
 ## K-Drama
 
-- Guess the K-Drama — Coming Soon
-- Guess the Korean Actor — Coming Soon
-- Guess the Korean Actress — Coming Soon
-- Guess the Character — Coming Soon
-- How Well Do You Know K-Dramas? — Coming Soon
-- K-Drama True or False — Coming Soon
-- Guess the Drama from Its Plot — Coming Soon
-- Guess the K-Drama Couple — Coming Soon
-- Who Played This Character? — Coming Soon
-- K-Drama Love Stories — Coming Soon
-- Famous K-Drama Villains — Coming Soon
-- K-Drama Best Friends — Coming Soon
-- Guess the Drama by Its Main Cast — Coming Soon
-- Complete the K-Drama Title — Coming Soon
-- K-Drama General Knowledge — Coming Soon
-- Famous K-Drama Characters — Coming Soon
-- K-Drama School Stories — Coming Soon
-- K-Drama Romance Quiz — Coming Soon
-- K-Drama Comedy Quiz — Coming Soon
-- K-Drama Mystery Quiz — Coming Soon
+- Guess the K-Drama — Playable
+- Guess the Korean Actor — Playable
+- Guess the Korean Actress — Playable
+- Guess the Character — Playable
+- How Well Do You Know K-Dramas? — Playable
+- K-Drama True or False — Playable
+- Guess the Drama from Its Plot — Playable
+- Guess the K-Drama Couple — Playable
+- Who Played This Character? — Playable
+- K-Drama Love Stories — Playable
+- Famous K-Drama Villains — Playable
+- K-Drama Best Friends — Playable
+- Guess the Drama by Its Main Cast — Playable
+- Complete the K-Drama Title — Playable
+- K-Drama General Knowledge — Playable
+- Famous K-Drama Characters — Playable
+- K-Drama School Stories — Playable
+- K-Drama Romance Quiz — Playable
+- K-Drama Comedy Quiz — Playable
+- K-Drama Mystery Quiz — Playable
 
 ## Lifestyle
 

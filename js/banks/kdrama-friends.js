@@ -1,1 +1,1 @@
-export { friends as default } from "./kdrama-extra.js?v=4";
+export { friends as default } from "./kdrama-extra.js?v=5";
