@@ -1,12 +1,6 @@
-<<<<<<< HEAD
-import { ROLES as MEN } from "./kdrama-actor.js?v=15";
-import { WOMEN } from "./kdrama-people.js?v=8";
-import GUESS from "./kdrama-guess.js?v=15";
-=======
-import { ROLES as MEN } from "./kdrama-actor.js?v=14";
-import { WOMEN } from "./kdrama-people.js?v=7";
-import GUESS from "./kdrama-guess.js?v=14";
->>>>>>> c7981266703901134b0d2c3b4ccc0c4f167150db
+import { ROLES as MEN } from "./kdrama-actor.js?v=16";
+import { WOMEN } from "./kdrama-people.js?v=9";
+import GUESS from "./kdrama-guess.js?v=16";
 
 const ALL = [...MEN, ...WOMEN];
 const show = t => t === "Goblin" ? ["Guardian: The Lonely and Great God"] : [`${t} (South Korean TV series)`, `${t} (TV series)`, t];

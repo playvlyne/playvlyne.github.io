@@ -4,27 +4,15 @@
    Rebuilt Application
 ========================================== */
 
-<<<<<<< HEAD
-import { SECTIONS, renderHomePage, renderSection, choose, play, countPlay, ALIASES, chooseOnline } from "./sections.js?v=70";
-import { renderHub, playCategory, hubNames, openCategory } from "./hub.js?v=60";
-import { BANKS, loadBank } from "./banks/index.js?v=27";
-import { BANK } from "./content.js?v=10";
-import { CATALOG, LINKS } from "./catalog.js?v=8";
-import { ONLINE } from "./online.js?v=12";
-import { cover } from "./covers.js?v=12";
-import { findQuizzes, suggest } from "./search.js?v=6";
-import { rankedSize, boardId, submit, openRanking } from "./ranking.js?v=18";
-=======
-import { SECTIONS, renderHomePage, renderSection, choose, play, countPlay, ALIASES, chooseOnline } from "./sections.js?v=69";
-import { renderHub, playCategory, hubNames, openCategory } from "./hub.js?v=59";
-import { BANKS, loadBank } from "./banks/index.js?v=26";
-import { BANK } from "./content.js?v=9";
-import { CATALOG, LINKS } from "./catalog.js?v=7";
-import { ONLINE } from "./online.js?v=11";
-import { cover } from "./covers.js?v=11";
-import { findQuizzes, suggest } from "./search.js?v=5";
-import { rankedSize, boardId, submit, openRanking } from "./ranking.js?v=17";
->>>>>>> c7981266703901134b0d2c3b4ccc0c4f167150db
+import { SECTIONS, renderHomePage, renderSection, choose, play, countPlay, ALIASES, chooseOnline } from "./sections.js?v=71";
+import { renderHub, playCategory, hubNames, openCategory } from "./hub.js?v=61";
+import { BANKS, loadBank } from "./banks/index.js?v=28";
+import { BANK } from "./content.js?v=11";
+import { CATALOG, LINKS } from "./catalog.js?v=9";
+import { ONLINE } from "./online.js?v=13";
+import { cover } from "./covers.js?v=13";
+import { findQuizzes, suggest } from "./search.js?v=7";
+import { rankedSize, boardId, submit, openRanking } from "./ranking.js?v=19";
 
 
 /* ==========================================
@@ -146,11 +134,7 @@ let validAnimeQuestions = [];
 
 // The bank is large, so it is only downloaded when someone plays anime
 async function loadAnimeBank() {
-<<<<<<< HEAD
-    const { animeQuestions } = await import("./anime-questions.js?v=7");
-=======
-    const { animeQuestions } = await import("./anime-questions.js?v=6");
->>>>>>> c7981266703901134b0d2c3b4ccc0c4f167150db
+    const { animeQuestions } = await import("./anime-questions.js?v=8");
     validAnimeQuestions = validateAnimeBank(animeQuestions);
 }
 

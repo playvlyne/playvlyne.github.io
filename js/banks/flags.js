@@ -1,10 +1,5 @@
-<<<<<<< HEAD
-import { ATLAS } from "./atlas.js?v=6";
-import { pick } from "./pick.js?v=6";
-=======
-import { ATLAS } from "./atlas.js?v=5";
-import { pick } from "./pick.js?v=5";
->>>>>>> c7981266703901134b0d2c3b4ccc0c4f167150db
+import { ATLAS } from "./atlas.js?v=7";
+import { pick } from "./pick.js?v=7";
 
 // Flags that look almost the same are never offered against each other
 const TWINS = [["Chad", "Romania"], ["Indonesia", "Monaco", "Poland"], ["Ireland", "Ivory Coast"], ["Australia", "New Zealand"], ["Netherlands", "Luxembourg"], ["Guinea", "Mali"], ["Colombia", "Ecuador", "Venezuela"], ["Slovakia", "Slovenia", "Russia"]];

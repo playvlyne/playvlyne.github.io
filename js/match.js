@@ -1,19 +1,10 @@
 /* Challenges, matchmaking and multiplayer matches */
-<<<<<<< HEAD
-import { fs, db, ref, col, rows, millis, me, el, button, toast, face, getPlayer, levelOf, ago } from "./fb.js?v=6";
-import { BANKS, LEVELS, draw, loadBank } from "./banks/index.js?v=27";
-import { ringPhone } from "./ring.js?v=6";
-import { record, awardXP, shareActivity } from "./history.js?v=15";
-import { ONLINE, fetchQuestions } from "./online.js?v=12";
-import { DAY, PLAY, serverNow, syncClock, born, isOpen, isOver, timeLeft, inviteStatus } from "./clock.js?v=6";
-=======
-import { fs, db, ref, col, rows, millis, me, el, button, toast, face, getPlayer, levelOf, ago } from "./fb.js?v=5";
-import { BANKS, LEVELS, draw, loadBank } from "./banks/index.js?v=26";
-import { ringPhone } from "./ring.js?v=5";
-import { record, awardXP, shareActivity } from "./history.js?v=14";
-import { ONLINE, fetchQuestions } from "./online.js?v=11";
-import { DAY, PLAY, serverNow, syncClock, born, isOpen, isOver, timeLeft, inviteStatus } from "./clock.js?v=5";
->>>>>>> c7981266703901134b0d2c3b4ccc0c4f167150db
+import { fs, db, ref, col, rows, millis, me, el, button, toast, face, getPlayer, levelOf, ago } from "./fb.js?v=7";
+import { BANKS, LEVELS, draw, loadBank } from "./banks/index.js?v=28";
+import { ringPhone } from "./ring.js?v=7";
+import { record, awardXP, shareActivity } from "./history.js?v=16";
+import { ONLINE, fetchQuestions } from "./online.js?v=13";
+import { DAY, PLAY, serverNow, syncClock, born, isOpen, isOver, timeLeft, inviteStatus } from "./clock.js?v=7";
 
 const MAX_BYTES = 850000;       // a Firestore record holds about 1 MB
 const OPINION = ["Moral Dilemmas: What Would You Do?", "Would You Rather?", "Guess the Flag", "What's in the Picture?"];
@@ -26,11 +17,7 @@ const shuffle = list => list.map(v => [Math.random(), v]).sort((a, b) => a[0] - 
 async function questionsFor(title, level, amount, progress) {
     // amount 0 means every question there is
     if (title === ANIME) {
-<<<<<<< HEAD
-        const { animeQuestions } = await import("./anime-questions.js?v=7");
-=======
-        const { animeQuestions } = await import("./anime-questions.js?v=6");
->>>>>>> c7981266703901134b0d2c3b4ccc0c4f167150db
+        const { animeQuestions } = await import("./anime-questions.js?v=8");
         const names = [["easy"], ["medium"], ["hard", "expert", "legendary"]];
         return shuffle(animeQuestions.filter(q => level === "" || names[level].includes(q.difficulty))).slice(0, amount || undefined).map(q => {
             const options = shuffle(q.options);

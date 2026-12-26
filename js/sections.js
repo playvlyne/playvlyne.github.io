@@ -1,19 +1,10 @@
 /* Home, the six sections and one player that runs every quiz in content.js */
-<<<<<<< HEAD
-import { cover } from "./covers.js?v=12";
-import { BANK } from "./content.js?v=10";
-import { BANKS, LEVELS, draw, loadBank } from "./banks/index.js?v=27";
-import { ONLINE, CREDIT, fetchQuestions } from "./online.js?v=12";
-import { rankedSize, boardId, submit, openRanking } from "./ranking.js?v=18";
-import { CATALOG, LINKS } from "./catalog.js?v=8";
-=======
-import { cover } from "./covers.js?v=11";
-import { BANK } from "./content.js?v=9";
-import { BANKS, LEVELS, draw, loadBank } from "./banks/index.js?v=26";
-import { ONLINE, CREDIT, fetchQuestions } from "./online.js?v=11";
-import { rankedSize, boardId, submit, openRanking } from "./ranking.js?v=17";
-import { CATALOG, LINKS } from "./catalog.js?v=7";
->>>>>>> c7981266703901134b0d2c3b4ccc0c4f167150db
+import { cover } from "./covers.js?v=13";
+import { BANK } from "./content.js?v=11";
+import { BANKS, LEVELS, draw, loadBank } from "./banks/index.js?v=28";
+import { ONLINE, CREDIT, fetchQuestions } from "./online.js?v=13";
+import { rankedSize, boardId, submit, openRanking } from "./ranking.js?v=19";
+import { CATALOG, LINKS } from "./catalog.js?v=9";
 
 export const SECTIONS = {
     trend: ["🔥", "Trending", "What's popular"],
