@@ -4,15 +4,15 @@
    Rebuilt Application
 ========================================== */
 
-import { SECTIONS, renderHomePage, renderSection, choose, play, countPlay, ALIASES, chooseOnline } from "./sections.js?v=61";
-import { renderHub, playCategory, hubNames, openCategory } from "./hub.js?v=51";
-import { BANKS, loadBank } from "./banks/index.js?v=18";
-import { BANK } from "./content.js?v=5";
-import { CATALOG, LINKS } from "./catalog.js?v=3";
-import { ONLINE } from "./online.js?v=7";
-import { cover } from "./covers.js?v=7";
-import { findQuizzes, suggest } from "./search.js?v=1";
-import { rankedSize, boardId, submit, openRanking } from "./ranking.js?v=9";
+import { SECTIONS, renderHomePage, renderSection, choose, play, countPlay, ALIASES, chooseOnline } from "./sections.js?v=62";
+import { renderHub, playCategory, hubNames, openCategory } from "./hub.js?v=52";
+import { BANKS, loadBank } from "./banks/index.js?v=19";
+import { BANK } from "./content.js?v=6";
+import { CATALOG, LINKS } from "./catalog.js?v=4";
+import { ONLINE } from "./online.js?v=8";
+import { cover } from "./covers.js?v=8";
+import { findQuizzes, suggest } from "./search.js?v=2";
+import { rankedSize, boardId, submit, openRanking } from "./ranking.js?v=10";
 
 
 /* ==========================================
@@ -134,7 +134,7 @@ let validAnimeQuestions = [];
 
 // The bank is large, so it is only downloaded when someone plays anime
 async function loadAnimeBank() {
-    const { animeQuestions } = await import("./anime-questions.js?v=2");
+    const { animeQuestions } = await import("./anime-questions.js?v=3");
     validAnimeQuestions = validateAnimeBank(animeQuestions);
 }
 

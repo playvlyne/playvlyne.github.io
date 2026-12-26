@@ -1,5 +1,5 @@
-import { ROLES as MEN } from "./kdrama-actor.js?v=10";
-import { WOMEN } from "./kdrama-people.js?v=3";
+import { ROLES as MEN } from "./kdrama-actor.js?v=11";
+import { WOMEN } from "./kdrama-people.js?v=4";
 
 const set = s => new Set(s.split("|"));
 const SCHOOL = set("Boys Over Flowers|The Heirs|Dream High|Sungkyunkwan Scandal|Reply 1997|Reply 1988|Reply 1994|Extraordinary You|True Beauty|Love Alarm|My ID is Gangnam Beauty|Weightlifting Fairy Kim Bok-joo|Cheese in the Trap|Playful Kiss|Sky Castle|Nevertheless|Twenty-Five Twenty-One|Lovely Runner|Who Are You: School 2015|School 2013|All of Us Are Dead|Moment at Eighteen");

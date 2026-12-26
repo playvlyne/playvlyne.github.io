@@ -1,6 +1,6 @@
 /* Asks the sender to deliver a notice to the other player's phone. The Inbox works without it. */
-import { auth } from "./fb.js?v=1";
-import { SENDER_URL } from "./push-config.js?v=1";
+import { auth } from "./fb.js?v=2";
+import { SENDER_URL } from "./push-config.js?v=2";
 
 export function ringPhone(to, id) {
     if (!SENDER_URL || !auth.currentUser) return;

@@ -900,7 +900,7 @@
       if (p >= 60) confetti();
       if (!demo && !practice) window.dispatchEvent(new CustomEvent("vlyne-finished", { detail: { title: cn + "’s Vlyne", score: s, total: n } }));
       var info = { f: you, c: cn, s: s, n: n, e: v.e, v: v.t };
-      var wa = h("a", "btn wa", "Send my result");
+      var wa = h("a", "btn wa", "Share results");
       wa.href = "https://wa.me/?text=" + encodeURIComponent(you + " scored " + s + "/" + n + " on " + cn + "\u2019s Vlyne " + v.e + " " + v.t + " Think you can beat me? " + location.href);
       wa.target = "_blank"; wa.rel = "noopener";
       var act = h("div", "actions");

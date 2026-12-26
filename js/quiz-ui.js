@@ -91,7 +91,7 @@
     var name = o.title || "a quiz";
     var text = o.total ? "I scored " + o.score + "/" + o.total + " on " + name + " on Vlyne. Can you beat me?"
       : "I just played " + name + " on Vlyne. Your turn!";
-    return btn(o.total ? "📤 Challenge a friend with my score" : "📤 Send this to a friend", function () { share(text, url); }, "btn-primary q-share");
+    return btn("📤 Share results", function () { share(text, url); }, "btn-primary q-share");
   }
   // o: {score, total, rows:[{q, you, right, why}], again, review}. total 0 means an opinion quiz
   function result(o) {

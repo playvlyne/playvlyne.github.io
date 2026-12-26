@@ -1,1 +1,1 @@
-export { love as default } from "./kdrama-stories.js?v=3";
+export { love as default } from "./kdrama-stories.js?v=4";

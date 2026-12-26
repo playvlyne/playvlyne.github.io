@@ -1,10 +1,10 @@
 /* Public profiles, friends, player search, Inbox and the pages they live on */
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { auth, fs, ref, col, rows, millis, me, pair, el, button, toast, face, getPlayer, levelOf, levelBar, socialLinks, ago, signIn } from "./fb.js?v=1";
-import { openChallenge, randomOpponent, renderMatch, answerChallenge, notify, myMatches } from "./match.js?v=6";
-import { renderHistory, record, shareActivity } from "./history.js?v=6";
-import { syncClock, isOpen, timeLeft, inviteStatus } from "./clock.js?v=1";
-import { pushButton, showBadge, startPush } from "./push.js?v=1";
+import { auth, fs, ref, col, rows, millis, me, pair, el, button, toast, face, getPlayer, levelOf, levelBar, socialLinks, ago, signIn } from "./fb.js?v=2";
+import { openChallenge, randomOpponent, renderMatch, answerChallenge, notify, myMatches } from "./match.js?v=7";
+import { renderHistory, record, shareActivity } from "./history.js?v=7";
+import { syncClock, isOpen, timeLeft, inviteStatus } from "./clock.js?v=2";
+import { pushButton, showBadge, startPush } from "./push.js?v=2";
 
 const view = document.getElementById("view");
 const ROUTE = /^(friends|players|inbox|history(\/[a-z]+)?|install|u\/[A-Za-z0-9]+|match\/[A-Za-z0-9]+)$/;
