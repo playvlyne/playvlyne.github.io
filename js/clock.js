@@ -1,5 +1,9 @@
 /* Challenge timing, measured with the server's clock */
+<<<<<<< HEAD
 import { fs, ref, millis, me } from "./fb.js?v=6";
+=======
+import { fs, ref, millis, me } from "./fb.js?v=5";
+>>>>>>> c7981266703901134b0d2c3b4ccc0c4f167150db
 
 export const DAY = 24 * 3600000;        // time to accept or reject
 export const PLAY = 72 * 3600000;       // time to finish an accepted match

@@ -61,7 +61,11 @@ function open(item, entry) {
     item.setAttribute("role", "link");
     item.classList.add("clickable");
     // Opens over the leaderboard, so Back returns to it
+<<<<<<< HEAD
     item.onclick = () => import("./social.js?v=15").then(m => m.showProfile(entry.uid))
+=======
+    item.onclick = () => import("./social.js?v=14").then(m => m.showProfile(entry.uid))
+>>>>>>> c7981266703901134b0d2c3b4ccc0c4f167150db
         .catch(() => { location.hash = "u/" + entry.uid; });
     item.onkeydown = event => { if (event.key === "Enter") item.onclick(); };
     return item;

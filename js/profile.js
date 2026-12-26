@@ -2,7 +2,11 @@
 import { getApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged, updateProfile } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, doc, getDoc, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+<<<<<<< HEAD
 import { socialLinks, brand, getPlayer, levelBar } from "./fb.js?v=6";
+=======
+import { socialLinks, brand, getPlayer, levelBar } from "./fb.js?v=5";
+>>>>>>> c7981266703901134b0d2c3b4ccc0c4f167150db
 
 const auth = getAuth(getApp());
 const db = getFirestore(getApp());

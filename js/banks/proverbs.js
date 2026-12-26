@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 import { pick } from "./pick.js?v=6";
+=======
+import { pick } from "./pick.js?v=5";
+>>>>>>> c7981266703901134b0d2c3b4ccc0c4f167150db
 
 /* proverb with a blank|missing word */
 const LIST = `

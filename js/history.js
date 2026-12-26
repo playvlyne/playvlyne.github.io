@@ -1,6 +1,11 @@
 /* Personal History, XP and achievements */
+<<<<<<< HEAD
 import { auth, fs, ref, col, rows, millis, me, el, button, face, getPlayer, levelBar, levelOf, ago, signIn } from "./fb.js?v=6";
 import { myMatches, standing } from "./match.js?v=15";
+=======
+import { auth, fs, ref, col, rows, millis, me, el, button, face, getPlayer, levelBar, levelOf, ago, signIn } from "./fb.js?v=5";
+import { myMatches, standing } from "./match.js?v=14";
+>>>>>>> c7981266703901134b0d2c3b4ccc0c4f167150db
 
 const today = () => new Date().toISOString().slice(0, 10);
 const slug = t => String(t).toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 60) || "quiz";
