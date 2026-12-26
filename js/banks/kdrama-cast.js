@@ -1,1 +1,1 @@
-export { mainCast as default } from "./kdrama-more.js?v=5";
+export { mainCast as default } from "./kdrama-more.js?v=6";

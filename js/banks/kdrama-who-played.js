@@ -1,1 +1,1 @@
-export { whoPlayed as default } from "./kdrama-people.js?v=6";
+export { whoPlayed as default } from "./kdrama-people.js?v=7";
