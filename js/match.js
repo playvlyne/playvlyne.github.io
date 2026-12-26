@@ -1,8 +1,9 @@
 /* Challenges, matchmaking and multiplayer matches */
 import { fs, db, ref, col, rows, millis, me, el, button, toast, face, getPlayer, levelOf, ago } from "./fb.js?v=1";
 import { BANKS, LEVELS, draw, loadBank } from "./banks/index.js?v=18";
-import { record, awardXP, shareActivity } from "./history.js?v=4";
-import { ONLINE, fetchQuestions } from "./online.js?v=6";
+import { ringPhone } from "./ring.js?v=1";
+import { record, awardXP, shareActivity } from "./history.js?v=5";
+import { ONLINE, fetchQuestions } from "./online.js?v=7";
 import { DAY, PLAY, serverNow, syncClock, born, isOpen, isOver, timeLeft, inviteStatus } from "./clock.js?v=1";
 
 const MAX_BYTES = 850000;       // a Firestore record holds about 1 MB
@@ -56,8 +57,11 @@ export function rankEntries(match, entries) {
 }
 export const standing = async match => rankEntries(match, rows(await fs.getDocs(col("matches", match.id, "entries"))));
 
-export const notify = (to, type, about = "") => fs.setDoc(ref("users", to, "inbox", `${type}_${me()}_${about || "x"}`),
-    { type, from: me(), match: about, read: false, at: fs.serverTimestamp() });
+export async function notify(to, type, about = "") {
+    const id = `${type}_${me()}_${about || "x"}`;
+    await fs.setDoc(ref("users", to, "inbox", id), { type, from: me(), match: about, read: false, at: fs.serverTimestamp() });
+    ringPhone(to, id);
+}
 
 async function createMatch(opponents, title, level, amount, progress) {
     const uid = me();
@@ -85,6 +89,8 @@ async function createMatch(opponents, title, level, amount, progress) {
     batch.set(match, { host: uid, players, who, title, category: category(title), level: level === "" ? "Mixed" : LEVELS[level],
         count: questions.length, at: fs.serverTimestamp(), expires: fs.Timestamp.fromMillis(serverNow() + DAY) });
     batch.set(ref("matches", match.id, "data", "questions"), { list: JSON.stringify(questions) });
+    // The sender reads this list to find invitations nobody answered
+    batch.set(ref("pending", match.id), { at: fs.serverTimestamp() });
     await batch.commit();
     await fs.setDoc(ref("matches", match.id, "entries", uid), { status: "joined", score: 0, total: questions.length, secs: 0, answered: 0, seen: Date.now() });
     const failed = [];

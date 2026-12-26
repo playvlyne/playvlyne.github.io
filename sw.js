@@ -1,9 +1,9 @@
 /* Offline support. The network always wins, so updates show at once; the saved copy is used when offline. */
 const CACHE = "vlyne-v1";
 const SHELL = ["./", "index.html", "manifest.json", "css/main.css?v=47", "icon-192.png", "icon-512.png",
-    "js/nav.js?v=1", "js/about.js?v=3", "js/quiz-ui.js?v=8", "js/friend.js?v=17", "js/app.js?v=71", "js/streak.js?v=3", "js/install.js?v=1",
-    "js/sections.js?v=59", "js/hub.js?v=49", "js/hub-bank.js?v=1", "js/banks/index.js?v=18", "js/content.js?v=5", "js/catalog.js?v=3",
-    "js/online.js?v=6", "js/covers.js?v=7", "js/search.js?v=1", "js/ranking.js?v=7", "js/auth.js?v=10", "js/profile.js?v=4", "js/social.js?v=4", "js/fb.js?v=1", "js/clock.js?v=1", "js/push.js?v=1", "js/match.js?v=4", "js/history.js?v=4"];
+    "js/nav.js?v=1", "js/about.js?v=3", "js/quiz-ui.js?v=8", "js/friend.js?v=17", "js/app.js?v=72", "js/streak.js?v=3", "js/install.js?v=1",
+    "js/sections.js?v=60", "js/hub.js?v=50", "js/hub-bank.js?v=1", "js/banks/index.js?v=18", "js/content.js?v=5", "js/catalog.js?v=3",
+    "js/online.js?v=7", "js/covers.js?v=7", "js/search.js?v=1", "js/ranking.js?v=8", "js/auth.js?v=10", "js/profile.js?v=4", "js/social.js?v=5", "js/fb.js?v=1", "js/clock.js?v=1", "js/push.js?v=1", "js/push-config.js?v=1", "js/ring.js?v=1", "js/clock.js?v=1", "js/push.js?v=1", "js/push-config.js?v=1", "js/ring.js?v=1", "js/match.js?v=5", "js/history.js?v=5"];
 self.addEventListener("install", event => {
     self.skipWaiting();
     event.waitUntil(caches.open(CACHE).then(cache => Promise.all(SHELL.map(url => cache.add(url).catch(() => {})))));
@@ -23,7 +23,7 @@ self.addEventListener("fetch", event => {
     }).catch(async () => (await caches.match(event.request)) || (event.request.mode === "navigate" ? caches.match("index.html") : Response.error())));
 });
 
-/* Phone notifications, sent by functions/index.js */
+/* Phone notifications, sent by cloudflare/worker.js */
 self.addEventListener("push", event => {
     const note = event.data?.json()?.data;
     if (!note) return;

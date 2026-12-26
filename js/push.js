@@ -1,11 +1,9 @@
 /* Phone notifications and the number on the app icon */
 import { getMessaging, getToken, deleteToken, isSupported } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js";
 import { auth, fs, ref, me, el, button, toast } from "./fb.js?v=1";
+import { VAPID_KEY, SENDER_URL } from "./push-config.js?v=1";
 
-// Firebase console > Project settings > Cloud Messaging > Web Push certificates > Key pair
-const VAPID_KEY = "";
-
-const possible = () => VAPID_KEY && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+const possible = () => VAPID_KEY && SENDER_URL && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
 let current = "";
 
 async function register() {

@@ -2,8 +2,8 @@
 import { cover } from "./covers.js?v=7";
 import { BANK } from "./content.js?v=5";
 import { BANKS, LEVELS, draw, loadBank } from "./banks/index.js?v=18";
-import { ONLINE, CREDIT, fetchQuestions } from "./online.js?v=6";
-import { rankedSize, boardId, submit, openRanking } from "./ranking.js?v=7";
+import { ONLINE, CREDIT, fetchQuestions } from "./online.js?v=7";
+import { rankedSize, boardId, submit, openRanking } from "./ranking.js?v=8";
 import { CATALOG, LINKS } from "./catalog.js?v=3";
 
 export const SECTIONS = {

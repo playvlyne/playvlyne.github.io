@@ -165,6 +165,13 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['uid','at']);
     }
 
+    // New challenges, waiting for the sender's 24-hour check
+    match /pending/{id} {
+      allow create: if request.auth != null
+        && getAfter(/databases/$(db)/documents/matches/$(id)).data.host == request.auth.uid
+        && request.resource.data.keys().hasOnly(['at']) && request.resource.data.at == request.time;
+    }
+
     // MULTIPLAYER MATCHES: only the players can see them, and they are kept
     match /matches/{id} {
       allow read: if request.auth != null && request.auth.uid in resource.data.players;

@@ -1,33 +1,31 @@
-# Setting up the new features
+# Phone notifications with Cloudflare (free, no card)
 
-Do these in order. Steps 1 and 2 need no payment.
+First upload the new website files and publish `firestore.rules` in Firebase. A computer makes this easier.
 
-## 1. Database rules (needed for challenges to work at all)
-Firebase console > Firestore Database > Rules. Replace everything with the contents of `firestore.rules`, then Publish.
-Upload the new website files at the same time, because old files and new rules do not match.
+## 1. Make the Worker
+1. Sign up at https://dash.cloudflare.com (free).
+2. Go to Workers & Pages > Create > Worker. Name it `vlyne-push` and Deploy.
+3. Choose Edit code. Delete everything there, paste all of `cloudflare/worker.js`, then Deploy.
 
-## 2. Notification key
-Firebase console > Project settings > Cloud Messaging > Web Push certificates > Generate key pair.
-Copy the long public key into `js/push.js`, between the quotes in `const VAPID_KEY = "";`, then upload that file.
-Until you do this, the notification button stays hidden.
+## 2. Get the private Firebase key
+Firebase console > Project settings > Service accounts > Generate new private key.
+A file downloads. It gives full control of your database:
+never send it to anyone, never put it on GitHub, and delete the file after step 3.
 
-## 3. Upgrade to Blaze
-Firebase console > Upgrade. Then set a budget alert so you hear about any charges early.
-An alert warns you; it does not stop spending.
+## 3. Give it to Cloudflare
+Open the Worker > Settings > Variables and Secrets > Add.
+Type: Secret. Name: `SERVICE_ACCOUNT`. Value: open the downloaded file, copy everything, paste. Deploy.
 
-## 4. Deploy the sender
-1. Open https://shell.cloud.google.com in your browser and sign in with your Firebase account.
-2. Upload the zip (menu with three dots > Upload).
-3. Run these one at a time:
+## 4. Add the timer
+Worker > Settings > Triggers > Cron Triggers > Add. Choose every 15 minutes (`*/15 * * * *`).
 
-       unzip vlyne-complete.zip -d vlyne
-       cd vlyne/functions && npm install && cd ..
-       firebase login --no-localhost
-       firebase deploy --only functions --project vlyne-3e07c
+## 5. Connect the website
+Copy the Worker's address (it ends in `.workers.dev`).
+On GitHub, open `js/push-config.js`, tap the pencil, put the address between the quotes after `SENDER_URL =`, and commit.
+Do not add a `/` at the end.
 
-If it asks to enable APIs, say yes. The first try can fail while they switch on; wait a few minutes and run the last line again.
-If it complains about a region, note your database location (Firestore Database page) and ask for help with that message.
+## 6. Test with two accounts
+Wait about 10 minutes and reopen Vlyne. On iPhone, add it to the Home Screen first and open it from there.
+On the second phone: Inbox > Turn on phone notifications. Then send it a challenge.
 
-## 5. Test with two phones
-On iPhone, add Vlyne to the Home Screen first and open it from there (iOS 16.4 or later).
-Sign in, open Inbox, tap "Turn on phone notifications", then send a challenge from the other phone.
+Already uploaded a `functions` folder or `firebase.json`? You can delete both; they are no longer used.
