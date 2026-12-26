@@ -1,1 +1,1 @@
-export { plot as default } from "./kdrama-more.js?v=3";
+export { plot as default } from "./kdrama-more.js?v=4";

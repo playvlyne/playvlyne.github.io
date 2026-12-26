@@ -1,1 +1,1 @@
-export { mystery as default } from "./kdrama-genres.js?v=5";
+export { mystery as default } from "./kdrama-genres.js?v=6";

@@ -81,7 +81,7 @@ service cloud.firestore {
           && d.instagram is string && d.instagram.size() <= 30
           && d.tiktok is string && d.tiktok.size() <= 30
           && d.website is string && d.website.size() <= 100
-          && d.whatsapp is string && d.whatsapp.size() <= 15
+          && d.get('whatsapp', '') == ''
           && d.keys is list && d.keys.size() <= 500
           && d.listed is bool && d.challenges is bool && d.showActivity is bool && d.open is bool
           && d.xp is int
@@ -108,6 +108,27 @@ service cloud.firestore {
         && resource.data.status == 'pending' && request.resource.data.status == 'accepted'
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']);
       allow delete: if request.auth != null && request.auth.uid in resource.data.users;
+    }
+
+    // CHAT: only the two players, and only while they are friends
+    match /chats/{chat}/messages/{id} {
+      function friends() {
+        return request.auth != null && request.auth.uid in chat.split('_')
+          && exists(/databases/$(db)/documents/friendships/$(chat))
+          && get(/databases/$(db)/documents/friendships/$(chat)).data.status == 'accepted';
+      }
+      function notBlocked() {
+        return !exists(/databases/$(db)/documents/users/$(chat.split('_')[0])/blocked/$(chat.split('_')[1]))
+          && !exists(/databases/$(db)/documents/users/$(chat.split('_')[1])/blocked/$(chat.split('_')[0]));
+      }
+      allow read: if friends();
+      allow create: if friends() && notBlocked()
+        && request.resource.data.keys().hasOnly(['from','text','at'])
+        && request.resource.data.from == request.auth.uid
+        && request.resource.data.text is string
+        && request.resource.data.text.size() >= 1 && request.resource.data.text.size() <= 500
+        && request.resource.data.at == request.time;
+      allow delete: if friends() && resource.data.from == request.auth.uid;
     }
 
     // PERSONAL: history, Inbox, blocked players and activity
@@ -138,11 +159,16 @@ service cloud.firestore {
       allow create: if request.auth != null && request.auth.uid != uid
         && request.resource.data.keys().hasOnly(['type','from','match','read','at'])
         && request.resource.data.from == request.auth.uid
-        && request.resource.data.type in ['request','friend','challenge','accepted','declined','result']
+        && request.resource.data.type in ['request','friend','challenge','accepted','declined','result','message']
         && request.resource.data.match is string && request.resource.data.match.size() <= 40
         && id == request.resource.data.type + '_' + request.auth.uid + '_'
                  + (request.resource.data.match == '' ? 'x' : request.resource.data.match)
         && request.resource.data.read == false
+        && (request.resource.data.type != 'message'
+            || (exists(/databases/$(db)/documents/friendships/$(request.auth.uid + '_' + uid))
+                && get(/databases/$(db)/documents/friendships/$(request.auth.uid + '_' + uid)).data.status == 'accepted')
+            || (exists(/databases/$(db)/documents/friendships/$(uid + '_' + request.auth.uid))
+                && get(/databases/$(db)/documents/friendships/$(uid + '_' + request.auth.uid)).data.status == 'accepted'))
         && request.resource.data.at == request.time
         && !exists(/databases/$(db)/documents/users/$(uid)/blocked/$(request.auth.uid))
         && (request.resource.data.type != 'challenge'

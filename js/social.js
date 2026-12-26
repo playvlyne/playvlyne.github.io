@@ -1,13 +1,14 @@
 /* Public profiles, friends, player search, Inbox and the pages they live on */
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { auth, fs, ref, col, rows, millis, me, pair, el, button, toast, face, getPlayer, levelOf, levelBar, socialLinks, ago, signIn } from "./fb.js?v=2";
-import { openChallenge, randomOpponent, renderMatch, answerChallenge, notify, myMatches } from "./match.js?v=7";
-import { renderHistory, record, shareActivity } from "./history.js?v=7";
-import { syncClock, isOpen, timeLeft, inviteStatus } from "./clock.js?v=2";
-import { pushButton, showBadge, startPush } from "./push.js?v=2";
+import { auth, fs, ref, col, rows, millis, me, pair, el, button, toast, face, getPlayer, levelOf, levelBar, socialLinks, ago, signIn } from "./fb.js?v=3";
+import { openChallenge, randomOpponent, renderMatch, answerChallenge, notify, myMatches } from "./match.js?v=8";
+import { renderHistory, record, shareActivity } from "./history.js?v=8";
+import { syncClock, isOpen, timeLeft, inviteStatus } from "./clock.js?v=3";
+import { renderChat } from "./chat.js?v=2";
+import { pushButton, showBadge, startPush } from "./push.js?v=3";
 
 const view = document.getElementById("view");
-const ROUTE = /^(friends|players|inbox|history(\/[a-z]+)?|install|u\/[A-Za-z0-9]+|match\/[A-Za-z0-9]+)$/;
+const ROUTE = /^(friends|players|inbox|history(\/[a-z]+)?|install|u\/[A-Za-z0-9]+|match\/[A-Za-z0-9]+|chat\/[A-Za-z0-9]+)$/;
 let ships = [], inbox = [], stops = [], leave = null, turn = 0, ready = false;
 
 /* ---------- public profile ---------- */
@@ -24,6 +25,8 @@ let publishing = Promise.resolve();
 function publish(user, data) {
     publishing = publishing.then(async () => {
         if (!data.username) return;
+        // Profiles no longer hold phone numbers: erase any saved earlier
+        if (data.whatsapp !== undefined) await fs.updateDoc(ref("users", user.uid), { whatsapp: fs.deleteField() }).catch(console.warn);
         const target = ref("players", user.uid);
         const old = (await fs.getDoc(target)).data();
         const name = String(data.name || user.displayName || "Player").slice(0, 40);
@@ -34,7 +37,7 @@ function publish(user, data) {
         const next = {
             name, username: data.username, photo: photo.length < 60000 ? photo : "",
             bio: pick("bio", 160), location: pick("location", 40), instagram: pick("instagram", 30), tiktok: pick("tiktok", 30),
-            website: pick("website", 100), whatsapp: pick("whatsapp", 15), mood: pick("mood", 20), animal: pick("animal", 30),
+            website: pick("website", 100), whatsapp: "", mood: pick("mood", 20), animal: pick("animal", 30),
             listed: data.listed !== false, challenges: data.challenges !== false, showActivity: data.showActivity !== false,
             keys: data.listed === false ? [] : searchKeys(data.username, name)
         };
@@ -82,7 +85,11 @@ function actions(player) {
     if (!me() || player.uid === me()) return box;
     const ship = shipWith(player.uid);
     if (!ship) box.append(button("＋ Add friend", () => addFriend(player.uid)));
-    else if (ship.status === "accepted") box.append(el("span", "tag finished", "Friends"));
+    else if (ship.status === "accepted") {
+        const talk = el("a", "btn btn-secondary", "💬 Message");
+        talk.href = "#chat/" + player.uid;
+        box.append(el("span", "tag finished", "Friends"), talk);
+    }
     else if (ship.from === me()) box.append(button("Cancel request", () => unfriend(player.uid)));
     else box.append(button("Accept", () => accept(player.uid), "btn-primary"), button("Decline", () => unfriend(player.uid)));
     if (player.challenges !== false) box.append(button("⚔️ Challenge", async () => openChallenge(player, await friends()), "btn-primary"));
@@ -217,7 +224,7 @@ export function showProfile(uid) {
 
 const MESSAGES = { request: "sent you a friend request", friend: "accepted your friend request", challenge: "challenged you",
     accepted: "accepted your challenge", declined: "rejected your challenge", result: "finished your match",
-    expired: "did not answer your challenge in time" };
+    expired: "did not answer your challenge in time", message: "sent you a message" };
 
 // Challenges this player sent, with what each invited player has done
 async function sentChallenges() {
@@ -263,6 +270,11 @@ async function inboxPage(box, alive) {
         if (n.type === "request" && shipWith(n.from)?.status === "pending")
             acts.append(button("Accept", async () => { await accept(n.from); await read(); }, "btn-primary"),
                 button("Decline", async () => { await unfriend(n.from); await read(); }));
+        if (n.type === "message") {
+            const talk = el("a", "btn btn-primary", "Open chat");
+            talk.href = "#chat/" + n.from;
+            acts.append(talk);
+        }
         if (n.match) {
             const match = (await fs.getDoc(ref("matches", n.match)).catch(() => null))?.data();
             if (match) {
@@ -290,6 +302,9 @@ async function inboxPage(box, alive) {
     if (alive()) list.replaceChildren(...(items.length ? items : [el("p", "", "Nothing here yet.")]));
 }
 
+// The notice for a chat goes away once the chat is open, so the next message can raise a new one
+const clearNotice = from => { if (inbox.some(n => n.type === "message" && n.from === from)) fs.deleteDoc(ref("users", me(), "inbox", `message_${from}_x`)).catch(console.warn); };
+
 /* ---------- routing ---------- */
 function route() {
     const hash = location.hash.slice(1);
@@ -309,6 +324,7 @@ function route() {
         return box.append(el("h1", "", "Sign in to continue"), el("p", "", "Friends, challenges and your Inbox need an account."), button("Sign in", signIn, "btn-primary"));
     const fail = error => { console.warn(error); if (alive()) box.append(el("p", "", "This page could not load. Check your connection and try again.")); };
     if (page === "match") leave = renderMatch(box, arg);
+    else if (page === "chat") { clearNotice(arg); leave = renderChat(box, arg, shipWith(arg)?.status === "accepted"); }
     else if (page === "history") renderHistory(box, arg, alive).catch(fail);
     else if (page === "u") profilePage(box, arg, alive).catch(fail);
     else if (page === "friends") friendsPage(box, alive).catch(fail);
@@ -332,10 +348,12 @@ onAuthStateChanged(auth, user => {
         fs.onSnapshot(fs.query(col("friendships"), fs.where("users", "array-contains", user.uid)), snap => {
             ships = rows(snap);
             redraw("friends");
+            if (location.hash.startsWith("#chat/")) route();
         }, console.warn),
         fs.onSnapshot(fs.query(col("users", user.uid, "inbox"), fs.orderBy("at", "desc"), fs.limit(50)), snap => {
             inbox = rows(snap);
             badges();
+            if (location.hash.startsWith("#chat/")) clearNotice(location.hash.slice(6));
             // Redraw once per burst of changes
             clearTimeout(waiting);
             waiting = setTimeout(() => redraw("inbox"), 150);

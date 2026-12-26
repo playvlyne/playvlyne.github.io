@@ -1,4 +1,4 @@
-import DATA from "./kdrama-guess.js?v=11";
+import DATA from "./kdrama-guess.js?v=12";
 
 const LOVE = new Set("Crash Landing on You|Goblin|My Love from the Star|Descendants of the Sun|The Heirs|The Legend of the Blue Sea|Secret Garden|Queen of Tears|What's Wrong with Secretary Kim|Business Proposal|Her Private Life|Touch Your Heart|Love in the Moonlight|Encounter|Something in the Rain|One Spring Night|Hometown Cha-Cha-Cha|Lovely Runner|My Demon|King the Land|True Beauty|Nevertheless|Romance Is a Bonus Book|Because This Is My First Life|She Was Pretty|Fight for My Way|Coffee Prince|My Girlfriend Is a Gumiho|Oh My Venus|Master's Sun|The Red Sleeve|Our Beloved Summer|Twenty-Five Twenty-One|Start-Up|Love Alarm|Doctor Slump|Love Next Door|Destined with You|Doom at Your Service|Hotel del Luna|Winter Sonata|Stairway to Heaven|Autumn in My Heart|See You in My 19th Life|Welcome to Samdal-ri|Forecasting Love and Weather|Boys Over Flowers|Angel's Last Mission: Love".split("|"));
 const face = name => [`${name} (actor)`, `${name} (actress)`, name];

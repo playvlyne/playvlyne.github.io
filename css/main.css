@@ -674,3 +674,14 @@ canvas.cf { position: fixed; inset: 0; pointer-events: none; z-index: 99; }
   .sidebar { width: min(264px, 82vw); }
   .sidebar .nav-item { padding: 5px 8px; }
 }
+
+/* Chat between friends */
+.chat-head { display: flex; align-items: center; gap: 10px; }
+.chat-list { display: flex; flex-direction: column; gap: 8px; height: 50dvh; overflow-y: auto; margin: 12px 0; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.msg { align-self: flex-start; max-width: 80%; padding: 8px 12px; border-radius: 14px; background: var(--surface-2); overflow-wrap: anywhere; }
+.msg.mine { align-self: flex-end; background: #6426c9; color: #fff; }
+.msg p { margin: 0; white-space: pre-wrap; }
+.msg small { opacity: .7; font-size: .7rem; margin-right: 8px; }
+.msg .link { font-size: .7rem; color: inherit; opacity: .8; }
+.chat-form { display: flex; gap: 8px; }
+.chat-form input { flex: 1; min-width: 0; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font: inherit; }

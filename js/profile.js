@@ -2,7 +2,7 @@
 import { getApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged, updateProfile } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, doc, getDoc, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import { socialLinks, brand, getPlayer, levelBar } from "./fb.js?v=2";
+import { socialLinks, brand, getPlayer, levelBar } from "./fb.js?v=3";
 
 const auth = getAuth(getApp());
 const db = getFirestore(getApp());
@@ -41,9 +41,8 @@ box.innerHTML = `
     <fieldset class="social-edit"><legend>Social media</legend>
       <div class="social-field" data-brand="instagram"><label>Instagram<input name="instagram" maxlength="100" placeholder="Username or profile link"></label><button type="button" class="link" data-clear="instagram" aria-label="Remove Instagram">✕</button></div>
       <div class="social-field" data-brand="tiktok"><label>TikTok<input name="tiktok" maxlength="100" placeholder="Username or profile link"></label><button type="button" class="link" data-clear="tiktok" aria-label="Remove TikTok">✕</button></div>
-      <div class="social-field" data-brand="whatsapp"><label>WhatsApp<input name="whatsapp" maxlength="20" inputmode="tel" placeholder="2348012345678"></label><button type="button" class="link" data-clear="whatsapp" aria-label="Remove WhatsApp">✕</button></div>
       <div class="social-field" data-brand="website"><label>Website<input name="website" maxlength="100" inputmode="url" placeholder="https://"></label><button type="button" class="link" data-clear="website" aria-label="Remove Website">✕</button></div>
-      <small>Anyone who opens your profile can see these. Leave WhatsApp empty to keep your number private.</small>
+      <small>Anyone who opens your profile can see these.</small>
     </fieldset>
     <fieldset class="social-edit"><legend>Privacy</legend>
       <label class="check"><input type="checkbox" name="listed"> Let players find me in search</label>
@@ -167,7 +166,7 @@ document.addEventListener("click", async event => {
     if (!auth.currentUser) return document.querySelector(".top-actions .btn-primary")?.click();
     await load(auth.currentUser);      // always edit the latest copy
     if (!data) return;
-    for (const key of ["animal", "mood", "theme", "username", "bio", "location", "instagram", "tiktok", "website", "whatsapp"]) form.elements[key].value = data[key] || "";
+    for (const key of ["animal", "mood", "theme", "username", "bio", "location", "instagram", "tiktok", "website"]) form.elements[key].value = data[key] || "";
     for (const key of TOGGLES) form.elements[key].checked = data[key] !== false;
     form.elements.fullName.value = data.name;
     photo = data.photo || "";
@@ -184,7 +183,7 @@ form.addEventListener("submit", async event => {
     const next = {
         name: value("fullName"), username: value("username").toLowerCase(), bio: value("bio"),
         location: value("location"), instagram: handle(value("instagram")),
-        tiktok: handle(value("tiktok")), website: value("website"), whatsapp: value("whatsapp").replace(/[\s()+-]/g, ""), photo, cover,
+        tiktok: handle(value("tiktok")), website: value("website"), photo, cover,
         animal: value("animal"), mood: value("mood"), theme: value("theme"), shared: true
     };
     for (const key of TOGGLES) next[key] = form.elements[key].checked;
@@ -192,7 +191,6 @@ form.addEventListener("submit", async event => {
     if (next.website && !/^https?:\/\/[^\s.]+\.[^\s]+$/i.test(next.website)) return say("Enter the website in full, like https://example.com");
     for (const [key, label] of [["instagram", "Instagram"], ["tiktok", "TikTok"]])
         if (next[key] && !/^[A-Za-z0-9._]{1,30}$/.test(next[key])) return say(`Check your ${label} username.`);
-    if (next.whatsapp && !/^[1-9]\d{7,14}$/.test(next.whatsapp)) return say("Enter your WhatsApp number with the country code and no leading 0, like 2348012345678.");
     const button = $("[data-save]");
     button.disabled = true; say("Saving...");
     try {

@@ -10,7 +10,7 @@ const DAY = 24 * 3600000;
 const TEXT = {
     request: "sent you a friend request", friend: "accepted your friend request", challenge: "challenged you to a quiz",
     accepted: "accepted your challenge", declined: "rejected your challenge", result: "finished your match",
-    expired: "did not answer your challenge in time"
+    expired: "did not answer your challenge in time", message: "sent you a message"
 };
 const CORS = { "Access-Control-Allow-Origin": SITE, "Access-Control-Allow-Headers": "authorization, content-type", "Access-Control-Allow-Methods": "POST, OPTIONS" };
 
@@ -72,7 +72,7 @@ async function push(db, to, id, note) {
         structuredQuery: { from: [{ collectionId: "inbox" }], where: fieldIs("read", { booleanValue: false }) },
         aggregations: [{ alias: "n", count: {} }] } });
     const unread = Number((await counted.json())[0]?.result?.aggregateFields?.n?.integerValue) || 1;
-    const hash = note.type === "friend" ? "friends" : note.match ? `match/${note.match}` : "inbox";
+    const hash = note.type === "message" ? `chat/${note.from}` : note.type === "friend" ? "friends" : note.match ? `match/${note.match}` : "inbox";
     for (const name of phones) {
         const reply = await db.call(`https://fcm.googleapis.com/v1/projects/${PROJECT}/messages:send`, "POST", { message: {
             token: name.split("/").pop(),

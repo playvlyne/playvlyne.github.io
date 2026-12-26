@@ -1,7 +1,7 @@
 /* Phone notifications and the number on the app icon */
 import { getMessaging, getToken, deleteToken, isSupported } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js";
-import { auth, fs, ref, me, el, button, toast } from "./fb.js?v=2";
-import { VAPID_KEY, SENDER_URL } from "./push-config.js?v=2";
+import { auth, fs, ref, me, el, button, toast } from "./fb.js?v=3";
+import { VAPID_KEY, SENDER_URL } from "./push-config.js?v=3";
 
 const possible = () => VAPID_KEY && SENDER_URL && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
 let current = "";

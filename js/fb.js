@@ -94,7 +94,6 @@ export function socialLinks(data) {
     };
     if (/^[A-Za-z0-9._]{1,30}$/.test(data.instagram || "")) add("instagram", "Instagram", "https://instagram.com/" + data.instagram);
     if (/^[A-Za-z0-9._]{1,30}$/.test(data.tiktok || "")) add("tiktok", "TikTok", "https://tiktok.com/@" + data.tiktok);
-    if (/^\d{8,15}$/.test(data.whatsapp || "")) add("whatsapp", "WhatsApp", "https://wa.me/" + data.whatsapp);
     if (/^https?:\/\/[^\s]+$/i.test(data.website || "")) add("website", "Website", data.website);
     return box;
 }
