@@ -78,6 +78,21 @@
     }
     document.body.append(box); setTimeout(function () { box.remove(); }, 4000);
   }
+  // Opens the phone's share sheet, or WhatsApp where there is none
+  function share(text, url) {
+    var wa = function () { window.open("https://wa.me/?text=" + encodeURIComponent(text + " " + url), "_blank", "noopener"); };
+    if (!navigator.share) return wa();
+    navigator.share({ title: "Vlyne", text: text, url: url }).catch(function (e) { if (e.name !== "AbortError") wa(); });
+  }
+  function shareButton(o) {
+    var site = location.href.split("#")[0];
+    // Only these addresses reopen the same quiz; anything else goes to the homepage
+    var url = /^#(play\/|quiz$)/.test(location.hash) ? location.href : site;
+    var name = o.title || "a quiz";
+    var text = o.total ? "I scored " + o.score + "/" + o.total + " on " + name + " on Vlyne. Can you beat me?"
+      : "I just played " + name + " on Vlyne. Your turn!";
+    return btn(o.total ? "📤 Challenge a friend with my score" : "📤 Send this to a friend", function () { share(text, url); }, "btn-primary q-share");
+  }
   // o: {score, total, rows:[{q, you, right, why}], again, review}. total 0 means an opinion quiz
   function result(o) {
     var skipped = o.total ? (o.rows || []).filter(function (r) { return r.you === undefined; }).length : 0;
@@ -98,7 +113,7 @@
     });
     list.hidden = true;
     var act = el("div", "q-actions");
-    act.append(btn("Play again", o.again, "btn-primary"),
+    act.append(shareButton(o), btn("Play again", o.again),
       btn("View results", o.review || function () { list.hidden = !list.hidden; }),
       btn("Return home", function () { location.hash = "home"; }));
     if (o.total && o.score < o.total) {
@@ -113,5 +128,5 @@
     if (!o.total || pct >= 50) confetti();
     return box;
   }
-  window.VUI = { el: el, btn: btn, leaks: leaks, hint: hint, media: media, warm: warm, result: result };
+  window.VUI = { el: el, btn: btn, leaks: leaks, hint: hint, media: media, warm: warm, result: result, share: share };
 })();

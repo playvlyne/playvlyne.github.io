@@ -2,7 +2,7 @@
 import { fs, db, ref, col, rows, millis, me, el, button, toast, face, getPlayer, levelOf, ago } from "./fb.js?v=1";
 import { BANKS, LEVELS, draw, loadBank } from "./banks/index.js?v=18";
 import { ringPhone } from "./ring.js?v=1";
-import { record, awardXP, shareActivity } from "./history.js?v=5";
+import { record, awardXP, shareActivity } from "./history.js?v=6";
 import { ONLINE, fetchQuestions } from "./online.js?v=7";
 import { DAY, PLAY, serverNow, syncClock, born, isOpen, isOver, timeLeft, inviteStatus } from "./clock.js?v=1";
 
@@ -200,6 +200,9 @@ export function renderMatch(box, id) {
             row.append(el("b", "", `#${r.place}`), words, el("b", "", `${r.score}/${r.total}`));
             list.push(row);
         }
+        const own = s.by[uid];
+        if (own?.status === "finished") list.push(button("📤 Share my result", () => window.VUI.share(
+            `I scored ${own.score}/${own.total} in a ${match.title} match on Vlyne. Think you can beat me?`, location.href.split("#")[0]), "btn-primary"));
         if (s.complete && s.winner === uid) awardXP("win-" + id, 30);
         return list;
     }

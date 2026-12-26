@@ -3,7 +3,7 @@ import { cover } from "./covers.js?v=7";
 import { BANK } from "./content.js?v=5";
 import { BANKS, LEVELS, draw, loadBank } from "./banks/index.js?v=18";
 import { ONLINE, CREDIT, fetchQuestions } from "./online.js?v=7";
-import { rankedSize, boardId, submit, openRanking } from "./ranking.js?v=8";
+import { rankedSize, boardId, submit, openRanking } from "./ranking.js?v=9";
 import { CATALOG, LINKS } from "./catalog.js?v=3";
 
 export const SECTIONS = {
@@ -463,7 +463,7 @@ export function play(view, quiz, key) {
         countPlay();
         window.dispatchEvent(new CustomEvent("vlyne-finished", { detail: { title: quiz.title, total: graded ? total : 0,
             score: graded ? quiz.questions.filter((q, i) => picks[i] === q.answer).length : 0 } }));
-        const end = window.VUI.result({ rows, total: graded ? total : 0,
+        const end = window.VUI.result({ title: quiz.title, rows, total: graded ? total : 0,
             score: quiz.questions.filter((q, i) => picks[i] === q.answer).length,
             again: quiz.fresh || (() => play(view, quiz, key)) });
         box.replaceChildren(rankButton(), el("h2", "", quiz.title), end);

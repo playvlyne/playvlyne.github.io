@@ -4,15 +4,15 @@
    Rebuilt Application
 ========================================== */
 
-import { SECTIONS, renderHomePage, renderSection, choose, play, countPlay, ALIASES, chooseOnline } from "./sections.js?v=60";
-import { renderHub, playCategory, hubNames, openCategory } from "./hub.js?v=50";
+import { SECTIONS, renderHomePage, renderSection, choose, play, countPlay, ALIASES, chooseOnline } from "./sections.js?v=61";
+import { renderHub, playCategory, hubNames, openCategory } from "./hub.js?v=51";
 import { BANKS, loadBank } from "./banks/index.js?v=18";
 import { BANK } from "./content.js?v=5";
 import { CATALOG, LINKS } from "./catalog.js?v=3";
 import { ONLINE } from "./online.js?v=7";
 import { cover } from "./covers.js?v=7";
 import { findQuizzes, suggest } from "./search.js?v=1";
-import { rankedSize, boardId, submit, openRanking } from "./ranking.js?v=8";
+import { rankedSize, boardId, submit, openRanking } from "./ranking.js?v=9";
 
 
 /* ==========================================
@@ -1444,7 +1444,7 @@ function renderAnimeResults() {
     full.hidden = true;
     countPlay();
     window.dispatchEvent(new CustomEvent("vlyne-finished", { detail: { title: ANIME_BOARD, score: correct, total } }));
-    view.prepend(window.VUI.result({ score: correct, total, again: startAnimeQuiz,
+    view.prepend(window.VUI.result({ title: "the Anime Quiz", score: correct, total, again: startAnimeQuiz,
         review: () => { full.hidden = false; full.scrollIntoView({ behavior: "smooth" }); } }));
 
     localStorage.setItem(

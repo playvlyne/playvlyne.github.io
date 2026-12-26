@@ -639,7 +639,7 @@ canvas.cf { position: fixed; inset: 0; pointer-events: none; z-index: 99; }
 
 /* Profile card: whole cover in view, picture on its lower edge, even spacing */
 .profile-card { max-width: 640px; margin: 0 auto 20px; padding: 0 18px 20px; gap: 14px; background: var(--surface); }
-.profile-card::before { content: ""; align-self: stretch; margin: 0 -18px; aspect-ratio: 3 / 1; background: linear-gradient(135deg, var(--a, #ff7a59), var(--b, #c43cbd)); }
+.profile-card::before { content: ""; flex: none; width: calc(100% + 36px); margin: 0 -18px; aspect-ratio: 3 / 1; background: linear-gradient(135deg, var(--a, #ff7a59), var(--b, #c43cbd)); }
 .profile-card:has(.cover)::before { display: none; }
 .profile-card .cover { position: static; flex: none; width: calc(100% + 36px); max-width: none; height: auto; aspect-ratio: 3 / 1; margin: 0 -18px; }
 .profile-card .profile-avatar-large { width: 108px; height: 108px; margin-top: -68px; }
@@ -657,3 +657,6 @@ canvas.cf { position: fixed; inset: 0; pointer-events: none; z-index: 99; }
 @media (max-width: 860px) { .topbar { padding-top: max(10px, env(safe-area-inset-top)); } }
 @media (max-height: 500px) { .topbar { position: static; } }
 .tag.pending { color: var(--gold); } .tag.rejected, .tag.expired { color: #ff8f8f; } .tag.accepted { color: var(--green); }
+@media (max-width: 360px) {
+  .profile-menu { grid-template-columns: 1fr; }
+}
