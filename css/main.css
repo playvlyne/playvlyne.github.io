@@ -649,3 +649,6 @@ canvas.cf { position: fixed; inset: 0; pointer-events: none; z-index: 99; }
 .profile-menu { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; padding-top: 14px; border-top: 1px solid var(--border); }
 .profile-menu .btn { padding: 11px 8px; }
 .profile-card ~ .streak { max-width: 640px; margin-left: auto; margin-right: auto; }
+
+/* Flags are shown whole */
+.q-media img.q-exact{transform:none;padding:14px;box-sizing:border-box}

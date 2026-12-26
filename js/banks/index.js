@@ -57,6 +57,10 @@ export const BANKS = {
   "world",
   "Globe"
  ],
+ "Guess the Flag": ["flags", "Flag"],
+ "Guess the Country": ["countries", "Globe"],
+ "Fill in the Missing Word": ["proverbs", "Proverb"],
+ "Guess the Year": ["years", "Calendar"],
  "Guess the Celebrity": [
   "celebrity",
   "Red carpet"
@@ -103,7 +107,7 @@ function levels(pool) {
 }
 export async function loadBank(title) {
     const [slug, photo] = BANKS[title];
-    const pool = (await import(`./${slug}.js?v=10`)).default;
+    const pool = (await import(`./${slug}.js?v=11`)).default;
     const graded = pool.every(row => row[2] !== null);
     return { title, photo, pool, levels: graded ? levels(pool) : null, questions: draw(pool) };
 }

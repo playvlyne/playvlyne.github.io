@@ -1,11 +1,13 @@
-import { general as drama } from "./kdrama-stories.js?v=2";
-import { everyRole as roles } from "./kdrama-genres.js?v=3";
+import { general as drama } from "./kdrama-stories.js?v=3";
+import { everyRole as roles } from "./kdrama-genres.js?v=4";
 
 const face = n => [`${n} (actor)`, `${n} (actress)`, n];
 const show = t => [`${t} (South Korean TV series)`, `${t} (TV series)`, t];
 const others = (list, n, banned) => {
     const pool = [...new Set(list)].filter(x => !banned.includes(x));
-    return [0, 1, 2].map(k => pool[(n * 7 + k * 19) % pool.length]);
+    const picked = new Set();
+    for (let i = n * 7; picked.size < 3; i += picked.has(pool[(i + 19) % pool.length]) ? 20 : 19) picked.add(pool[i % pool.length]);
+    return [...picked];
 };
 const rows = text => text.trim().split("\n").map(l => l.split("|"));
 
@@ -41,7 +43,20 @@ Jung Hyun-soo|Dong Ha|Suspicious Partner
 Argus|David McInnis|Descendants of the Sun
 Gwi|Lee Soo-hyuk|The Scholar Who Walks the Night
 Lee Joon-young|Do Kyung-soo|Hello Monster
-Jang Deok-su|Heo Sung-tae|Squid Game`);
+Jang Deok-su|Heo Sung-tae|Squid Game
+Kim Jang-hyun|Jang Mi-kwan|Strong Girl Bong-soon
+Song Cha-ok|Jin Kyung|Pinocchio
+Kim Moon-sik|Park Sang-won|Healer
+Kang Hee-soo|Lee Hye-young|Boys Over Flowers
+Jang Geun-won|Ahn Bo-hyun|Itaewon Class
+Choi Myung-hee|Kim Yeo-jin|Vincenzo
+Lee Sa-ra|Kim Hieora|The Glory
+Choi Hye-jeong|Cha Joo-young|The Glory
+Jin Mu|Jo Jae-yoon|Alchemy of Souls
+Yoon Dae-hyung|Kim Eung-soo|Moon Embracing the Sun
+Cho Hak-ju|Ryu Seung-ryong|Kingdom
+Baek Sung-mi|Cha Ji-yeon|Taxi Driver
+Choi Do-ha|Kim Joo-hun|Big Mouth`);
 
 /* friend|friend|drama */
 const F = rows(`
@@ -75,7 +90,21 @@ Kim Hye-jin|Min Ha-ri|She Was Pretty
 Yoo Si-jin|Seo Dae-young|Descendants of the Sun
 Kang Mi-rae|Oh Hyun-jung|My ID is Gangnam Beauty
 Cheon Sa-rang|Oh Pyung-hwa|King the Land
-Kang Da-eul|Cheon Sa-rang|King the Land`);
+Kang Da-eul|Cheon Sa-rang|King the Land
+Ko Dong-man|Kim Joo-man|Fight for My Way
+Ryu Dong-ryong|Kim Jung-hwan|Reply 1988
+Yoon Yoon-jae|Kang Joon-hee|Reply 1997
+Na Hee-do|Ko Yu-rim|Twenty-Five Twenty-One
+Lee Ik-jun|Kim Jun-wan|Hospital Playlist
+Lee Su-ho|Han Seo-jun|True Beauty
+Im Ju-kyung|Choi Su-ah|True Beauty
+Do Bong-soon|Na Kyung-shim|Strong Girl Bong-soon
+Cha Eun-sang|Yoon Chan-young|The Heirs
+Gil Ra-im|Im Ah-young|Secret Garden
+Nam Ha-neul|Lee Hong-ran|Doctor Slump
+Yoo Na-bi|Oh Bit-na|Nevertheless
+Hong Seol|Jang Bo-ra|Cheese in the Trap
+Yoon Jin-a|Seo Kyung-sun|Something in the Rain`);
 
 const col = (list, i) => list.map(r => r[i]);
 const villainsAll = V.flatMap(([who, actor, d], n) => {

@@ -83,7 +83,25 @@ Winter Sonata|A snowy melodrama about a first love who seems to return from the 
 Marry My Husband|A betrayed woman gets a second chance to change her fate|A murdered wife returns ten years earlier and passes her fate to her friend|Park Min-young and Na In-woo
 Cheese in the Trap|A college student is unsettled by a charming but calculating upperclassman|A hardworking student grows wary of a seemingly perfect senior|Park Hae-jin and Kim Go-eun
 Angel's Last Mission: Love|An angel is assigned to help a bitter former ballerina find love|A heavenly being must find love for a cold ballet heiress|Shin Hye-sun and Kim Myung-soo
-See You in My 19th Life|A woman reborn many times looks for someone she once knew|A woman who remembers past lives seeks a boy from her previous one|Shin Hye-sun and Ahn Bo-hyun`.trim().split("\n").map(line => line.split("|"));
+See You in My 19th Life|A woman reborn many times looks for someone she once knew|A woman who remembers past lives seeks a boy from her previous one|Shin Hye-sun and Ahn Bo-hyun
+Something in the Rain|A coffee company supervisor begins dating her best friend's younger brother|An older woman and her friend's brother, a game designer, fall quietly in love|Son Ye-jin and Jung Hae-in
+One Spring Night|A librarian with a long-time boyfriend grows close to a pharmacist|A librarian falls for a pharmacist who is raising his young son|Han Ji-min and Jung Hae-in
+Encounter|A hotel chief's trip to Cuba leads to a romance with a younger new hire|A guarded hotel CEO falls for a free-spirited young employee|Song Hye-kyo and Park Bo-gum
+Secret Garden|An arrogant department store boss and a stuntwoman swap bodies|A rich man and a stunt double wake up in each other's skin|Ha Ji-won and Hyun Bin
+City Hunter|A young man raised for revenge works at the presidential office while punishing the corrupt|A man trained abroad returns to Seoul as a masked avenger|Lee Min-ho and Park Min-young
+You're Beautiful|A trainee nun poses as her twin brother to join a boy band|A girl disguises herself as a male idol in a popular group|Park Shin-hye and Jang Keun-suk
+My Girlfriend Is a Gumiho|A college student accidentally frees a nine-tailed fox from a painting|A young man is followed by a fox spirit who wants to become human|Lee Seung-gi and Shin Min-a
+Master's Sun|A woman who sees ghosts clings to a stingy mall owner who keeps them away|A greedy CEO's touch makes a haunted woman's spirits vanish|So Ji-sub and Gong Hyo-jin
+When the Camellia Blooms|A single mother who runs a bar is courted by a devoted country policeman|A bar owner in a small town faces gossip, love and a serial killer|Gong Hyo-jin and Kang Ha-neul
+Our Beloved Summer|Former high school sweethearts are forced back together when an old documentary goes viral|An illustrator and his ex must film a follow-up to their school documentary|Choi Woo-shik and Kim Da-mi
+Doctor Slump|Two former top students meet again when both of their medical careers collapse|A struggling plastic surgeon moves into the rooftop of his old school rival|Park Hyung-sik and Park Shin-hye
+Love Next Door|A woman returns home after quitting her job abroad and reunites with a childhood friend|An architect's childhood friend comes back and upsets his calm life|Jung Hae-in and Jung So-min
+King the Land|A hotel heir who hates fake smiles meets a hotelier who always wears one|A chaebol heir clashes with a cheerful employee at a luxury hotel|Lee Jun-ho and Im Yoon-ah
+Touch Your Heart|A top actress hit by scandal works as a secretary to prepare for a comeback role|A star takes a job at a law firm under a blunt attorney|Yoo In-na and Lee Dong-wook
+Vagabond|A stuntman digs into a plane crash that killed his nephew|A man uncovers a corrupt plot behind a deadly air disaster|Lee Seung-gi and Bae Suzy
+Welcome to Samdal-ri|A fallen fashion photographer returns to her Jeju village|A photographer goes home to Jeju and finds her childhood friend, a weather forecaster|Ji Chang-wook and Shin Hye-sun
+Crash Course in Romance|A side dish shop owner gets tangled with a star maths tutor|A former athlete and a famous private academy teacher fall in love|Jeon Do-yeon and Jung Kyung-ho
+Tale of the Nine Tailed|A fox spirit living in the city searches for his reincarnated first love|A nine-tailed fox who once guarded a mountain meets a determined TV producer|Lee Dong-wook and Jo Bo-ah`.trim().split("\n").map(line => line.split("|"));
 
 // Wikipedia pages to try for a picture
 const face = name => [`${name} (actor)`, `${name} (actress)`, name];

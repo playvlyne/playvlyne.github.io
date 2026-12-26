@@ -1,10 +1,10 @@
 /* Challenges, matchmaking and multiplayer matches */
 import { fs, ref, col, rows, millis, me, el, button, toast, face, getPlayer, levelOf, ago } from "./fb.js?v=1";
-import { BANKS, LEVELS, draw, loadBank } from "./banks/index.js?v=17";
-import { record, awardXP, shareActivity } from "./history.js?v=1";
+import { BANKS, LEVELS, draw, loadBank } from "./banks/index.js?v=18";
+import { record, awardXP, shareActivity } from "./history.js?v=3";
 
 const HOURS = 24;
-const OPINION = ["Moral Dilemmas: What Would You Do?", "Would You Rather?"];
+const OPINION = ["Moral Dilemmas: What Would You Do?", "Would You Rather?", "Guess the Flag"];
 const ANIME = "Anime Knowledge Challenge";
 const category = title => title === ANIME ? "Anime" : /k-?drama/i.test(BANKS[title]?.[0] || "") || /k-?drama/i.test(title) ? "K-Drama"
     : /football|messi/i.test(title) ? "Sports" : /movie/i.test(title) ? "Movies" : /world/i.test(title) ? "Geography" : /celeb/i.test(title) ? "Celebrities" : "Knowledge";

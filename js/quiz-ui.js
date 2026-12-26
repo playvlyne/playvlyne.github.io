@@ -48,9 +48,17 @@
       }).catch(function () { delete cache[name]; return {}; }));
   }
   function candidates(title, question, answer) { return subjects(question, answer).concat(title || []); }
-  function warm(title, question, answer) { if (!leaks(title, answer) || question) candidates(leaks(title, answer) ? "" : title, question, answer).forEach(summary); }
+  function direct(title) { return typeof title === "string" && /^https:/.test(title); }
+  function warm(title, question, answer) { if (direct(title)) new Image().src = title; else if (!leaks(title, answer) || question) candidates(leaks(title, answer) ? "" : title, question, answer).forEach(summary); }
   function media(area, title, text, question, answer) {
     area.className = "q-media"; area.replaceChildren(hint(text));
+    // A full image address (such as a flag) is shown as it is
+    if (direct(title)) {
+      var pic = new Image(); pic.alt = "Picture for this question"; pic.className = "q-exact";
+      pic.onload = function () { var shot = el("div", "q-shot"); shot.style.setProperty("--shot", "url(\"" + pic.src + "\")"); shot.append(pic); area.replaceChildren(shot); };
+      pic.onerror = function () { area.replaceChildren(hint("The picture could not load. Check your connection.")); };
+      pic.src = title; return;
+    }
     var tries = candidates(title, question, answer).map(summary);
     (function next() {
       var request = tries.shift();

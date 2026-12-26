@@ -1,8 +1,8 @@
 /* Public profiles, friends, player search, Inbox and the pages they live on */
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { auth, fs, ref, col, rows, millis, me, pair, el, button, toast, face, getPlayer, levelOf, levelBar, socialLinks, ago, signIn } from "./fb.js?v=1";
-import { openChallenge, randomOpponent, renderMatch, answerChallenge, notify } from "./match.js?v=1";
-import { renderHistory, record, shareActivity } from "./history.js?v=1";
+import { openChallenge, randomOpponent, renderMatch, answerChallenge, notify } from "./match.js?v=3";
+import { renderHistory, record, shareActivity } from "./history.js?v=3";
 
 const view = document.getElementById("view");
 const ROUTE = /^(friends|players|inbox|history(\/[a-z]+)?|install|u\/[A-Za-z0-9]+|match\/[A-Za-z0-9]+)$/;

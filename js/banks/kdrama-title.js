@@ -1,1 +1,1 @@
-export { complete as default } from "./kdrama-more.js?v=1";
+export { complete as default } from "./kdrama-more.js?v=2";

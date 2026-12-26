@@ -8,9 +8,9 @@ Gong Yoo|Kim Shin,Goblin;Choi Han-kyul,Coffee Prince;Seo Yoon-jae,Big
 Lee Dong-wook|Grim Reaper,Goblin;Lee Yeon,Tale of the Nine Tailed;Kwon Jung-rok,Touch Your Heart;Seo Moon-jo,Strangers from Hell
 Park Seo-joon|Park Sae-ro-yi,Itaewon Class;Lee Young-joon,What's Wrong with Secretary Kim;Ko Dong-man,Fight for My Way;Ji Sung-joon,She Was Pretty;Jang Tae-sang,Gyeongseong Creature
 Ji Chang-wook|Seo Jung-hoo,Healer;Noh Ji-wook,Suspicious Partner;Kim Je-ha,The K2;Choi Dae-hyun,Backstreet Rookie;Cho Yong-pil,Welcome to Samdal-ri
-Lee Jong-suk|Park Soo-ha,I Can Hear Your Voice;Choi Dal-po,Pinocchio;Kang Chul,W;Jung Jae-chan,While You Were Sleeping;Cha Eun-ho,Romance Is a Bonus Book;Park Hoon,Doctor Stranger;Park Chang-ho,Big Mouth
+Lee Jong-suk|Park Soo-ha,I Can Hear Your Voice;Choi Dal-po,Pinocchio;Kang Chul,W;Jung Jae-chan,While You Were Sleeping;Cha Eun-ho,Romance Is a Bonus Book;Park Hoon,Doctor Stranger;Park Chang-ho,Big Mouth;Go Nam-soon,School 2013
 Park Bo-gum|Lee Yeong,Love in the Moonlight;Choi Taek,Reply 1988;Kim Jin-hyuk,Encounter;Sa Hye-jun,Record of Youth;Yang Gwan-sik,When Life Gives You Tangerines
-Nam Joo-hyuk|Jung Joon-hyung,Weightlifting Fairy Kim Bok-joo;Nam Do-san,Start-Up;Baek Yi-jin,Twenty-Five Twenty-One;Habaek,The Bride of Habaek
+Nam Joo-hyuk|Jung Joon-hyung,Weightlifting Fairy Kim Bok-joo;Nam Do-san,Start-Up;Baek Yi-jin,Twenty-Five Twenty-One;Habaek,The Bride of Habaek;Han Yi-an,Who Are You: School 2015
 Cha Eun-woo|Lee Su-ho,True Beauty;Do Kyung-seok,My ID is Gangnam Beauty;Lee Rim,Rookie Historian Goo Hae-ryung;Kwon Seon-yool,Wonderful World
 Song Kang|Hwang Sun-oh,Love Alarm;Cha Hyun-soo,Sweet Home;Park Jae-eon,Nevertheless;Jeong Gu-won,My Demon;Lee Shi-woo,Forecasting Love and Weather;Lee Chae-rok,Navillera
 Kim Seon-ho|Han Ji-pyeong,Start-Up;Hong Du-sik,Hometown Cha-Cha-Cha
@@ -25,7 +25,7 @@ Jung Hae-in|Seo Joon-hee,Something in the Rain;Yoo Ji-ho,One Spring Night;An Jun
 Lee Do-hyun|Joo Yeo-jeong,The Glory;Hong Dae-young,18 Again;Hwang Hee-tae,Youth of May;Choi Kang-ho,The Good Bad Mother
 Rowoon|Ha-ru,Extraordinary You;Jang Shin-yu,Destined with You
 Lee Jae-wook|Jang Uk,Alchemy of Souls
-Kim Woo-bin|Choi Young-do,The Heirs;Shin Joon-young,Uncontrollably Fond
+Kim Woo-bin|Choi Young-do,The Heirs;Shin Joon-young,Uncontrollably Fond;Park Heung-soo,School 2013
 Seo In-guk|Yoon Yoon-jae,Reply 1997;Myul Mang,Doom at Your Service
 Park Hyung-sik|Ahn Min-hyuk,Strong Girl Bong-soon;Yeo Jeong-woo,Doctor Slump
 Lee Jun-ho|Yi San,The Red Sleeve;Gu Won,King the Land
@@ -73,7 +73,9 @@ Jang Hyuk|Lee Dae-gil,The Slave Hunters
 Ji Jin-hee|Min Jung-ho,Jewel in the Palace
 Song Il-kook|Jumong,Jumong
 Kang Ha-neul|Hwang Yong-sik,When the Camellia Blooms
-Han Suk-kyu|Kim Sa-bu,Dr. Romantic`.trim().split("\n").filter(line => line.includes("|") && !line.includes(",skip")).map(line => line.split("|"));
+Han Suk-kyu|Kim Sa-bu,Dr. Romantic
+Yoon Chan-young|Lee Cheong-san,All of Us Are Dead
+Ong Seong-wu|Choi Jun-woo,Moment at Eighteen`.trim().split("\n").filter(line => line.includes("|") && !line.includes(",skip")).map(line => line.split("|"));
 
 // Titles can contain commas, so split each role at the first comma only
 export const ROLES = DATA.flatMap(([actor, list]) => list.split(";").map(r => {

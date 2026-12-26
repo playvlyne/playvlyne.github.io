@@ -1,5 +1,5 @@
-import { ROLES as MEN } from "./kdrama-actor.js?v=9";
-import DRAMA_DATA from "./kdrama-guess.js?v=9";
+import { ROLES as MEN } from "./kdrama-actor.js?v=10";
+import DRAMA_DATA from "./kdrama-guess.js?v=10";
 
 export const WOMEN = `
 Son Ye-jin:Yoon Se-ri,Crash Landing on You;Yoon Jin-a,Something in the Rain;Cha Mi-jo,Thirty-Nine
@@ -38,7 +38,7 @@ Jin Se-yeon:Song Jae-hee,Doctor Stranger
 Lee Bo-young:Jang Hye-sung,I Can Hear Your Voice;Seo Hi-soo,Mine
 Han Hyo-joo:Oh Yeon-joo,W;Dong Yi,Dong Yi;Lee Mi-hyun,Moving
 Ha Ji-won:Gil Ra-im,Secret Garden;Ki Seung-nyang,Empress Ki
-Kim So-hyun:Kim Jo-jo,Love Alarm;Pyeonggang,River Where the Moon Rises
+Kim So-hyun:Kim Jo-jo,Love Alarm;Pyeonggang,River Where the Moon Rises;Lee Eun-bi,Who Are You: School 2015
 Jung Eun-ji:Sung Shi-won,Reply 1997
 Lee Hye-ri:Sung Deok-sun,Reply 1988
 Jeon Mi-do:Chae Song-hwa,Hospital Playlist
@@ -51,7 +51,9 @@ Choi Ji-woo:Jung Yu-jin,Winter Sonata;Han Jung-suh,Stairway to Heaven
 Lee Young-ae:Seo Jang-geum,Jewel in the Palace
 Kim Sun-a:Kim Sam-soon,My Name Is Kim Sam-soon
 Lee Na-young:Kang Dan-i,Romance Is a Bonus Book
-Han Ji-min:Lee Jung-in,One Spring Night;Kim Hye-ja,The Light in Your Eyes`.trim().split("\n").flatMap(line => {
+Han Ji-min:Lee Jung-in,One Spring Night;Kim Hye-ja,The Light in Your Eyes
+Park Ji-hu:Nam On-jo,All of Us Are Dead
+Kim Hyang-gi:Yoo Soo-bin,Moment at Eighteen`.trim().split("\n").flatMap(line => {
     const at = line.indexOf(":"), actor = line.slice(0, at);
     return line.slice(at + 1).split(";").map(r => { const i = r.indexOf(","); return { actor, who: r.slice(0, i), drama: r.slice(i + 1) }; });
 });

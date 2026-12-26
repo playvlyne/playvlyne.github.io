@@ -1,1 +1,1 @@
-export { school as default } from "./kdrama-genres.js?v=3";
+export { school as default } from "./kdrama-genres.js?v=4";
