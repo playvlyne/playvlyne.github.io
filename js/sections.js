@@ -1,10 +1,10 @@
 /* Home, the six sections and one player that runs every quiz in content.js */
-import { cover } from "./covers.js?v=17";
-import { BANK } from "./content.js?v=15";
-import { BANKS, LEVELS, draw, loadBank } from "./banks/index.js?v=32";
-import { ONLINE, CREDIT, fetchQuestions } from "./online.js?v=17";
-import { rankedSize, boardId, submit, openRanking } from "./ranking.js?v=23";
-import { CATALOG, LINKS } from "./catalog.js?v=13";
+import { cover } from "./covers.js?v=18";
+import { BANK } from "./content.js?v=16";
+import { BANKS, LEVELS, draw, loadBank } from "./banks/index.js?v=33";
+import { ONLINE, CREDIT, fetchQuestions } from "./online.js?v=18";
+import { rankedSize, boardId, submit, openRanking } from "./ranking.js?v=24";
+import { CATALOG, LINKS } from "./catalog.js?v=14";
 
 export const SECTIONS = {
     trend: ["🔥", "Trending", "What's popular"],

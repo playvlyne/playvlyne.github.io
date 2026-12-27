@@ -1,6 +1,6 @@
-import { ROLES as MEN } from "./kdrama-actor.js?v=20";
-import { WOMEN } from "./kdrama-people.js?v=13";
-import GUESS from "./kdrama-guess.js?v=20";
+import { ROLES as MEN } from "./kdrama-actor.js?v=21";
+import { WOMEN } from "./kdrama-people.js?v=14";
+import GUESS from "./kdrama-guess.js?v=21";
 
 const ALL = [...MEN, ...WOMEN];
 const show = t => t === "Goblin" ? ["Guardian: The Lonely and Great God"] : [`${t} (South Korean TV series)`, `${t} (TV series)`, t];

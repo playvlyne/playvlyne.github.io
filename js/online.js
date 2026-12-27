@@ -11,6 +11,8 @@ export const ONLINE = {
     // Trending titles that share the Music and History banks
     "The Ultimate Music Quiz": { opentdb: "&category=12", photo: "Concert" },
     "The History Challenge": { opentdb: "&category=23", photo: "Great Pyramid of Giza" },
+    "Science Knowledge Challenge": { opentdb: "&category=17", photo: "Laboratory" },
+    "How Well Do You Know Technology?": { opentdb: "&category=18", photo: "Computer" },
     "Guess the Movie": { opentdb: "&category=11", photo: "Movie theater" },
     "Guess the Song": { opentdb: "&category=12", photo: "Concert" },
     "Music & Entertainment": { opentdb: "&category=12", photo: "Concert" },
