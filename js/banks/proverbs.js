@@ -1,4 +1,4 @@
-import { pick } from "./pick.js?v=12";
+import { pick } from "./pick.js?v=13";
 
 /* proverb with a blank|missing word */
 const LIST = `

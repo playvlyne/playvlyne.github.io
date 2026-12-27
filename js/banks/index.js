@@ -1,5 +1,6 @@
 /* title: [file, Wikipedia picture]. Each bank loads only when its quiz is opened. */
 export const BANKS = {
+ "Who Said It?": ["who-said-it", "Speech"],
  "How Well Do You Know Naruto?": ["naruto", "Ninja"],
  "Can You Solve These Riddles?": ["riddles", "Question mark"],
  "Entertainment Debates": ["entertainment-debates", "Popcorn"],
@@ -144,7 +145,7 @@ function levels(pool) {
 }
 export async function loadBank(title) {
     const [slug, photo] = BANKS[title];
-    const pool = (await import(`./${slug}.js?v=23`)).default;
+    const pool = (await import(`./${slug}.js?v=24`)).default;
     const graded = pool.every(row => row[2] !== null);
     return { title, photo, pool, levels: graded ? levels(pool) : null, questions: draw(pool) };
 }

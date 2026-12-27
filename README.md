@@ -18,7 +18,7 @@ Titles marked "Coming Soon" have no question bank yet. Quiz Hub is managed separ
 - The Human Psychology Quiz — Playable
 - Can You Solve These Riddles? — Playable
 - Science Knowledge Challenge — Playable
-- Who Said It? — Coming Soon
+- Who Said It? — Playable
 - The History Challenge — Playable
 - How Well Do You Know Technology? — Playable
 - The Ultimate Music Quiz — Playable
