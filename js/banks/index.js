@@ -1,5 +1,19 @@
 /* title: [file, Wikipedia picture]. Each bank loads only when its quiz is opened. */
 export const BANKS = {
+ "Entertainment Debates": ["entertainment-debates", "Popcorn"],
+ "Football Opinions": ["football-opinions", "Association football"],
+ "The GOAT Debate": ["goat-debate", "Trophy"],
+ "Personal Preferences": ["personal-preferences", "Signpost"],
+ "Justice & Punishment": ["justice-punishment", "Scales"],
+ "Sacrifice & Selflessness": ["sacrifice-selflessness", "Helping hand"],
+ "Hypothetical Situations": ["hypothetical-situations", "Question mark"],
+ "Religion & Beliefs": ["religion-beliefs", "Candle"],
+ "Beauty & Appearance": ["beauty-appearance", "Mirror"],
+ "Technology & The Future": ["technology-future", "Robot"],
+ "Power & Influence": ["power-influence", "Crown"],
+ "Happiness & Success": ["happiness-success", "Sunrise"],
+ "Personality & Character": ["personality-character", "Mask"],
+ "Society & Culture": ["society-culture", "Crowd"],
  "Family & Loyalty": ["family-loyalty", "Family"],
  "Trust & Betrayal": ["trust-betrayal", "Handshake"],
  "Life Decisions": ["life-decisions", "Crossroads"],
@@ -96,7 +110,7 @@ const remember = keys => {
     try { localStorage.setItem("vlyne-seen", JSON.stringify(memory)); } catch (e) {}
 };
 // Questions that share an explanation test the same fact
-const fact = row => row[3] || row[0];
+const fact = row => row[5] || row[3] || row[0];
 
 // A round of 20: unseen facts first, then the longest ago, never one fact twice
 export const draw = (pool, amount = 20) => {
@@ -124,7 +138,7 @@ function levels(pool) {
 }
 export async function loadBank(title) {
     const [slug, photo] = BANKS[title];
-    const pool = (await import(`./${slug}.js?v=19`)).default;
+    const pool = (await import(`./${slug}.js?v=20`)).default;
     const graded = pool.every(row => row[2] !== null);
     return { title, photo, pool, levels: graded ? levels(pool) : null, questions: draw(pool) };
 }

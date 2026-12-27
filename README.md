@@ -35,23 +35,23 @@ Titles marked "Coming Soon" have no question bank yet. Quiz Hub is managed separ
 - Life Decisions — Playable
 - Hot Takes — Playable
 - Unpopular Opinions — Playable
-- The GOAT Debate — Coming Soon
+- The GOAT Debate — Playable
 - This or That — Playable
 - Family & Loyalty — Playable
 - Trust & Betrayal — Playable
-- Society & Culture — Coming Soon
-- Personality & Character — Coming Soon
-- Happiness & Success — Coming Soon
-- Power & Influence — Coming Soon
-- Technology & The Future — Coming Soon
-- Beauty & Appearance — Coming Soon
-- Entertainment Debates — Coming Soon
-- Football Opinions — Coming Soon
-- Religion & Beliefs — Coming Soon
-- Hypothetical Situations — Coming Soon
-- Sacrifice & Selflessness — Coming Soon
-- Justice & Punishment — Coming Soon
-- Personal Preferences — Coming Soon
+- Society & Culture — Playable
+- Personality & Character — Playable
+- Happiness & Success — Playable
+- Power & Influence — Playable
+- Technology & The Future — Playable
+- Beauty & Appearance — Playable
+- Entertainment Debates — Playable
+- Football Opinions — Playable
+- Religion & Beliefs — Playable
+- Hypothetical Situations — Playable
+- Sacrifice & Selflessness — Playable
+- Justice & Punishment — Playable
+- Personal Preferences — Playable
 
 ## Personality & Fun
 

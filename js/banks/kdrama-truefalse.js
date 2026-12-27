@@ -1,1 +1,1 @@
-export { trueFalse as default } from "./kdrama-more.js?v=9";
+export { trueFalse as default } from "./kdrama-more.js?v=10";

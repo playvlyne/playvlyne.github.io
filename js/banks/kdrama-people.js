@@ -1,5 +1,5 @@
-import { ROLES as MEN } from "./kdrama-actor.js?v=17";
-import DRAMA_DATA from "./kdrama-guess.js?v=17";
+import { ROLES as MEN } from "./kdrama-actor.js?v=18";
+import DRAMA_DATA from "./kdrama-guess.js?v=18";
 
 export const WOMEN = `
 Son Ye-jin:Yoon Se-ri,Crash Landing on You;Yoon Jin-a,Something in the Rain;Cha Mi-jo,Thirty-Nine
