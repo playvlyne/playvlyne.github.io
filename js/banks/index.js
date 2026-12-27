@@ -117,9 +117,13 @@ export const draw = (pool, amount = 20) => {
     recall();
     const age = new Map(memory.map((k, i) => [k, i + 1]));
     const order = mix(pool).sort((x, y) => (age.get(fact(x)) || 0) - (age.get(fact(y)) || 0));
-    const used = new Set(), picked = [], spare = [];
-    for (const row of order) (used.has(fact(row)) ? spare : (used.add(fact(row)), picked)).push(row);
-    const round = mix(picked.concat(spare).slice(0, amount));
+    const seen = new Map();
+    const turns = order.map(row => {
+        const turn = seen.get(fact(row)) || 0;
+        seen.set(fact(row), turn + 1);
+        return { row, turn };
+    });
+    const round = mix(turns.sort((x, y) => x.turn - y.turn).slice(0, amount).map(t => t.row));
     remember(round.map(fact));
     return round.map(([q, o, a, why, photo]) => {
         const options = o.length > 2 ? mix(o) : o;
@@ -138,7 +142,7 @@ function levels(pool) {
 }
 export async function loadBank(title) {
     const [slug, photo] = BANKS[title];
-    const pool = (await import(`./${slug}.js?v=20`)).default;
+    const pool = (await import(`./${slug}.js?v=21`)).default;
     const graded = pool.every(row => row[2] !== null);
     return { title, photo, pool, levels: graded ? levels(pool) : null, questions: draw(pool) };
 }

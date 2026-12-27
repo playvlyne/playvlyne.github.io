@@ -1,1 +1,1 @@
-export { howWell as default } from "./kdrama-genres.js?v=12";
+export { howWell as default } from "./kdrama-genres.js?v=13";

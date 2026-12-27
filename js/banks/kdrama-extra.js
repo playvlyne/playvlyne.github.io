@@ -1,5 +1,5 @@
-import { general as drama } from "./kdrama-stories.js?v=11";
-import { everyRole as roles } from "./kdrama-genres.js?v=12";
+import { general as drama } from "./kdrama-stories.js?v=12";
+import { everyRole as roles } from "./kdrama-genres.js?v=13";
 
 const face = n => [`${n} (actor)`, `${n} (actress)`, n];
 const show = t => [`${t} (South Korean TV series)`, `${t} (TV series)`, t];

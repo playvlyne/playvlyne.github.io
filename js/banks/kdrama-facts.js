@@ -1,5 +1,5 @@
-import { everyRole } from "./kdrama-genres.js?v=12";
-import { general } from "./kdrama-stories.js?v=11";
+import { everyRole } from "./kdrama-genres.js?v=13";
+import { general } from "./kdrama-stories.js?v=12";
 
 /* year first shown:dramas */
 const YEARS = `
