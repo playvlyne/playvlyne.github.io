@@ -1,1 +1,1 @@
-export { couple as default } from "./kdrama-people.js?v=12";
+export { couple as default } from "./kdrama-people.js?v=13";

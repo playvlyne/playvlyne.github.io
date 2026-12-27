@@ -8,6 +8,9 @@ export const ONLINE = {
     "Gaming": { opentdb: "&category=15", photo: "Video game" },
     "TV Series": { opentdb: "&category=14", photo: "Television set" },
     "Technology": { opentdb: "&category=18", photo: "Computer" },
+    // Trending titles that share the Music and History banks
+    "The Ultimate Music Quiz": { opentdb: "&category=12", photo: "Concert" },
+    "The History Challenge": { opentdb: "&category=23", photo: "Great Pyramid of Giza" },
     "Guess the Movie": { opentdb: "&category=11", photo: "Movie theater" },
     "Guess the Song": { opentdb: "&category=12", photo: "Concert" },
     "Music & Entertainment": { opentdb: "&category=12", photo: "Concert" },

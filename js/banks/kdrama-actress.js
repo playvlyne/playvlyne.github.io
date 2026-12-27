@@ -1,1 +1,1 @@
-export { actress as default } from "./kdrama-people.js?v=12";
+export { actress as default } from "./kdrama-people.js?v=13";
