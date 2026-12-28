@@ -1,4 +1,4 @@
-import { plot as base } from "./kdrama-more.js?v=14";
+import { plot as base } from "./kdrama-more.js?v=15";
 const extra = [
 ["Which drama is this: trauma cleaners sort the belongings of people who have died?", ["Move to Heaven", "Juvenile Justice", "My Mister", "Alchemy of Souls"], 0, "Move to Heaven: trauma cleaners sort the belongings of people who have died."],
 ["Which drama is this: a young man with Asperger's runs a business with his ex-convict uncle?", ["Move to Heaven", "D.P.", "Misaeng", "Our Blues"], 0, "Move to Heaven: a young man with Asperger's runs a business with his ex-convict uncle."],

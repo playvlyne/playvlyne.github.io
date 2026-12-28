@@ -1,1 +1,1 @@
-export { knowledge as default } from "./kdrama-extra.js?v=14";
+export { knowledge as default } from "./kdrama-extra.js?v=15";
