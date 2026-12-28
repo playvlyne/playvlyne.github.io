@@ -1,5 +1,39 @@
 /* title: [file, Wikipedia picture]. Each bank loads only when its quiz is opened. */
 export const BANKS = {
+ "Life Priorities": ["life-life-priorities", "City"],
+ "Personal Values & Standards": ["life-personal-values-standards", "City"],
+ "Modern Living": ["life-modern-living", "City"],
+ "Independence & Freedom": ["life-independence-freedom", "City"],
+ "Career & Ambition": ["life-career-ambition", "City"],
+ "Dream Lifestyle": ["life-dream-lifestyle", "City"],
+ "Hobbies & Leisure": ["life-hobbies-leisure", "City"],
+ "Cars & Luxury Vehicles": ["life-cars-luxury-vehicles", "City"],
+ "Home & Interior Design": ["life-home-interior-design", "City"],
+ "Food & Dining": ["life-food-dining", "City"],
+ "Modern Lifestyle Trends": ["life-modern-lifestyle-trends", "City"],
+ "Friend Groups & Social Circles": ["life-friend-groups-social-circles", "City"],
+ "Social Etiquette": ["life-social-etiquette", "City"],
+ "Dating Culture": ["life-dating-culture", "City"],
+ "Popularity & Social Status": ["life-popularity-social-status", "City"],
+ "Social Media & Privacy": ["life-social-media-privacy", "City"],
+ "Materialism & Status": ["life-materialism-status", "City"],
+ "Rich vs Simple Living": ["life-rich-vs-simple-living", "City"],
+ "Designer Brands": ["life-designer-brands", "City"],
+ "Shopping Habits": ["life-shopping-habits", "City"],
+ "Wealth & Spending Habits": ["life-wealth-spending-habits", "City"],
+ "Luxury Living": ["life-luxury-living", "City"],
+ "Aesthetics & Trends": ["life-aesthetics-trends", "City"],
+ "Luxury Fashion": ["life-luxury-fashion", "City"],
+ "Skincare & Beauty Routines": ["life-skincare-beauty-routines", "City"],
+ "Makeup & Cosmetics": ["life-makeup-cosmetics", "City"],
+ "Beauty Standards": ["life-beauty-standards", "City"],
+ "Fashion & Personal Style": ["life-fashion-personal-style", "City"],
+ "Entertainment & Fan Culture": ["life-entertainment-fan-culture", "City"],
+ "Influencer Culture": ["life-influencer-culture", "City"],
+ "Celebrity Relationships": ["life-celebrity-relationships", "City"],
+ "Fame & Popularity": ["life-fame-popularity", "City"],
+ "Celebrity Lifestyle": ["life-celebrity-lifestyle", "City"],
+ "Celebrity Culture": ["life-celebrity-culture", "City"],
  "Who Said It?": ["who-said-it", "Speech"],
  "How Well Do You Know Naruto?": ["naruto", "Ninja"],
  "Can You Solve These Riddles?": ["riddles", "Question mark"],
@@ -126,7 +160,7 @@ export const draw = (pool, amount = 20) => {
         seen.set(fact(row), turn + 1);
         return { row, turn };
     });
-    const round = mix(turns.sort((x, y) => x.turn - y.turn).slice(0, amount).map(t => t.row));
+    const round = mix(turns.filter(t => t.turn === 0).slice(0, amount).map(t => t.row));
     remember(round.map(fact));
     return round.map(([q, o, a, why, photo]) => {
         const options = o.length > 2 ? mix(o) : o;
@@ -145,7 +179,7 @@ function levels(pool) {
 }
 export async function loadBank(title) {
     const [slug, photo] = BANKS[title];
-    const pool = (await import(`./${slug}.js?v=25`)).default;
+    const pool = (await import(`./${slug}.js?v=29`)).default;
     const graded = pool.every(row => row[2] !== null);
     return { title, photo, pool, levels: graded ? levels(pool) : null, questions: draw(pool) };
 }

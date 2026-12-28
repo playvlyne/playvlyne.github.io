@@ -1,11 +1,11 @@
 /* Public profiles, friends, player search, Inbox and the pages they live on */
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { auth, fs, ref, col, rows, millis, me, pair, el, button, toast, face, getPlayer, levelOf, levelBar, socialLinks, ago, signIn } from "./fb.js?v=14";
-import { openChallenge, randomOpponent, renderMatch, answerChallenge, notify, myMatches } from "./match.js?v=23";
-import { renderHistory, record, shareActivity } from "./history.js?v=23";
-import { syncClock, isOpen, timeLeft, inviteStatus } from "./clock.js?v=14";
-import { renderChat } from "./chat.js?v=17";
-import { pushButton, showBadge, startPush } from "./push.js?v=14";
+import { auth, fs, ref, col, rows, millis, me, pair, el, button, toast, face, getPlayer, levelOf, levelBar, socialLinks, ago, signIn } from "./fb.js?v=18";
+import { openChallenge, randomOpponent, renderMatch, answerChallenge, notify, myMatches } from "./match.js?v=27";
+import { renderHistory, record, shareActivity } from "./history.js?v=27";
+import { syncClock, isOpen, timeLeft, inviteStatus } from "./clock.js?v=18";
+import { renderChat } from "./chat.js?v=21";
+import { pushButton, showBadge, startPush } from "./push.js?v=18";
 
 const view = document.getElementById("view");
 const ROUTE = /^(friends|players|inbox|history(\/[a-z]+)?|install|u\/[A-Za-z0-9]+|match\/[A-Za-z0-9]+|chat\/[A-Za-z0-9]+)$/;

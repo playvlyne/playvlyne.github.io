@@ -1,5 +1,5 @@
-import { ATLAS } from "./atlas.js?v=14";
-import { pick } from "./pick.js?v=14";
+import { ATLAS } from "./atlas.js?v=18";
+import { pick } from "./pick.js?v=18";
 
 const words = t => t.toLowerCase().split(/[^\p{L}]+/u).filter(w => w.length > 3);
 // Pairs where the capital names its own country would answer themselves

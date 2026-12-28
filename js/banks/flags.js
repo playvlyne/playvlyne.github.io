@@ -1,5 +1,5 @@
-import { ATLAS } from "./atlas.js?v=14";
-import { pick } from "./pick.js?v=14";
+import { ATLAS } from "./atlas.js?v=18";
+import { pick } from "./pick.js?v=18";
 
 // Flags that look almost the same are never offered against each other
 const TWINS = [["Chad", "Romania"], ["Indonesia", "Monaco", "Poland"], ["Ireland", "Ivory Coast"], ["Australia", "New Zealand"], ["Netherlands", "Luxembourg"], ["Guinea", "Mali"], ["Colombia", "Ecuador", "Venezuela"], ["Slovakia", "Slovenia", "Russia"]];

@@ -127,52 +127,52 @@ Titles marked "Coming Soon" have no question bank yet. Quiz Hub is managed separ
 ## Lifestyle
 
 ### Celebrity & Pop Culture
-- Celebrity Culture — Coming Soon
-- Celebrity Lifestyle — Coming Soon
-- Fame & Popularity — Coming Soon
-- Celebrity Relationships — Coming Soon
-- Influencer Culture — Coming Soon
-- Entertainment & Fan Culture — Coming Soon
+- Celebrity Culture — Playable
+- Celebrity Lifestyle — Playable
+- Fame & Popularity — Playable
+- Celebrity Relationships — Playable
+- Influencer Culture — Playable
+- Entertainment & Fan Culture — Playable
 
 ### Fashion & Beauty
-- Fashion & Personal Style — Coming Soon
-- Beauty Standards — Coming Soon
-- Makeup & Cosmetics — Coming Soon
-- Skincare & Beauty Routines — Coming Soon
-- Luxury Fashion — Coming Soon
-- Aesthetics & Trends — Coming Soon
+- Fashion & Personal Style — Playable
+- Beauty Standards — Playable
+- Makeup & Cosmetics — Playable
+- Skincare & Beauty Routines — Playable
+- Luxury Fashion — Playable
+- Aesthetics & Trends — Playable
 
 ### Money & Luxury
-- Luxury Living — Coming Soon
-- Wealth & Spending Habits — Coming Soon
-- Shopping Habits — Coming Soon
-- Designer Brands — Coming Soon
-- Rich vs Simple Living — Coming Soon
-- Materialism & Status — Coming Soon
+- Luxury Living — Playable
+- Wealth & Spending Habits — Playable
+- Shopping Habits — Playable
+- Designer Brands — Playable
+- Rich vs Simple Living — Playable
+- Materialism & Status — Playable
 
 ### Social Life
-- Social Media & Privacy — Coming Soon
-- Popularity & Social Status — Coming Soon
-- Dating Culture — Coming Soon
-- Social Etiquette — Coming Soon
-- Friend Groups & Social Circles — Coming Soon
-- Modern Lifestyle Trends — Coming Soon
+- Social Media & Privacy — Playable
+- Popularity & Social Status — Playable
+- Dating Culture — Playable
+- Social Etiquette — Playable
+- Friend Groups & Social Circles — Playable
+- Modern Lifestyle Trends — Playable
 
 ### Personal Interests
 - Food & Dining — Playable (online bank)
 - Travel & Adventure — Playable (online bank)
-- Home & Interior Design — Coming Soon
-- Cars & Luxury Vehicles — Coming Soon
+- Home & Interior Design — Playable
+- Cars & Luxury Vehicles — Playable
 - Music & Entertainment — Playable (online bank)
-- Hobbies & Leisure — Coming Soon
+- Hobbies & Leisure — Playable
 
 ### Life & Aspirations
-- Dream Lifestyle — Coming Soon
-- Career & Ambition — Coming Soon
-- Independence & Freedom — Coming Soon
-- Modern Living — Coming Soon
-- Personal Values & Standards — Coming Soon
-- Life Priorities — Coming Soon
+- Dream Lifestyle — Playable
+- Career & Ambition — Playable
+- Independence & Freedom — Playable
+- Modern Living — Playable
+- Personal Values & Standards — Playable
+- Life Priorities — Playable
 
 ## Publishing this version
 1. Firebase console → Firestore Database → Rules: paste `firestore.rules`, then Publish. Do this first.

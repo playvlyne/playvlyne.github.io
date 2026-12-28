@@ -1,10 +1,10 @@
 /* Home, the six sections and one player that runs every quiz in content.js */
-import { cover } from "./covers.js?v=20";
-import { BANK } from "./content.js?v=18";
-import { BANKS, LEVELS, draw, loadBank } from "./banks/index.js?v=35";
-import { ONLINE, CREDIT, fetchQuestions } from "./online.js?v=20";
-import { rankedSize, boardId, submit, openRanking } from "./ranking.js?v=26";
-import { CATALOG, LINKS } from "./catalog.js?v=16";
+import { cover } from "./covers.js?v=24";
+import { BANK } from "./content.js?v=22";
+import { BANKS, LEVELS, draw, loadBank } from "./banks/index.js?v=39";
+import { ONLINE, CREDIT, fetchQuestions } from "./online.js?v=24";
+import { rankedSize, boardId, submit, openRanking } from "./ranking.js?v=30";
+import { CATALOG, LINKS } from "./catalog.js?v=20";
 
 export const SECTIONS = {
     trend: ["🔥", "Trending", "What's popular"],
@@ -265,10 +265,12 @@ function setup(view, quiz, key, back) {
             box.append(el("h2", "", "Difficulty"), row);
         }
         const amounts = el("div", "q-actions");
-        const sizes = [10, 20, 50, 100, 200, 500].filter(n => n < pool.length);
-        if (pool.length) sizes.push(pool.length);
-        const picked = Math.min(count, pool.length);
-        amounts.append(...sizes.map(n => chip(n === pool.length ? `All ${n}` : n, n === picked, () => { count = n; paint(); })));
+        // one question per idea in a round, so offer no size larger than the number of ideas
+        const most = new Set(pool.map(row => row[5] || row[3] || row[0])).size;
+        const sizes = [10, 20, 50, 100, 200, 500].filter(n => n < most);
+        if (most) sizes.push(most);
+        const picked = Math.min(count, most);
+        amounts.append(...sizes.map(n => chip(n === most ? `All ${n}` : n, n === picked, () => { count = n; paint(); })));
         const start = button("btn btn-primary", "▶ Play", () => play(view, { ...quiz, chosen: pool, count: picked,
             ticked: [...ticked], seconds: Number(time.value), used: false, questions: draw(pool, picked), menuBack: back }, key));
         start.disabled = !pool.length;
